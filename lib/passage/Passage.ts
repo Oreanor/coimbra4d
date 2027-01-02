@@ -1,6 +1,7 @@
 import type { LngLat } from '../../src/world3d/mercator.ts';
 import { lngFrom01, latFrom01 } from '../../src/world3d/map/camera.ts';
 import { EYE, type cameraFor } from '../FreeEye.ts';
+import type { Pose } from '../Flight.ts';
 import { SNAPSHOTS } from '../snapshots.ts';
 import type { TownMap } from '../TownMap.ts';
 import type { HouseLayer } from '../town/trust.ts';
@@ -16,16 +17,18 @@ import { Wishes, nextToKeep } from './wishes.ts';
 
 type View = ReturnType<typeof cameraFor>['view'];
 type Making = { year: number; /** none until the next picture: making one takes long, and the wish may change */ map: TownMap | null; since: number; patience: Patience; drawn: number; turn: number; /** what is done of the last things before the wave */ stage: number; ready: (() => boolean) | null;
+  linkCheck?: number; linkWait?: number;
   /** nobody has asked for it yet */ early: boolean; /** all of it has been there */ all: boolean };
-type Wave = { map: TownMap; from: number; to: number; /** 0 … 1 of its way */ share: number; last: number; told: boolean; /** how each of the two was last seen */ seen: string; next: 0 | 1; plain: boolean; /** the eye's height over the sea in each of the two years */ stands: [number, number | null]; /** the water swayed already: for so long, s, and so much */ after: [number, number] };
+type Wave = { map: TownMap; from: number; to: number; /** 0 … 1 of its way */ share: number; last: number; told: boolean; /** how each of the two was last seen */ seen: number; oldHeight?: number; newHeight?: number; next: 0 | 1; plain: boolean; /** the eye's height over the sea in each of the two years */ stands: [number, number | null]; /** the water swayed already: for so long, s, and so much */ after: [number, number] };
 /** The water sways while a year is waited for; `calm`: since when it comes to rest, for that year is not wanted any more, or does not come. */
 type Sway = { since: number; calm: number | null };
-type Kept = { map: TownMap; /** from where all of it was last made ready */ seen: string; drawn: number };
+type Kept = { map: TownMap; /** from where all of it was last made ready */ seen: number; drawn: number };
 
 /** the sign that a year is being made ready is there first, ms: and who leafs through the years sets none of them about */
 const SHOWN = 300;
 /** what is near the eye is waited for no longer than this, ms */
 const NEAR = 6000;
+const LINK_TIMEOUT_MS = 15_000;
 /** ms from one small picture of what is made ready to the next: it takes the card that long to know new things of it */
 const EVERY = 90;
 /** the share of its points a picture of two years has while the eye moves (at rest only one of the two is drawn anew at a time) */
@@ -63,7 +66,7 @@ export class Passage {
   private sway: Sway | null = null;
   private gone: { year: number; map: TownMap; since: number } | null = null;
   private view: View | null = null;
-  private seen = '';
+  private seen = 0;
   private rested = 0;
   private over = false;
   private skipped = 0;
@@ -117,19 +120,24 @@ export class Passage {
     const [below, under] = this.floors(wave, at), a = old ?? below, b = fresh ?? under;
     return a == null || b == null ? a ?? b : a + (b - a) * this.passed();
   }
-  jumpTo(view: View) {
-    this.view = view;
+  jumpTo(view: View, landing?: Pose) {
     if (this.over) return;
+    const previous = this.view, now = performance.now(), { pictures } = this.front;
+    if (!previous || previous.bearing !== view.bearing || previous.pitch !== view.pitch ||
+        previous.zoom !== view.zoom || previous.elevation !== view.elevation ||
+        previous.center?.[0] !== view.center?.[0] || previous.center?.[1] !== view.center?.[1]) {
+      this.seen++; this.rested = now;
+    }
+    this.view = view;
+    if (this.leaving.length) this.clear();
     if (this.wave) { this.flow(this.wave, view); return; }
-    const seen = JSON.stringify(view), now = performance.now(), { pictures } = this.front;
-    if (seen !== this.seen) { this.seen = seen; this.rested = now; }
     if (this.sway || this.making && !this.making.early && !this.gone && this.nudge(now)) { this.swing(this.sway!, view, now); return; }
-    this.front.jumpTo(view);
+    this.front.jumpTo(view, landing);
     // (between the pictures, and all the same where there is nothing between them)
     if (this.front.pictures !== pictures && (!this.making || this.making.early) && ++this.skipped < 4) return;
     this.skipped = 0;
     // (not before the new one has drawn on the page: it takes over the shaders it needs for that)
-    if (this.gone) { if (this.front.pictures > this.gone.since + 2) { this.keep(this.gone.year, this.gone.map, ''); this.gone = null; } return; }
+    if (this.gone) { if (this.front.pictures > this.gone.since + 2) { this.keep(this.gone.year, this.gone.map, -1); this.gone = null; } return; }
     if (this.making && !this.making.early) this.step(this.making, view);
     else if (now - this.rested > RESTED) this.foresee(view, now);
     else this.front.sparing = false;
@@ -143,10 +151,18 @@ export class Passage {
 
   /** While the eye rests: the years next to the one that is shown, one at a time, and what is near the eye in those that are there. */
   private foresee(view: View, now: number) {
-    if (this.clear()) return;
+    if (this.leaving.length) return;
     if (!this.preload) { this.front.sparing = false; return; }
-    if (this.front.placeShare() < 1) return;
-    if (!this.ripples) { this.water(); return; }
+    if (!this.front.usable) return;
+    if (!this.ripples) {
+      try { this.water(); }
+      catch (error) {
+        // Do not throw on every idle tick. A requested transition will catch
+        // the failure, clear this probe and allow a fresh attempt.
+        this.ripples = () => { throw error; };
+      }
+      return;
+    }
     if (this.making) { this.front.sparing = true; this.step(this.making, view); return; }
     const year = nextToKeep(this.wishes.shown, this.way, SNAPSHOTS.length, KEPT, (y) => this.kept.has(y) || this.missing.has(y));
     if (year != null) { this.making = this.start(year, true); return; }
@@ -159,7 +175,7 @@ export class Passage {
       return;
     }
   }
-  private keep(year: number, map: TownMap, seen: string) {
+  private keep(year: number, map: TownMap, seen: number) {
     map.putAway();
     this.kept.set(year, { map, seen, drawn: 0 });
     this.room();
@@ -171,7 +187,7 @@ export class Passage {
   }
   /** the years that make room: a few tiles of them go between two pictures, then the rest */
   private readonly leaving: TownMap[] = [];
-  private scrap(map: TownMap) { map.putAway(); this.leaving.push(map); }
+  private scrap(map: TownMap) { map.putAway(); map.stopLoading(); this.leaving.push(map); }
   /** True while one is still going. */
   private clear() {
     const [map] = this.leaving; if (!map) return false;
@@ -185,8 +201,14 @@ export class Passage {
   private water() { this.ripple ??= new Ripple(); return this.ripples ??= this.ripple.shaders(this.front.gl); }
   /** A year is asked for: from now on the picture goes through the water. False while that cannot be done yet, or is not wanted. */
   private nudge(now: number) {
-    if (!this.water()() || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    this.ripple!.fit(this.front.gl);
+    try {
+      if (!this.water()() || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      this.ripple!.fit(this.front.gl);
+    } catch (error) {
+      this.ripples = null;
+      this.miss(this.making!, error);
+      return false;
+    }
     this.front.leads = true;
     this.front.setAside();
     this.sway = { since: now, calm: null };
@@ -226,7 +248,7 @@ export class Passage {
     this.making = null;
     if (!making.early && making.stage) this.tell.coming(year, null);
     // (what is all there is kept for another time)
-    if (making.map) if (!this.missing.has(year) && making.all) this.keep(year, making.map, ''); else this.scrap(making.map);
+    if (making.map) if (!this.missing.has(year) && making.all) this.keep(year, making.map, -1); else this.scrap(making.map);
     if (this.sway) this.sway.calm ??= performance.now(); else this.ripple?.rest();
     this.front.sparing = false;
   }
@@ -239,7 +261,7 @@ export class Passage {
   private step(it: Making, view: View) {
     const now = performance.now();
     if (!it.map) {
-      if (this.leaving.length) { this.clear(); return; }
+      if (this.leaving.length) return;
       const there = this.kept.get(it.year);
       if (there) { this.kept.delete(it.year); it.map = there.map; it.all = true; this.front.sparing = true; return; }
       if (now - it.since < SHOWN) return;
@@ -259,8 +281,14 @@ export class Passage {
     // the transition shaders while geometry and shadows are still arriving.
     // The coming-year labels must wait until the scene really is ready.
     if (!it.ready && (here || it.drawn && (map.town || share > 0.6))) {
-      const own = this.water(), its = map.shadersInto(this.ripple!.fresh);
-      it.ready = () => own() && its();
+      try {
+        const own = this.water(), its = map.shadersInto(this.ripple!.fresh);
+        it.ready = () => own() && its();
+      } catch (error) {
+        this.ripples = null;
+        this.miss(it, error);
+        return;
+      }
     }
     if (!here) {
       if (now - it.drawn > (it.early ? EVERY : EVERY / 2)) {
@@ -274,10 +302,24 @@ export class Passage {
     if (!it.stage) {
       ripple.fit(map.gl);
       if (!it.early) this.tell.coming(it.year, map);
+      it.linkCheck = now; it.linkWait = 0;
       it.stage = 1;
     }
     if (it.stage === 1) {
-      if (!it.ready!()) return;
+      // share=1 stops the data watchdog. Bound linking separately, counting
+      // only active polls, not a long sleep in a background tab.
+      let linked;
+      try { linked = it.ready!(); }
+      catch (error) { this.ripples = null; this.miss(it, error); return; }
+      if (!linked) {
+        it.linkWait = (it.linkWait ?? 0) + Math.min(250, now - (it.linkCheck ?? now));
+        it.linkCheck = now;
+        if (it.linkWait >= LINK_TIMEOUT_MS) {
+          this.ripples = null;
+          this.miss(it, 'Transition shaders did not finish linking');
+        }
+        return;
+      }
       if (it.early) { this.making = null; ripple.rest(); this.keep(it.year, map, this.seen); this.front.sparing = false; return; }
       it.stage = 2;
     }
@@ -298,7 +340,7 @@ export class Passage {
     front.sparing = false;
     if (!sway) { front.leads = true; front.setAside(); }
     this.sway = null;
-    this.wave = { map, from, to: year, share: 0, last: now, told: false, seen: '', next: 1, plain, stands: [eye.altitude, null], after };
+    this.wave = { map, from, to: year, share: 0, last: now, told: false, seen: -1, next: 1, plain, stands: [eye.altitude, null], after };
   }
 
   private eyeAt() {
@@ -327,8 +369,9 @@ export class Passage {
     wave.stands = [eye.altitude + ups[0], eye.altitude + ups[1]];
     const views = ups.map((metres) => ({ ...view, elevation: view.elevation + metres }));
     // both are drawn while the eye moves; while it rests one of the two, in turn, as sharp as ever; and none that is not to be seen yet, or no more
-    const seen = JSON.stringify(views), still = seen === wave.seen && front.atRest, part = this.passed(), one = part <= 0 || part >= 1, sharp = front.sharpness * (still || one ? 1 : TWICE);
-    wave.seen = seen;
+    const still = this.seen === wave.seen && front.atRest && views[0].elevation === wave.oldHeight && views[1].elevation === wave.newHeight;
+    const part = this.passed(), one = part <= 0 || part >= 1, sharp = front.sharpness * (still || one ? 1 : TWICE);
+    wave.seen = this.seen; wave.oldHeight = views[0].elevation; wave.newHeight = views[1].elevation;
     if (part < 1 && (one || !still || wave.next === 0)) front.drawAside(views[0], ripple!.old, sharp);
     if (part > 0 && (one || !still || wave.next === 1)) wave.map.drawAside(views[1], ripple!.fresh, sharp);
     wave.next = wave.next ? 0 : 1;

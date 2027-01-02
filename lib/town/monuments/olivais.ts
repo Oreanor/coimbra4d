@@ -212,7 +212,9 @@ const olivaisChurch: Builder = (kit, it, land, detail) => inChurch(kit, OLIVAIS_
   along(kit, chancel, END - 0.25, MID - 0.25);
   { // what shows of the front from behind at both corners of the nave, and the ends of the chancel and the sacristy over the lower roofs beside them
     kit.material = 'white'; for (const [a, b] of [[-W, -3.9], [S, W]]) facade(kit, (a + b) / 2, -0.76, 0, -1).panel(-(b - a) / 2, (b - a) / 2, foot, 8.67, 0);
-    const n = Math.max(END, -33.05); side(S, 1, n, -28).panel(-(-28 - n) / 2, (-28 - n) / 2, foot, 6.9, 0);
+    // The sacristy steps back only at its far end. Here the chancel runs to its own rear wall.
+    const half = (-28 - END) / 2;
+    side(S, 1, END, -28).panel(-half, half, foot, 6.9, 0);
     if (!late) under(facade(kit, S, 0, -1, 0), [[-33.75, 5.35], [-30.9, 7.4], [END, 6.75]], foot, 0);
     facade(kit, (S + 8.4) / 2, -1.77, 0, -1).panel(-(8.4 - S) / 2, (8.4 - S) / 2, 6, 8, 0); }
   // the wall between the two roofs, with its low gable, and the back of it all

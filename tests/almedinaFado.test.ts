@@ -5,9 +5,10 @@ import { Vector3 } from 'three';
 import { frameOf, MeshKit, type Detail } from '../lib/town/build.ts';
 import { cityIn, type Monument } from '../lib/town/city.ts';
 import { FADO } from '../lib/town/monuments/almedinaFado.ts';
-import { almedinaCuts, RAIL, TERRACE, terraceTop, toRelief } from '../lib/town/monuments/almedinaTerrace.ts';
+import { almedinaCuts, courtLevel, RAIL, TERRACE, terraceTop, toSquare } from '../lib/town/monuments/almedinaTerrace.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
 import { PALETTE } from '../lib/town/palette.ts';
+import { squareFloors, squareLevel } from '../lib/town/almedinaSquare.ts';
 import { YEARS } from '../lib/town/years.ts';
 
 // "Almedina", the bronze of 2013 behind the Arco de Almedina, and the terrace it stands on (ticket 1371).
@@ -52,16 +53,32 @@ test('she looks to the south east, her skirt sweeps back to her left', () => {
 test('the train lies on the terrace, clear of the railing and of the houses', () => {
   const frame = frameOf(terrace.at, terrace.turn, terrace.floor!), into = frame.clone().invert(), floor = drawn(figure, 0).get('bronzeWorn')!.filter((q) => q.y < 30.62).map((q) => q.clone().applyMatrix4(into));
   for (const q of floor) {
-    assert.ok(q.y < terraceTop(q.x) + 0.15 && toRelief(q.x, q.z) < 0.05, `${q.x} ${q.z}`); // the paving is level all under it
+    assert.ok(q.y < terraceTop(q.x) + 0.15 && toSquare(q.x, q.z) < 0.05, `${q.x} ${q.z}`); // the paving is level all under it
     for (let i = 0; i < 4; i++) { const [ax, az] = TERRACE[i], [bx, bz] = TERRACE[(i + 1) % 4], in_ = -((bx - ax) * (q.z - az) - (bz - az) * (q.x - ax)) / Math.hypot(bx - ax, bz - az); assert.ok(in_ > (i ? 0.1 : RAIL.inside + 0.1), `side ${i}: ${in_}`); }
   }
 });
 
-test('where the relief is left out there is paving over it, and at the rim of the cut it lies on the relief', () => {
-  const [cut] = almedinaCuts, into = frameOf(terrace.at, terrace.turn, terrace.floor!).invert(), ring = cut.ring.map(([x, z]) => new Vector3(x, 0, z).applyMatrix4(into));
-  assert.ok(cut.from === terrace.from && cut.above < terrace.floor! + terraceTop(3.6) && cut.above > terrace.floor! - 0.15);
-  for (let t = 0; t <= 1; t += 0.1) assert.ok(toRelief(ring[1].x, ring[1].z + (ring[2].z - ring[1].z) * t) > 0.97);
-  for (const q of ring) assert.ok(q.z <= -0.37 && q.z > -13.1 && q.x > -2.75 && q.x < 7, `${q.x} ${q.z}`);
+test('where the relief is left out over the square and the lane there is paving, and the relief goes from just under it up (ticket 1426)', () => {
+  const inside = (ring: readonly (readonly number[])[], x: number, z: number) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = ring[i], [p, q] = ring[j]; if ((b > z) !== (q > z) && x < (p - a) * (z - b) / (q - b) + a) c = !c; } return c; };
+  const floors = squareFloors(courtLevel), yellow = [[-267.6, 22.6], [-269.8, 23], [-269.8, 27], [-267.6, 27]]; // (the corner of the house 916084493 stands over one rim)
+  for (const cut of almedinaCuts) {
+    assert.ok(cut.from === terrace.from && cut.ring.length === 4);
+    // (the rims of the cuts lie in the walls: 1.2 m from them there is paving)
+    const [mx, mz] = [0, 1].map((k) => cut.ring.reduce((a, p) => a + p[k], 0) / 4);
+    for (let i = 0; i < 4; i++) for (let t = 0; t < 1; t += 0.1) {
+      const [p, q] = [cut.ring[i], cut.ring[(i + 1) % 4]], ex = p[0] + (q[0] - p[0]) * t, ez = p[1] + (q[1] - p[1]) * t, d = Math.hypot(mx - ex, mz - ez), x = ex + (mx - ex) * 1.2 / d, z = ez + (mz - ez) * 1.2 / d;
+      const over = floors.filter((f) => inside(f.ring, x, z)); if (inside(yellow, x, z)) continue; assert.ok(over.length, `${x} ${z}`);
+      assert.ok(over.every((f) => f.slope(x, z) > cut.above), `${x} ${z}`);
+    }
+  }
+});
+
+test('the paving keeps to the laser of 2024 before the shop, in the lane and at the tower, and comes back to the land at either end', () => {
+  // its points moved onto the outlines of the houses, median of nine
+  for (const [x, z, y] of [[-261.5, 12.5, 30.56], [-260, 16.5, 30.72], [-263, 16.5, 30.48], [-261.5, 20, 30.51], [-263, 21.5, 30.34], [-265, 21.5, 30.04], [-267, 23, 29.59], [-259, 23, 31.25], [-259, 26, 31.61]]) {
+    const at = z < 18.6 ? courtLevel(x, z) : squareLevel(x, z, 99); assert.ok(Math.abs(at - y) < 0.1, `${x} ${z}: ${at}`);
+  }
+  assert.ok(Math.abs(squareLevel(-271, 21, 28.9) - 28.93) < 0.01 && Math.abs(squareLevel(-252.3, 32.1, 33.7) - 33.73) < 0.02);
 });
 
 test('the paving covers the slope of the relief and the railing stands on its edge', () => {

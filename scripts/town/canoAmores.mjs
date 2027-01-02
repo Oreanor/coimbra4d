@@ -48,21 +48,50 @@ const HOUSES = {
   300: { first: [-808, 906.4], ring: WEST, floors: 5, front: { ...FLATS, ground: 'w', rows: ['sswsww', 'sswsww', 'sswsww', 'sswsww'], storeyWeights: [2.5, 3.2, 3.15, 3.15, 3.3],
     profile: roof(WEST, [[-.066, -.299, 44.72], [.055, .272, 50]], 44.5, 47.5) } },
 };
+// Eastern stair house (13888, ticket 1366). CMC 2021/24 and DGT 2024.
+// The white roof over the stair ends at 45.55 m. The dishes above it do not
+// set its height. Align openings and stacks with the eaves of this half.
+const patch = (x, z, w, d) => {
+  const across = [.974 * w, -.226 * w], up = [-.226 * d, -.974 * d];
+  return { corner: [x - (across[0] + up[0]) / 2, z - (across[1] + up[1]) / 2], across, up };
+};
+const opening = (...args) => ({ kind: 'skylight', ...patch(...args) });
+const stack = (x, z, w, d, top) => {
+  const { corner, across, up } = patch(x, z, w, d);
+  const at = (u, v) => corner.map((p, k) => p + u * across[k] + v * up[k]);
+  return { ring: [at(0, 1), at(1, 1), at(1, 0), corner], plane: [0, 0, top], chimney: true };
+};
+const EAST_ROOF = {
+  caps: [
+    { ring: [[-817.7, 912.7], [-813.7, 911.8], [-812.9, 915.55], [-816.9, 916.45]], plane: [0, 0, 45.55], finish: 'white' },
+    stack(-817.65, 909.8, .62, .55, 44.7),
+    stack(-814.1, 922.15, 1, .6, 46),
+    stack(-809.8, 921.3, .72, 1.15, 45.7),
+    stack(-806.55, 918.45, .4, .45, 46.45),
+  ],
+  panels: [
+    opening(-818.25, 925.1, 1.1, 1.1), opening(-816, 924.25, 1.1, 1.1),
+    opening(-814.9, 923.15, .55, .7), opening(-811.25, 923.3, .5, .65),
+    opening(-808.45, 921.1, 1.05, .85), opening(-806.95, 920.75, 1.25, .85),
+    opening(-816.1, 911.4, .55, .65), opening(-812.45, 911.95, 1.05, 1.15),
+    opening(-809.6, 911.3, 1.05, 1.15), opening(-812.6, 914.65, .5, .8),
+  ],
+};
 const NEW = [
   { floors: 2, built: 2023, like: 4644, ring: [[-756.2, 935.4], [-762.5, 936.6], [-760.4, 948.9], [-754.2, 947.5]], front: { ...BLUE, storeyWeights: [3.4, 3.4] }, slopes: [[.064, .467, 29.04], [-.086, -.467, 34.89]], eaves: 29, ridge: 31.9 },
   { floors: 2, built: 2023, like: 4644, ring: [[-762.5, 936.6], [-768.8, 937.7], [-766.5, 950.2], [-760.4, 948.9]], front: { ...BLUE, storeyWeights: [3.4, 3.4] }, slopes: [[.079, .441, 29.26], [-.087, -.427, 34.61]], eaves: 29.2, ridge: 31.9 },
-  { floors: 5, like: 300, ring: EAST, front: { ...FLATS, ground: 'w', rows: ['swss', 'swss', 'swss', 'swss'], storeyWeights: [2.6, 3.1, 3.1, 3.1, 3.2] }, slopes: moved([[-.064, -.291, 43.22], [.064, .285, 48.45]], L, CUT), eaves: 43.2, ridge: 45.9 },
+  { floors: 5, like: 300, ring: EAST, front: { ...FLATS, ground: 'w', rows: ['swss', 'swss', 'swss', 'swss'], storeyWeights: [2.6, 3.1, 3.1, 3.1, 3.2] }, slopes: moved([[-.064, -.291, 43.22], [.064, .285, 48.45]], L, CUT), eaves: 43.2, ridge: 45.9, more: EAST_ROOF },
 ];
 
 export function canoAmores(plots) {
   if (!Object.entries(HOUSES).every(([no, { first }]) => same(plots[no], first))) return;
   for (const [no, { ring, floors, front }] of Object.entries(HOUSES))
     plots[no] = { ...plots[no], ...(ring && { ring }), edge: 0, floors, sure: true, seen: { up: floors }, front: { from: 2026, ...structuredClone(front) } };
-  for (const { like, ring, floors, built, front, slopes, eaves, ridge } of NEW) {
+  for (const { like, ring, floors, built, front, slopes, eaves, ridge, more } of NEW) {
     const { age, zone, since, old, on, built: year } = plots[like];
     const m = [0, 1].map(k => ring.reduce((s, p) => s + p[k], 0) / ring.length);
     const size = Math.abs(ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
     plots.push({ built: built ?? year, age: built ? [2022, 2024, 'B'] : age, zone, since, old, ...(on && { on }), floors, sure: true, ring, m, size, seen: { up: floors }, edge: 0,
-      front: { from: 2026, ...structuredClone(front), profile: roof(ring, slopes, eaves, ridge) } });
+      front: { from: 2026, ...structuredClone(front), profile: roof(ring, slopes, eaves, ridge, structuredClone(more)) } });
   }
 }

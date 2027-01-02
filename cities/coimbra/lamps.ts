@@ -101,6 +101,16 @@ function fixings(town: Town, ground: Ground, solids?: Solids | null) {
     if (free(p) && solids?.met(x, z, y - 1) === undefined) lights.push(lamp(p, y, 'post', site));
   };
   const walls = town.houses.filter(h => h.floors > 1 && h.w >= 3).map(h => ({ h, ...front(h) }));
+  // Keep the original iteration order when two facades have the same score.
+  // Every point within 16 m lies in one of at most four 32 m cells.
+  const cells = new Map<string, number[]>();
+  const key = (i: number, j: number) => i + '/' + j;
+  for (let n = 0; n < walls.length; n++) {
+    const f = walls[n], id = key(Math.floor(f.x / 32), Math.floor(f.z / 32));
+    let cell = cells.get(id);
+    if (!cell) cells.set(id, cell = []);
+    cell.push(n);
+  }
   function hang(best: typeof walls[number], id: string, mount: 'gas' | 'short' | 'bell' | 'wall' | 'cast') {
     const { h, length } = best, face = openings(kit, h, town.year, ground)[0];
     if (!face) return false; // a house drawn whole by its own module may have no wall of openings
@@ -122,7 +132,14 @@ function fixings(town: Town, ground: Ground, solids?: Solids | null) {
   /** A house facing this stretch of a street. Prefer alternating sides where possible. */
   function facing(p: { x: number; z: number; nx: number; nz: number }, width: number, i: number) {
     let best: typeof walls[number] | undefined, score = Infinity;
-    for (const f of walls) {
+    const nearby: number[] = [];
+    for (let x = Math.floor((p.x - 16) / 32); x <= Math.floor((p.x + 16) / 32); x++)
+      for (let z = Math.floor((p.z - 16) / 32); z <= Math.floor((p.z + 16) / 32); z++) {
+        const cell = cells.get(key(x, z));
+        if (cell) nearby.push(...cell);
+      }
+    for (const n of nearby.sort((a, b) => a - b)) {
+      const f = walls[n];
       const dx = p.x - f.x, dz = p.z - f.z;
       if (Math.abs(dx) > 16 || Math.abs(dz) > 16) continue;
       const across = dx * f.nx + dz * f.nz, side = f.nx * p.nx + f.nz * p.nz;

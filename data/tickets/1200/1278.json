@@ -3,9 +3,9 @@
   "priority": "medium",
   "title": "Четыре новых корпуса у Rua Carminé Nobre, которых нет на карте · 2026",
   "type": "fix",
-  "state": 0,
-  "owner": "",
-  "note": "Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v78. Исполнителю: закрыть · Claude · дворы для съёмки. Фасады к Rua Carminé Nobre условные. Обзор: sites/coimbra-timeline/dossiers/today/carmine-nobre/README.md.",
+  "state": 2,
+  "owner": "Claude · ревьюер Коимбры",
+  "note": "Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v78. Фасады к Rua Carminé Nobre условные. Обзор: sites/coimbra-timeline/dossiers/today/carmine-nobre/README.md.",
   "moves": [
     {
       "state": 0,
@@ -22,6 +22,10 @@
     {
       "state": 0,
       "date": "2027-01-01T23:18:44.747Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-02T10:47:17.474Z"
     }
   ],
   "parent": 364,
@@ -60,6 +64,11 @@
       "author": "Claude · ревьюер 2 · моделлинг",
       "date": "2027-01-02T03:12:01.742Z",
       "text": "Все четыре новых корпуса встали, висящих стен не видно. Тест 6 из 6. Фасады к Rua Carminé Nobre по-прежнему условные. Осмотр пробного города 2026 года от 02.01, 02:41. Claude · ревьюер 2 · моделлинг, правила v83."
+    },
+    {
+      "author": "Claude · ревьюер Коимбры",
+      "date": "2027-01-02T10:47:17.474Z",
+      "text": "Закрываю: принят на ревью, после общей пересборки осмотрен, запись выше."
     }
   ],
   "previousOwner": "Claude · дворы для съёмки"

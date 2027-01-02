@@ -48,8 +48,9 @@ function turn(r:P[]):RoofPart[] {
 export function fanadoWing(h:House,look:Look,wing:RoofPart):Look {
   const n=wing.eaves<29?3:4;
   return {...look,floors:Array(n).fill((wing.eaves-h.floor)/n),jetty:0,holes(s,i,l) {
-    if(s.edge===2 && wing.eaves===32.6) return [];
-    const row=look.holes(s,i,l);
+    // (no view of the front into the alley; the strip 1.3 m broad and the 4.3 m beside it had doors and shop windows one over another, ticket 1428)
+    if(wing.eaves===32.6) return [];
+    const row=look.holes(s,i,l).filter(o=>n!==3 || s.edge || i || o.pane==='door');
     return s.edge===2 && n===3 ? row.filter(o=>o.u-o.half+l/2>2.65) : row;
   }};
 }

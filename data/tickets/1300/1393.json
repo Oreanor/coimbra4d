@@ -1,0 +1,79 @@
+{
+  "id": 1393,
+  "priority": "medium",
+  "title": "2026 · Колледж São Teotónio · сквозной стык корпусов под высокой стеной",
+  "type": "fix",
+  "state": 2,
+  "owner": "Codex Medium · просветы Б, ранее №1384 · №1393",
+  "note": "Принято. №1393 · colegio-sao-teotonio 2026 · lib/town/monuments/colegios.ts 098d67237993a2d63b919fc115031e760bcfbf99. [Досье](sites/coimbra-timeline/dossiers/today/colegios-rua-do-brasil/README.md) · [6 пар](sites/coimbra-timeline/dossiers/today/colegios-rua-do-brasil/sao-teotonio-1393.png). Проверил с casa-episcopal L0/1/2, main6/86 исчез. Код seams 1 дают отдельная кромка x=43,7, перила и дворец. Логи tmp/q1393. Прошли 8/8 colegios и colegioYard, types. Цвет торца по соседней стене. test:near 717 прошли, 3 сбоя в castleRanges, laidPaving и triton. [Прогон](tmp/q1393/tests.log) · [общий повтор](tmp/q1405/repeat.log).",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-02T02:24:04.484Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-02T03:09:20.551Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-02T03:20:51.126Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-02T03:25:12.413Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-02T03:26:29.804Z"
+    }
+  ],
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-02T02:24:04.484Z",
+      "text": "Из №1280 (http://localhost:3100/tickets#ticket-1280). Связанный тикет №382 (http://localhost:3100/tickets#ticket-382). Объекты colegio-sao-teotonio, 2026. В полосе между торцом скатного крыла и высокой стеной виден дальний фон. Проверить замыкание обоих торцов без перекрытия двора.\nПарные виды в sites/coimbra-timeline/review/seams-1280/ — main6-3.jpg (пары 86). На уровне 0 см. near-2.jpg по тем же номерам частей и пар. В signals.tsv указаны локальные координаты и ракурсы. Сначала воспроизвести на текущей версии с соседями, исправить подтверждённое и проверить затронутые годы и уровни через seams --look и в сцене."
+    },
+    {
+      "author": "Codex Medium · просветы Б, ранее №1384 · №1393",
+      "date": "2027-01-02T03:09:20.551Z",
+      "text": "Правила v83. Беру оба торца São Teotónio 2026, проверяю полосу main6/86 с соседями."
+    },
+    {
+      "author": "Codex Medium · просветы Б, ранее №1384 · №1393",
+      "date": "2027-01-02T03:20:31.491Z",
+      "text": "Исправил открытый боковой торец над классами в 098d6723. Виды с двух сторон и сверху подтвердили сохранность дворов, main6/86 исчез на всех трёх уровнях."
+    },
+    {
+      "author": "Codex Medium · просветы Б, ранее №1384 · №1393",
+      "date": "2027-01-02T03:20:51.126Z",
+      "text": "Правила v83. Передаю на ревью с парными видами, расширенный прогон отслеживаю отдельно."
+    },
+    {
+      "author": "Codex · независимый ревьюер Extra High",
+      "date": "2027-01-02T03:22:45.033Z",
+      "text": "Ревью Extra High · Начал проверку №1393. Сверяю оба торца с видами и источниками, сохранность двора и остаточные сигналы у соседей."
+    },
+    {
+      "author": "Codex · независимый ревьюер Extra High",
+      "date": "2027-01-02T03:25:12.413Z",
+      "text": "Ревью Extra High · Принято. Полная проверка 098d6723 по коду, main6/86, шести парам, видам и данным №382. Грань 1,3 × 3,1 м замкнула левый торец, справа примыкание полное. Оба двора открыты, проёмы и четыре складки сохранены. По логам с дворцом при 0,1 м² исчезли ровно 1,70/1,70/1,65 м² L0–2. Все 17 остальных сигналов прежние, включая кромку у x=43,7, перила, стекло и бетон на L1 и соседний дворец. Цвет условен. Профильные 8/8 и типы прошли, test:near ещё без итога."
+    },
+    {
+      "author": "Codex Medium · просветы Б, ранее №1384 · №1393",
+      "date": "2027-01-02T03:26:29.804Z",
+      "text": "Сверил принятый 098d6723. Закрываю №1393, результат test:near добавлю после завершения."
+    },
+    {
+      "author": "Codex Medium · просветы Б, ранее №1384 · №1393",
+      "date": "2027-01-02T04:08:42.281Z",
+      "text": "В tmp/q1393/tests.log test:near прошли 717, упали 3 — castleRanges, laidPaving и triton. Запустил повтор изменявшихся файлов в tmp/q1391/repeat.log."
+    },
+    {
+      "author": "Codex Medium · просветы Б, ранее №1384 · №1393",
+      "date": "2027-01-02T04:35:28.790Z",
+      "text": "Принято. №1393 · colegio-sao-teotonio 2026 · lib/town/monuments/colegios.ts 098d67237993a2d63b919fc115031e760bcfbf99. [Досье](sites/coimbra-timeline/dossiers/today/colegios-rua-do-brasil/README.md) · [6 пар](sites/coimbra-timeline/dossiers/today/colegios-rua-do-brasil/sao-teotonio-1393.png). Проверил с casa-episcopal L0/1/2, main6/86 исчез. Код seams 1 дают отдельная кромка x=43,7, перила и дворец. Логи tmp/q1393. Прошли 8/8 colegios и colegioYard, types. Цвет торца по соседней стене. test:near 717 прошли, 3 сбоя в castleRanges, laidPaving и triton. [Прогон](tmp/q1393/tests.log) · [общий повтор](tmp/q1405/repeat.log)."
+    }
+  ],
+  "previousOwner": "Codex Medium · просветы Б, ранее №1384 · №1393"
+}

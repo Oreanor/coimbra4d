@@ -39,14 +39,19 @@ export const saoJoseFirst: Builder = (kit, _it, ground, detail) => {
 export const carmoChapel: Builder = (kit, it, ground, detail) => {
   const [w, d, h] = it.size, H = w / 2, E = h * 0.66, near = detail === 0, f = facade(kit, 0, 0, 0, 1), old: Skin = { wall: 'white', trim: 'stoneOld', roof: 'tile' };
   wing(kit, { box: [-H, -d, H, -0.3], eaves: E, rise: h * 0.2, along: 'z', roof: 'gable', skin: old, faces: { f: [], b: [], l: [], r: [] }, over: 0.25 }, ground, detail);
-  kit.material = 'white'; const foot = footOf(ground, [-H, -0.3, H, 2]); f.panel(-H, H, foot, E, 0);
+  kit.material = 'white'; const foot = footOf(ground, [-H, -0.3, H, 2]);
+  // At close range the cornice of wing() already has ends on both side walls.
+  f.block(-H, H, foot, near ? E - 0.42 : E, -0.3, 0, false, false);
+  if (near) f.block(-H, H, E - 0.42, E, -0.3 + 0.25 * 0.55, 0, false, false);
   shaped(f, 0, [[H, E], [H, E + 0.25], [H * 0.62, E + 0.5], [H * 0.36, E + h * 0.24], [0, E + h * 0.3]], -0.4, 0, true);
   // the forecourt, down to the ground
   kit.material = 'stoneOld'; kit.box(0, 0.9, foot, 0, H, 0.9, [false, true]);
   if (detail === 2) { kit.material = 'dark'; f.panel(-0.7, 0.7, 0, 2.6, 0.1); return; }
   portal(f, { half: 0.7, top: 2.1, rise: 0.45, beam: 3.2, gable: 'round', columns: 0, out: 0.28, door: 'dark' }, 'stoneOld', detail);
   for (const s of [-1, 1]) {
-    pilaster(f, s * (H - 0.25), 0.25, 0, E, 0.12, detail);
+    const u = s * (H - 0.25);
+    if (near) pilaster(f, u, 0.25, 0, E, 0.12, detail);
+    else f.block(u - 0.25, u + 0.25, 0, E, 0, 0.12);
     kit.material = 'dark'; f.panel(s * H * 0.6 - 0.16, s * H * 0.6 + 0.16, 1.3, 2.5, 0.04);
     kit.material = 'stoneOld'; f.block(Math.min(s * 1.05, s * (H - 0.5)), Math.max(s * 1.05, s * (H - 0.5)), 0, 0.45, 0, 0.42);
     if (near) finial(kit, s * (H - 0.3), -0.2, E + 0.25, 0.9, detail);

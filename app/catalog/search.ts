@@ -15,8 +15,10 @@ export type Filter = {
   copy: boolean;
 };
 
-export type Search = Filter & { limit: number };
+export type Search = Filter & { limit: number; offset?: number };
+export type RequestPage = Search & { revision: number };
 export type Page = { rows: { id: number; source: Source }[]; total: number; matches: number };
+export type Reply = Page & { revision: number; offset: number };
 
 const normalize = (s: string) =>
   s
@@ -44,7 +46,7 @@ export function catalogueIndex(sources: Source[]) {
   const keys = sources.map((r) => normalize([r.title, ...r.info, ...r.objects].join(' ')));
   let previous: Filter | undefined;
   let ids: number[] = [];
-  return ({ query, group, usage, copy, limit }: Search): Page => {
+  return ({ query, group, usage, copy, limit, offset = 0 }: Search): Page => {
     query = normalize(query);
     if (
       !previous ||
@@ -61,7 +63,7 @@ export function catalogueIndex(sources: Source[]) {
         if (matchesUsage(source, usage) && words.every((word) => keys[i].includes(word))) ids.push(i);
       });
     }
-    const rows = ids.slice(0, limit).map((id) => ({ id, source: sources[id] }));
+    const rows = ids.slice(offset, offset + limit).map((id) => ({ id, source: sources[id] }));
     return { rows, matches: ids.length, total: sources.length };
   };
 }

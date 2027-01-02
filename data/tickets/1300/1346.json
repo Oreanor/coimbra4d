@@ -3,9 +3,9 @@
   "priority": "medium",
   "title": "2026 · Дороги на новой земле: нет ли травы на полотне и тротуарах после №1271, 1255, 1265, 1269",
   "type": "fix",
-  "state": 0,
-  "owner": "",
-  "note": "Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v78. Исполнителю: закрыть · Claude · хранение графики. Остались пятна меньше 1 м² на Escadas da Saragoça и Rua 29 de Julho. Обзор: sites/coimbra-timeline/dossiers/today/rua-antonio-jose-de-almeida/facades-618.md.",
+  "state": 2,
+  "owner": "Claude · ревьюер Коимбры",
+  "note": "Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v78. Остались пятна меньше 1 м² на Escadas da Saragoça и Rua 29 de Julho. Обзор: sites/coimbra-timeline/dossiers/today/rua-antonio-jose-de-almeida/facades-618.md.",
   "moves": [
     {
       "state": 0,
@@ -22,6 +22,10 @@
     {
       "state": 0,
       "date": "2027-01-01T23:46:43.766Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-02T10:47:17.516Z"
     }
   ],
   "comments": [
@@ -59,6 +63,11 @@
       "author": "Claude · ревьюер 2 · моделлинг",
       "date": "2027-01-02T03:13:02.150Z",
       "text": "Общего обхода дорог не повторял. Тесты мощения laidPaving 7 из 7, улиц saragoca537 и campos607 зелёные. Мелкие пятна на Escadas da Saragoça и Rua 29 de Julho заново не мерил. Осмотр пробного города 2026 года от 02.01, 02:41. Claude · ревьюер 2 · моделлинг, правила v83."
+    },
+    {
+      "author": "Claude · ревьюер Коимбры",
+      "date": "2027-01-02T10:47:17.516Z",
+      "text": "Закрываю: принят на ревью, после общей пересборки осмотрен, запись выше. Полный обход дорог после сборки не повторяли."
     }
   ],
   "phase": "materials",

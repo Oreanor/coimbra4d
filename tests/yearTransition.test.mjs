@@ -42,6 +42,7 @@ function timeline(t, { plain = true, preload = false } = {}) {
           this.pictures++;
         },
         turnFor: () => true,
+        usable: true,
         placeShare: () => 1,
         drawAside: t.mock.fn(),
         shadersInto: () => () => true,
@@ -53,6 +54,7 @@ function timeline(t, { plain = true, preload = false } = {}) {
         setAside() {},
         takePage: t.mock.fn(),
         putAway: t.mock.fn(),
+        stopLoading: t.mock.fn(),
         remove: t.mock.fn(),
         showHouses: t.mock.fn(),
         setNear: t.mock.fn(),
@@ -129,6 +131,7 @@ test('preloaded year stays invisible and the same map is reused for a moving wav
   until(() => years.running);
   assert.equal(years.running.plain, false);
   assert.equal(maps.length, 2);
+  assert.equal(maps[1].stopLoading.mock.callCount(), 0);
   until(() => !years.preparing);
   assert.deepEqual(ended, [1]);
   assert.deepEqual(changed, [1]);
@@ -149,6 +152,7 @@ test('failed map is discarded, a retry succeeds and quick changes skip unwanted 
   assert.equal(years.visibleMap, maps[0]);
   years.ask(1);
   until(() => !years.preparing);
+  assert.equal(maps[1].stopLoading.mock.callCount(), 1);
   assert.equal(maps[1].remove.mock.callCount(), 1);
   assert.deepEqual(changed, [1]);
   assert.equal(years.front, maps[2]);

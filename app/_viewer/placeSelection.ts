@@ -35,6 +35,22 @@ export function placeSelection({ eye, years, ui, names, year, show, drop }: Sele
       ? null
       : { at: eye.at, altitude: eye.altitude, heading: eye.heading, tilt: eye.tilt };
 
+  // The chosen building and the spot we stop at can lie in different squares.
+  // Keep the request on the visible year only, for the lifetime of this flight.
+  let loading: { flight: Flight; goal: Goal; town: typeof years.visibleMap.town } | null = null;
+  const followFlight = (goal?: Goal) => {
+    if (!loading && !goal) return;
+    const flight = eye.flight,
+      town = flight && years.visibleMap.town;
+    if (loading && loading.flight === flight) {
+      if (loading.town === town) return;
+      goal = loading.goal;
+    }
+    loading?.town?.anticipate();
+    loading = flight && goal ? { flight, goal, town } : null;
+    if (loading) town?.anticipate(loading.goal.at, loading.flight.to.at);
+  };
+
   /**
    * To a place one has touched: over the roofs and down before it. What one stands before already is shown from another side:
    * the second time it is touched, or at once if it has nothing to tell.
@@ -48,6 +64,7 @@ export function placeSelection({ eye, years, ui, names, year, show, drop }: Sele
       still = Math.hypot(east, north, from.altitude - (last?.at.altitude ?? 0)) < STILL;
     if (goal.off != null || !(still || isThere(from, goal, map))) eye.flight = new Flight(from, goal, map);
     else if (again || !story) eye.flight = new Flight(from, goal, map, turnedBy(from, goal, map));
+    followFlight(goal);
     last = { it, at: eye.flight?.to ?? from };
     if (eye.flight && calm.matches) eye.glide(eye.flight.seconds);
     if (!story) drop();
@@ -133,8 +150,10 @@ export function placeSelection({ eye, years, ui, names, year, show, drop }: Sele
     chosen: () => (typeof last?.it === 'string' ? last.it : undefined),
     cancel() {
       pending = null;
+      followFlight();
     },
     step(now: number) {
+      followFlight();
       if (ui.inert && !eye.flight) ui.inert = false;
       if (pending && (!eye.flight || now >= pending.after)) {
         pending.story();

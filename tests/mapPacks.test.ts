@@ -155,7 +155,7 @@ test('a missing prepared square loads the drawing code on demand and completes',
   ] };
   let requests = 0;
   const reader = { block: async () => { requests++; throw new Error('test missing square'); } } as unknown as MapReader;
-  const view = new TownView(data, standaloneUniforms(), () => 20, { reader });
+  const view = new TownView(data, standaloneUniforms(), () => 20, { lights: [], reader });
   try {
     view.choose(new Vector3(12, 24, 12));
     for (let i = 0; i < 100 && !view.ready; i++) {

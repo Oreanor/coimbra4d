@@ -1,5 +1,5 @@
 {
-  "version": 83,
+  "version": 84,
   "files": {
     "AGENTS.md": {
       "version": 81,
@@ -46,8 +46,8 @@
       "hash": "abae5ac1c3ab95871980dc0fbf5654a7e35cc1d909255d033f49522fd5fa2cbd"
     },
     "methodology/08-verification.md": {
-      "version": 82,
-      "hash": "2f838e03d270a0890251b5a7bc22bc3939a641a1a18bead52393d82838bf230d"
+      "version": 84,
+      "hash": "67c5da1b6a0c956d25e414beb22f5f3fcb42991ab8b44a1cc97dc25cd35fcd4f"
     },
     "methodology/09-coordination.md": {
       "version": 81,

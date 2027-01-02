@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { CLOUD_PICTURE } from './cloudPicture.ts';
 import { SKY_LIGHT, SKY_PLACE, skyUniforms } from '../src/world3d/map/shaders/skyLight.ts';
 import type { Lighting } from '../src/world3d/map/lighting.ts';
 
@@ -8,7 +9,10 @@ import type { Lighting } from '../src/world3d/map/lighting.ts';
 
 /** the picture: all round by from the horizon to overhead (finer near the horizon) */
 const WIDE = 5120, HIGH = 1152, TILE = 128, NOISE = 128, COVER = 1024, COVER_REACH = 60_000;
-const TILES = WIDE / TILE * HIGH / TILE;
+const COLUMNS = WIDE / TILE, ROWS = HIGH / TILE;
+const TILES = COLUMNS * ROWS;
+// toward() normalizes every cached and requested direction. Empty slots have dot zero.
+const SAME_LIGHT = Math.cos(0.02), STILL_LIGHT = Math.cos(0.0004);
 /** the heaps' flat feet and their highest tops, m over the sea; and the veil far over them */
 const LAYER = { foot: 1350, thick: 1500, veil: 8600 };
 
@@ -164,6 +168,7 @@ const VERTEX = /* glsl */ `
   }
 `;
 const FRAGMENT = /* glsl */ `
+  ${CLOUD_PICTURE}
   uniform vec3 uFogColor;
   uniform sampler2D uNow;
   uniform sampler2D uBefore;
@@ -177,8 +182,7 @@ const FRAGMENT = /* glsl */ `
     float turn = atan(dir.z, dir.x) / 6.28318531 + 0.5, up = sqrt(max(asin(clamp(dir.y, 0.0, 1.0)), 0.0) / 1.5707963);
     vec2 at = vec2(turn, clamp(up, 0.0005, 0.9995));
     // (no smaller copies: at the seam behind the turn they would be asked for wrongly)
-    vec4 c = textureLod(uNow, at, 0.0);
-    if (uFresh < 1.0) c = mix(textureLod(uBefore, at, 0.0), c, uFresh);
+    vec4 c = cloudPicture(uNow, uBefore, at, uFresh);
     if (c.a < 0.004) discard;
     vec3 back = skyAt(dir);
     vec3 cloud = uLit * (c.r * c.r * 8.0) + uShade * (c.g * c.g);
@@ -203,6 +207,10 @@ export class CloudSky {
   /** the light each is of */
   private readonly lights = this.pictures.map(() => new THREE.Vector3());
   private now = 0;
+  private previous = -1;
+  private fadingBack = false;
+  private centre = 0;
+  private readonly sector = new THREE.Vector3();
   /** being worked on, up to `tile` */
   private working = -1;
   private tile = TILES;
@@ -210,6 +218,8 @@ export class CloudSky {
   private readonly light = new THREE.Vector3();
   private readonly coming = new THREE.Vector3();
   private readonly asked = new THREE.Vector3();
+  private readonly destination = new THREE.Vector3();
+  private readonly previousGoal = new THREE.Vector3();
   private still = 0;
   private slices = 0;
   private readonly scene = new THREE.Scene();
@@ -230,7 +240,7 @@ export class CloudSky {
     this.mesh = new THREE.Mesh(ball, new THREE.ShaderMaterial({
       name: 'CloudSky', vertexShader: VERTEX, fragmentShader: FRAGMENT, side: THREE.DoubleSide, depthWrite: false,
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation, premultipliedAlpha: true,
-      uniforms: { ...skyUniforms, uFogColor: { value: new THREE.Color() }, uEye: { value: new THREE.Vector3() }, uSkyReach: { value: 1e5 }, uNow: { value: null }, uBefore: { value: null }, uFresh: { value: 1 }, uLit: { value: new THREE.Color() }, uShade: { value: new THREE.Color() } },
+      uniforms: { ...skyUniforms, uFogColor: { value: new THREE.Color() }, uEye: { value: new THREE.Vector3() }, uSkyReach: { value: 1e5 }, uNow: { value: null }, uBefore: { value: null }, uFresh: { value: 1 }, uCloudSector: { value: this.sector }, uLit: { value: new THREE.Color() }, uShade: { value: new THREE.Color() } },
     }));
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = -18; // over the stars, as the engine's own
@@ -271,17 +281,19 @@ export class CloudSky {
   }
 
   /** `calm`: nothing moves, there is time for the picture of the hour to come */
-  update(renderer: THREE.WebGLRenderer, eye: THREE.Vector3, reach: number, light: Lighting, calm = true) {
+  update(renderer: THREE.WebGLRenderer, eye: THREE.Vector3, reach: number, light: Lighting, calm = true, hourLight?: Lighting, bearing = 0) {
     const now = performance.now(), dt = Math.min(0.1, (now - this.last) / 1000), u = this.mesh.material.uniforms;
     this.last = now;
-    const old = this.asked.clone();
     CloudSky.toward(light, this.asked);
-    this.still = this.asked.angleTo(old) < 0.0004 ? this.still + 1 : 0;
-    if (this.still > 4 || !this.ready) this.see(this.asked, this.ready && this.still > 60 ? this.coming : null);
+    // Work on the selected hour while the clock rolls. Never bake each intermediate sun position.
+    const goal = this.ready && hourLight ? CloudSky.toward(hourLight, this.destination) : this.asked;
+    this.still = goal.dot(this.previousGoal) > STILL_LIGHT ? this.still + 1 : 0;
+    this.previousGoal.copy(goal);
+    if (this.still > 4 || !this.ready) this.see(goal, this.ready && !hourLight && this.still > 60 ? this.coming : null);
     // (what is waited for goes faster than what is only made ready)
-    const asked = this.light.angleTo(this.asked) < 0.02;
-    if (this.slices < NOISE || this.working >= 0 && (asked || calm || !this.ready)) this.work(renderer, !this.ready ? 64 : asked ? 3 : 1);
-    u.uFresh.value = Math.min(1, u.uFresh.value + dt / 1.6);
+    const asked = this.light.dot(goal) > SAME_LIGHT;
+    if (this.slices < NOISE || this.working >= 0 && (asked || calm || !this.ready)) this.work(renderer, !this.ready ? 64 : asked ? 3 : 1, bearing);
+    this.blend(dt / 1.6, asked);
     u.uEye.value.copy(eye);
     u.uSkyReach.value = reach;
     u.uFogColor.value.copy(light.sky);
@@ -290,8 +302,11 @@ export class CloudSky {
     u.uShade.value.setRGB(horizon[0] * 0.4 + zenith.r * 0.42 + 0.03 * day, horizon[1] * 0.4 + zenith.g * 0.38 + 0.02 * day, horizon[2] * 0.4 + zenith.b * 0.3);
   }
 
-  /** There is a picture in hand, or one coming up: the map is to go on drawing. */
-  get busy() { return this.working >= 0 || this.slices < NOISE || this.mesh.material.uniforms.uFresh.value < 1; }
+  /** Keep drawing even while waiting for the new light to settle on a still map. */
+  get busy() {
+    return !this.ready || this.working >= 0 || this.mesh.material.uniforms.uFresh.value < 1 ||
+      !this.matches(this.now, this.asked);
+  }
 
   /** The light of the hour to come: its picture is made ready while nothing happens. */
   foresee(light: Lighting) {
@@ -299,24 +314,53 @@ export class CloudSky {
     this.still = 0; // (or it would be begun at once, over the one made ready for the hour now coming)
   }
 
+  private matches(i: number, light: THREE.Vector3) {
+    return this.lights[i].dot(light) > SAME_LIGHT;
+  }
+
   /** Shows the picture for a light, or sets about it; after that the one for the light to come. */
   private see(light: THREE.Vector3, next: THREE.Vector3 | null) {
-    const like = (i: number, l: THREE.Vector3) => this.lights[i].lengthSq() > 0 && this.lights[i].angleTo(l) < 0.02;
-    if (!like(this.now, light)) {
-      const made = this.pictures.findIndex((_, i) => i !== this.now && i !== this.working && like(i, light));
-      if (made >= 0) return this.show(made);
-      if (this.working < 0 || !like(this.working, light)) this.begin(light);
-    } else if (next && next.lengthSq() > 0 && this.working < 0 && !this.pictures.some((_, i) => like(i, next))) this.begin(next);
+    const current = this.matches(this.now, light);
+    const made = current ? -1 : this.pictures.findIndex((_, i) => i !== this.now && i !== this.working && this.matches(i, light));
+    if (!current && made < 0) {
+      if (this.working < 0 || !this.matches(this.working, light)) this.begin(light);
+      return;
+    }
+    // A quick return to a cached hour can leave hundreds of obsolete tiles queued.
+    if (this.working >= 0 && !this.matches(this.working, this.coming)) {
+      this.lights[this.working].set(0, 0, 0);
+      this.working = -1;
+    }
+    if (made >= 0) {
+      // The clock may not have reached this light yet, even if its picture is cached.
+      if (this.matches(made, this.asked)) this.show(made);
+      return;
+    }
+    if (next && next.lengthSq() > 0 && this.working < 0 && !this.pictures.some((_, i) => this.matches(i, next))) this.begin(next);
   }
   private begin(light: THREE.Vector3) {
-    const u = this.mesh.material.uniforms, fading = u.uFresh.value < 1;
-    // (never into the one on show, nor the one it is still coming out of)
-    const free = this.pictures.findIndex((it, i) => i !== this.now && !(fading && it.texture === u.uBefore.value));
+    // Keep the last complete hour even after its fade. Only the third slot is speculative.
+    const free = this.working >= 0 ? this.working :
+      this.pictures.findIndex((_, i) => i !== this.now && i !== this.previous);
     this.working = free; this.tile = 0;
     this.lights[free].copy(light); this.light.copy(light);
   }
   private show(i: number) {
     const u = this.mesh.material.uniforms;
+    // On a return to the last hour, run the same blend backwards. Both the
+    // full panorama and the already visible sector keep their current weights.
+    if (u.uFresh.value >= 0 && u.uFresh.value < 1) {
+      if (i === this.previous) {
+        this.previous = this.now;
+        this.now = i;
+        this.fadingBack = !this.fadingBack;
+      }
+      // A third complete picture stays cached. see() picks it up after this blend.
+      return;
+    }
+    this.fadingBack = false;
+    if (u.uFresh.value >= 0 || u.uNow.value !== this.pictures[i].texture) this.sector.z = 0;
+    this.previous = this.ready ? this.now : -1;
     u.uBefore.value = this.pictures[this.now].texture;
     u.uNow.value = this.pictures[i].texture;
     u.uFresh.value = this.ready ? 0 : 1;
@@ -324,8 +368,55 @@ export class CloudSky {
     this.ready = this.mesh.visible = true;
   }
 
+  /** During a partial reveal, now still names the last complete picture. Only
+   * show() promotes the new one. Never interrupt a fade between complete skies. */
+  private blend(step: number, requested: boolean) {
+    const u = this.mesh.material.uniforms, fresh = u.uFresh;
+    // Both texture slots are occupied. Finish within the first quarter of the
+    // usual fade while the clock is already heading to a third hour.
+    if (fresh.value >= 0 && fresh.value < 1 && !this.matches(this.now, this.previousGoal) &&
+        !this.matches(this.previous, this.previousGoal)) step *= 4;
+    if (this.fadingBack) {
+      fresh.value = Math.max(0, fresh.value - step);
+      this.sector.z = Math.max(0, this.sector.z - step);
+      if (!fresh.value && !this.sector.z) {
+        this.fadingBack = false;
+        u.uNow.value = this.pictures[this.now].texture;
+        fresh.value = 1;
+      }
+      return;
+    }
+    if (fresh.value >= 0 && fresh.value < 1) {
+      fresh.value = Math.min(1, fresh.value + step);
+      if (this.sector.z > 0) this.sector.z = Math.min(1, this.sector.z + step);
+      if (fresh.value === 1) this.sector.z = 0;
+      return;
+    }
+    // Both sides must be complete, including a texel for linear filtering.
+    const pairs = this.tile / (2 * ROWS);
+    if (this.ready && requested && this.still > 4 && this.working >= 0 && pairs >= 1 &&
+        this.matches(this.working, this.asked) && !this.matches(this.now, this.asked)) {
+      u.uBefore.value = this.pictures[this.now].texture;
+      u.uNow.value = this.pictures[this.working].texture;
+      fresh.value = -1;
+      // Reveal one pair while the next is drawn, never beyond the last finished pair.
+      const radius = Math.max(1, pairs - 1) / COLUMNS - 1 / WIDE;
+      this.sector.set(this.centre / COLUMNS, radius, Math.min(1, this.sector.z + step));
+    } else if (fresh.value < 0) {
+      // Ease back during the existing five-frame wait for a new selection.
+      if (this.still <= 4 && this.working >= 0 && this.sector.z > 0.2) {
+        this.sector.z -= 0.2;
+        return;
+      }
+      // The clock moved again. Drop the partial view before reusing its slot.
+      u.uNow.value = this.pictures[this.now].texture;
+      fresh.value = 1;
+      this.sector.z = 0;
+    }
+  }
+
   /** So many pieces of the picture in hand. */
-  private work(renderer: THREE.WebGLRenderer, tiles: number) {
+  private work(renderer: THREE.WebGLRenderer, tiles: number, bearing = 0) {
     const before = renderer.getRenderTarget(), clears = renderer.autoClear;
     renderer.autoClear = false;
     if (this.slices < NOISE) {
@@ -338,8 +429,11 @@ export class CloudSky {
         renderer.render(this.scene, this.camera);
       }
     } else {
-      const target = this.pictures[this.working], across = WIDE / TILE;
+      const target = this.pictures[this.working];
       if (this.tile === 0) {
+        // North is -Z (a quarter turn in the texture). Fix the order for this
+        // picture so turning the camera cannot leave holes or repeat tiles.
+        this.centre = THREE.MathUtils.euclideanModulo(Math.round((0.25 + bearing / 360) * COLUMNS), COLUMNS);
         this.quad.material = this.coverPass;
         renderer.setRenderTarget(this.cover);
         renderer.render(this.scene, this.camera);
@@ -347,18 +441,36 @@ export class CloudSky {
       this.quad.material = this.heaps;
       target.scissorTest = true;
       for (let n = 0; n < tiles && this.tile < TILES; n++, this.tile++) {
-        target.scissor.set(this.tile % across * TILE, Math.floor(this.tile / across) * TILE, TILE, TILE);
+        const column = Math.floor(this.tile / ROWS);
+        const offset = column % 2 ? -(column + 1) / 2 : column / 2;
+        const x = (this.centre + offset + COLUMNS) % COLUMNS;
+        target.scissor.set(x * TILE, this.tile % ROWS * TILE, TILE, TILE);
         renderer.setRenderTarget(target);
         renderer.render(this.scene, this.camera);
       }
-      if (this.tile >= TILES) this.working = -1; // (`see` puts it up if it is the one asked for)
+      if (this.tile >= TILES) {
+        const made = this.working;
+        this.working = -1;
+        // Startup preparation leaves the final light check to the first real frame.
+        if (this.ready && this.still > 4 && this.matches(made, this.previousGoal) &&
+            !this.matches(this.now, this.asked) && this.matches(made, this.asked)) this.show(made);
+      }
     }
     renderer.setRenderTarget(before);
     renderer.autoClear = clears;
   }
 
   /** The graphics card has lost everything: all over again. */
-  forget() { this.slices = 0; this.working = -1; for (const light of this.lights) light.set(0, 0, 0); this.ready = this.mesh.visible = false; }
+  forget() {
+    this.slices = 0; this.working = this.previous = -1;
+    this.fadingBack = false;
+    this.sector.z = 0;
+    const u = this.mesh.material.uniforms;
+    u.uNow.value = u.uBefore.value = null;
+    u.uFresh.value = 1;
+    for (const light of this.lights) light.set(0, 0, 0);
+    this.ready = this.mesh.visible = false;
+  }
 
   dispose() {
     for (const it of [...this.pictures, this.noise, this.cover, this.noisePass, this.coverPass, this.heaps, this.quad.geometry, this.mesh.geometry, this.mesh.material]) it.dispose();

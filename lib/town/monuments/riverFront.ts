@@ -1,4 +1,5 @@
 import type { Builder } from '../build.ts';
+import { besideWalk } from '../navarroWalk.ts';
 import type { Monument } from '../city.ts';
 import { deck, faceOf } from './estrela.ts';
 import { hotelAvenida } from './hotelAvenida.ts';
@@ -35,7 +36,8 @@ function hipped(kit: MeshKit, [a, b, c, d]: readonly P[], y: number, rise: numbe
 export const bermudesBank: Builder = bankHouse;
 
 /** tourismHouse: the low pink corner at the foot of the Couraca: two floors under a flat roof, tall green glass below. Measured for 2026 in turismo2026.ts, for 1960 in portagem1960.ts. */
-export const tourismHouse: Builder = (kit, it, ground, detail, year) => {
+export const tourismHouse: Builder = (kit, it, land, detail, year) => {
+  const ground = it.turn === 180 ? besideWalk(land, it.at, it.floor ?? 0, year ?? 2026) : land;
   if (year===1960 && it.id==='portagem-tourism' && it.outline?.length===6) return turismo1960(kit,it,ground,detail,year);
   if (year===2026 && it.id==='portagem-tourism' && it.turn===180 && it.floor===24.4 &&
     JSON.stringify(it.outline)==='[[-297.7,236.9],[-284,249.2],[-280.3,244.2],[-283.5,241.9],[-286.3,237.8],[-295.4,232.8]]') return turismo2026(kit,it,ground,detail,year);

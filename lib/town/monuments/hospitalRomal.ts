@@ -118,10 +118,15 @@ function chimney(kit: MeshKit) {
   const { f, half } = wallFace(kit, local(CORNER), local(END)), at = (u: number) => u + .75 - half;
   const a = at(5.48), b = at(6.62), y = (n: number) => n - FLOOR;
   kit.material = 'limeSand'; f.block(a - .04, b + .04, y(18.6), y(21.6), -.3, .54);
-  kit.material = 'brick'; f.block(a, b, y(21.6), y(31.75), -.55, .48);
-  kit.material = 'white'; f.block(b, b + .3, y(28.9), y(31), -.5, .2);
-  kit.material = 'stoneOld'; f.block(a - .13, b + .13, y(31.75), y(31.95), -.68, .61);
-  f.block(a - .05, b + .05, y(31.95), y(32.15), -.6, .53);
+  // Above the tiles the shaft and its cap are also seen from the courtyard.
+  const solid = (l: number, r: number, low: number, high: number, back: number, front: number) => {
+    f.block(l, r, low, high, back, front);
+    kit.quad(f.at(l, low, back), f.at(r, low, back), f.at(r, high, back), f.at(l, high, back), f.out.clone().negate());
+  };
+  kit.material = 'brick'; solid(a, b, y(21.6), y(31.75), -.55, .48);
+  kit.material = 'white'; solid(b, b + .3, y(28.9), y(31), -.5, .2);
+  kit.material = 'stoneOld'; solid(a - .13, b + .13, y(31.75), y(31.95), -.68, .61);
+  solid(a - .05, b + .05, y(31.95), y(32.15), -.6, .53);
   const mid = (a + b) / 2, tip = f.at(mid, y(33.15), -.03);
   const base = [[-.2, -.23], [.2, -.23], [.2, .17], [-.2, .17]].map(([u, d]) => f.at(mid + u, y(32.15), d));
   base.forEach((p, i) => { const q = base[(i + 1) % 4]; kit.tri(p, q, tip, p.clone().add(q).multiplyScalar(.5).sub(f.at(mid, y(32.15), -.03))); });

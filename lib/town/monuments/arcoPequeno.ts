@@ -5,7 +5,7 @@ import { arm, head, kingsArms, madonna, placed, plate, run, type Coat, type Face
 
 // The small arch of Almedina, the gate of the barbican, from the 16th century on. Its front is laid flat from two photographs of 2025 whose cameras were solved
 // together, its width between its two neighbours and its top off the laser survey: 5.6 m wide at the face, 9.85 m high, the opening 3.85 by 4.45 m. The upper floors
-// and the case of the Virgin: the drawing by Adães Bermudes of 1921 (O Instituto 88, 1935, p. 216). What its back looks like is not known. Measures, sources and what is a guess: ticket 221,
+// and the case of the Virgin: the drawing by Adães Bermudes of 1921 (O Instituto 88, 1935, p. 216). Its back to the little square, as it is today: a round panorama of March 2019, within 0.2 m (ticket 1427, wall-1427.md); what it was like before 1971 is not known. Measures, sources and what is a guess: ticket 221,
 // sites/coimbra-timeline/dossiers/today/arco-de-almedina/README.md. Heights are over the street under the arch. look: way, high, rise: the opening; state.
 
 /** Half the opening, from the springing to its point: nearly round at the haunches, a little flattened above and hardly pointed; traced on the photograph. */
@@ -15,6 +15,8 @@ export function opening(half: number, crown: number, rise: number, foot: number,
   const right = HAUNCH.filter((_, i) => i % step === 0).map(([u, y]): P2 => [u * half, crown - rise + y * rise]);
   return [[-half, foot], ...right.map(([u, y]): P2 => [-u, y]), ...right.slice(0, -1).reverse(), [half, foot]];
 }
+/** The window over the arch on the side of the little square: its middle and half its width as one sees it from there, its foot and its head over the street. */
+export const REAR_LIGHT = { u: -1.53, half: 0.49, y0: 7.1, y1: 8.42 } as const;
 const RING = 0.46, BED = 5.0, CORNICE = 8.43;
 /** Behind the outer arch the way is wider and its vault higher and flat, to let the leaves of the gate stand open: half its width, its springing and its top, read through the arch on
  * the photograph. How thick the outer arch is cannot be seen: a guess. */
@@ -178,6 +180,20 @@ function ringStones(f: Facade, line: readonly P2[], half: number, foot: number, 
   }
 }
 
+/** The upper wall towards the little square with its one sash window of four lights by four in a flat frame of stone. */
+function rearLight(f: Facade, W: number, bed: number, top: number, detail: number) {
+  const { kit } = f, { u, half, y0, y1 } = REAR_LIGHT, a = u - half, b = u + half, wall = kit.material, B = 0.16;
+  if (detail === 2) { f.panel(-W, W, bed, top, 0); kit.material = 'glass'; f.panel(a, b, y0, y1, 0.03); kit.material = wall; return; }
+  f.wall(-W, W, bed, top, [{ u, half, y0, spring: y1, rise: 0 }], 1, { depth: 0.12, reveal: 'stoneAnca', back: 'glass' });
+  kit.material = 'stoneAnca';
+  for (const [p, q, e, t] of [[a - B, a, y0, y1], [b, b + B, y0, y1], [a - B, b + B, y1, y1 + B], [a - B, b + B, y0 - B, y0]]) f.block(p, q, e, t, 0, 0.02);
+  kit.material = 'white';
+  const bar = (p: number, q: number, e: number, t: number, d = -0.085) => f.block(p, q, e, t, -0.115, d), m = (y0 + y1) / 2;
+  for (const [p, q, e, t] of [[a, a + 0.05, y0, y1], [b - 0.05, b, y0, y1], [a + 0.05, b - 0.05, y0, y0 + 0.06], [a + 0.05, b - 0.05, y1 - 0.05, y1], [a + 0.05, b - 0.05, m - 0.025, m + 0.025]]) bar(p, q, e, t, -0.07);
+  if (detail === 0) { for (const i of [1, 2, 3]) bar(a + 2 * half * i / 4 - 0.012, a + 2 * half * i / 4 + 0.012, y0 + 0.06, y1 - 0.05); for (const y of [(y0 + m) / 2, (m + y1) / 2]) bar(a + 0.05, b - 0.05, y - 0.012, y + 0.012); }
+  kit.material = wall;
+}
+
 export const arcoPequeno: Builder = (kit: MeshKit, it, ground, detail, year) => {
   const [w, d, h] = it.size, W = w / 2, look = it.look ?? {}, half = Number(look.way ?? 3.85) / 2, crown = Number(look.high ?? 4.45), rise = Number(look.rise ?? 2.2), state = String(look.state ?? 'now'), near = detail === 0;
   const foot = under(ground, [-W, -d, W, 0]), line = opening(half, crown, rise, foot, detail === 2 ? 2 : 1), wall = 'clayPale';
@@ -189,8 +205,11 @@ export const arcoPequeno: Builder = (kit: MeshKit, it, ground, detail, year) => 
     kit.material = wall;
     for (const k of [-1, 1]) f.panel(Math.min(k * side, k * W), Math.max(k * side, k * W), foot, bed, 0);
     for (let i = 1; i + 2 < way.length; i++) { const [p, q] = [way[i], way[i + 1]]; kit.quad(f.at(...p, 0), f.at(...q, 0), f.at(q[0], bed, 0), f.at(p[0], bed, 0), f.out); }
-    if (s > 0 && detail < 2) f.wall(-W, W, bed, top, [{ u: 1.67, half: 0.61, y0: 5.75, spring: 7.93, rise: 0 }], 1, { depth: 0.15, reveal: 'stoneAnca' }); else f.panel(-W, W, bed, top, 0);
+    if (s > 0 && detail < 2) f.wall(-W, W, bed, top, [{ u: 1.67, half: 0.61, y0: 5.75, spring: 7.93, rise: 0 }], 1, { depth: 0.15, reveal: 'stoneAnca' });
+    else if (s < 0 && state === 'now') rearLight(f, W, bed, top, detail);
+    else f.panel(-W, W, bed, top, 0);
     if (s > 0 && detail < 2) ringStones(f, line, half, foot, near);
+    if (s < 0 && detail < 2 && state === 'now') ringStones(f, rear, REAR.half, foot, near);
   }
   // the outer arch, the shoulder behind it and the wider way for the leaves
   const barrel = (w: readonly P2[], z0: number, z1: number) => { for (let i = 0; i + 1 < w.length; i++) { const [p, q] = [w[i], w[i + 1]]; kit.quad(v3(p[0], p[1], z0), v3(q[0], q[1], z0), v3(q[0], q[1], z1), v3(p[0], p[1], z1), v3(-(p[0] + q[0]), i && i + 2 < w.length ? -1.5 : 0, 0)); } };

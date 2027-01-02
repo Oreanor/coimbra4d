@@ -132,13 +132,13 @@ test('the shadows are drawn a piece at a time, a whole map before it is shown, a
   for (let i = 0; i < 300; i++) { eye.x += 260 * 0.033; const n = frame(); if (i >= 100) drawn += n; }
   assert.ok(drawn / 200 < 3.2, `${(drawn / 200).toFixed(1)} pieces a frame`);
 });
-test('there is room for all the maps from the start, by night too, and again once the card has lost everything', () => {
+test('night skips target allocation, first daylight and context restoration get all four full-size targets', () => {
   const { renderer, scene } = stage(), shade = new StillShade(shadowUniforms(), 'medium', () => true), eye = new THREE.Vector3(0, 12, 0), room: number[] = [];
   renderer.initRenderTarget = (target) => { room.push(target.width); };
   shade.update(renderer, scene, eye, 10, SUN, 0, 1000);
-  assert.deepEqual(room.sort(), [3072, 3072, 4096, 4096]);
+  assert.equal(room.length, 0);
   shade.update(renderer, scene, eye, 10, SUN, 1, 1033);
-  assert.equal(room.length, 4);
+  assert.deepEqual(room.sort(), [3072, 3072, 4096, 4096]);
   shade.forget();
   shade.update(renderer, scene, eye, 10, SUN, 1, 1066);
   assert.equal(room.length, 8);
@@ -146,9 +146,18 @@ test('there is room for all the maps from the start, by night too, and again onc
 test('a leap to another place has its shadows at once, and none are drawn by night', () => {
   const { renderer, scene, wiped } = stage(), uniforms = shadowUniforms(), shade = new StillShade(uniforms, 'low', () => true), eye = new THREE.Vector3(0, 12, 0);
   shade.update(renderer, scene, eye, 10, SUN, 1, 1000);
-  eye.set(1500, 40, -900); wiped.length = 0;
+  eye.set(1500, 240, -900); wiped.length = 0;
   shade.update(renderer, scene, eye, 10, SUN, 1, 1033);
-  assert.ok(wiped.length > 10 && uniforms.uNearArea.value.x === 1500 && uniforms.uNearParams.value.x === 1 && uniforms.uShadowArea.value.w > 300);
+  assert.equal(wiped.length, 2, 'one pass per lost map');
+  for (const map of [uniforms.uNearMap.value, uniforms.uShadowMap.value]) {
+    assert.ok(wiped.some(it => it.depth === map && !it.x && !it.y && it.w === it.size && it.h === it.size));
+  }
+  assert.ok(uniforms.uNearArea.value.x === 1500 && uniforms.uNearParams.value.x === 1 && uniforms.uShadowArea.value.w > 300);
+  // Both maps grew with altitude. Their full coverage is available on landing.
+  const radii = [uniforms.uNearArea.value.w, uniforms.uShadowArea.value.w];
+  assert.ok(radii[0] > 400 && radii[1] > 700);
+  shade.update(renderer, scene, eye, 10, SUN, 1, 1050);
+  assert.deepEqual([uniforms.uNearArea.value.w, uniforms.uShadowArea.value.w], radii);
   wiped.length = 0; eye.x += 500;
   shade.update(renderer, scene, eye, 10, SUN, 0, 1066);
   assert.equal(wiped.length, 0); assert.equal(uniforms.uShadowParams.value.x, 0);

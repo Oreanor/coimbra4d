@@ -52,6 +52,18 @@ function entrance(f: Facade, y: number, foot: number, detail: number) {
   if (detail === 2) return;
   kit.material = 'doorGreen'; box(f, a + .1, b - .1, y + .68, y + .74, out - .13, out - .07); for (const p of [.3, .6]) f.block(a + (b - a) * p - .025, a + (b - a) * p + .025, y + .05, y + .7, out - .13, out - .07);
 }
+/** The lower court of the east stair. The kerb breaks just beyond the higher entrance, not in the middle of the slope. */
+function pavedCourt(f: Facade, y: number) {
+  const { kit } = f, a = -Math.hypot(15.3, 3.6) / 2, b = -a, lip = .15, out = NICHE.out;
+  kit.material = 'limeGrey';
+  box(f, a, b - lip, y - .14, y, 0, out - lip);
+  kit.material = 'white';
+  box(f, a, b - lip, y - 2.6, y - .14, 0, out - lip);
+  box(f, b - lip, b, y - 2.6, y + .14, 0, out);
+  for (const [left, right] of [[a, a + 1.65], [a + 2.8, b - lip]]) box(f, left, right, y - 2.6, y + .14, out - lip, out);
+  kit.material = 'limeGrey';
+  box(f, a + 1.65, a + 2.8, y - 2.6, y - .09, out - lip, out + .14);
+}
 /** Nos. 21 and 23: strips of brown brick to the eaves, in the eastern stair only over the ground storey, balconies with cream breasts between brown ends, a green bar over them. */
 const flats = (side: 'west' | 'east'): Paint => (f, levels, top, detail) => {
   const { kit } = f, l = side === 'west' ? 24.5 : 15.74, foot = levels[0] - 2.4;
@@ -65,6 +77,7 @@ const flats = (side: 'west' | 'east'): Paint => (f, levels, top, detail) => {
   }
   if (side === 'west') entrance(f, levels[0], foot, detail);
   if (side === 'east') for (const u of [3.6, 10.85, 14.05]) f.block(u - .87 - l / 2, u + .87 - l / 2, levels[0] + .3, levels[0] + .92, 0, .04);
+  if (side === 'east') pavedCourt(f, levels[0] + .29);
   for (const y of levels.slice(1)) for (const [from, to] of BALCONIES[side]) {
     const [a, b] = [from - l / 2, to - l / 2];
     kit.material = 'limeCream'; box(f, a, b, y - .2, y + .02, 0, 1.2); box(f, a, b, y, y + .95, 1.12, 1.2);
@@ -115,14 +128,66 @@ const pointed: Paint = (f, [y]) => {
   for (let i = 1; i < line.length; i++) kit.beam(f.at(line[i - 1][0], y + line[i - 1][1], .035), f.at(line[i][0], y + line[i][1], .035), .16, .07, v3(0, 1, 0));
 };
 
+/** 13886–7, June 2026. A low guard at street level, solid cheeks on the projecting balcony above. */
+function bluePair(look: Look, west: boolean): Look {
+  return { ...look, holes(s, i, l) {
+    const holes = look.holes(s, i, l);
+    if (!s.first) return holes;
+    return holes.map(o => {
+      if (i === 1 && o.u < 0) return { ...o, balcony: undefined };
+      if (i === 1) return { ...o, pane: 'plain', half: .73, y0: 1.02, y1: 2.12 };
+      if (i || o.u < 0) return o;
+      const land = (u: number) => { const p = s.f.at(u, 0, .5); return look.land?.(p.x, p.z) ?? 0; };
+      const y0 = Math.max(o.y0, Math.max(land(o.u - o.half), land(o.u + o.half)) + .07);
+      return { ...o, y0, y1: y0 + 2.5, raisedEntry: true, surveyedEntry: true };
+    });
+  }, front(f, levels, top, detail) {
+    look.front?.(f, levels, top, detail);
+    const { kit } = f, { material } = kit, [ground, upper] = levels, a = -2.13, b = -.51, d = .76;
+    const grille = (left: number, right: number, y: number, high: number, out: number) => {
+      kit.material = 'iron';
+      for (const v of [y + .04, y + high - .04]) box(f, left, right, v, v + .04, out, out + .04);
+      if (!detail) for (let u = left + .06; u < right; u += .135) box(f, u, u + .022, y + .08, y + high - .04, out + .01, out + .03);
+    };
+    grille(-1.92, -.72, ground + .85, .58, .12);
+    kit.material = 'limeCream';
+    box(f, a, b, upper - .14, upper + .02, 0, d);
+    kit.material = 'limeSky';
+    for (const u of [a, b - .11]) box(f, u, u + .11, upper + .02, upper + 1, 0, d);
+    grille(a + .11, b - .11, upper + .02, .98, d - .06);
+    if (west) {
+      kit.material = 'stoneAnca';
+      for (const [p, q] of [[-3.19, -1.72], [-.92, .3]]) f.block(p, q, ground, ground + .7, 0, .07);
+      for (const [low, high] of [[0, .37], [.61, .7]]) f.block(-1.72, -.92, ground + low, ground + high, 0, .07);
+      kit.material = 'iron'; f.block(-1.72, -.92, ground + .37, ground + .61, .035, .045);
+    }
+    kit.material = material;
+  } };
+}
+
 export function canoFront(h: House, look: Look): Look {
   const [x, z] = h.outline?.[0] ?? [], from = h.front?.from === 2026;
   const at = (a: number, b: number) => from && x === a && z === b;
+  if (h.seed === 56628047 && at(-756.2, 935.4)) return bluePair(look, false);
+  if (h.seed === 1285505960 && at(-762.5, 936.6)) return bluePair(look, true);
   const flat = at(-843.5, 933.3) ? 'west' : at(-819.6, 927.8) ? 'east' : undefined, corner = at(-761.5, 924.2) && h.outline!.length === 8;
   const court = at(-749.6, 910.1), own = flat ? FLATS[flat] : corner ? CORNER : court ? COURT : undefined;
   if (own) {
     const paint = look.front, more = flat ? flats(flat) : undefined;
-    return { ...look, holes(s, i, l) { const rows = own[s.edge ?? (s.first ? 0 : -1)]; return rows ? (rows[i] ?? []).map((o) => ({ ...o, u: o.u - l / 2 })) : look.holes(s, i, l); },
+    return { ...look, holes(s, i, l) {
+        const rows = own[s.edge ?? (s.first ? 0 : -1)];
+        if (rows) return (rows[i] ?? []).map((o) => ({ ...o, u: o.u - l / 2 }));
+        const holes = look.holes(s, i, l), land = look.land;
+        if (flat !== 'east' || i || s.edge !== 4 || !land) return holes;
+        // The rear court rises across the threshold. Only lift the existing
+        // opening on this return, keeping the surveyed street front intact.
+        const ground = (u: number) => { const p = s.f.at(u, 0, .5); return land(p.x, p.z); };
+        return holes.map(o => {
+          if (o.pane !== 'shop') return o;
+          const y0 = Math.max(ground(o.u - o.half), ground(o.u + o.half)) + .03;
+          return y0 > o.y0 ? { ...o, y0, y1: o.y1 + y0 - o.y0, raisedEntry: true } : o;
+        });
+      },
       front(f, levels, top, detail) {
         paint?.(f, levels, top, detail); const { material } = f.kit;
         more?.(f, levels, top, detail);

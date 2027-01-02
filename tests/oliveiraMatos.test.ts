@@ -29,6 +29,35 @@ test('one long building stands where the map had three scraps', () => {
   assert.ok(Math.abs(top(long[0]) - 73.3) < 0.4, 'ridge as in the laser survey');
 });
 
+test('13885 steps up twice with one entrance and keeps the end clear under the solar panel', () => {
+  const h = houses.find(o => o.seed === 1685997565)!;
+  const parts = h.front!.profile!.parts!;
+  assert.deepEqual(parts.map(p => p.planes?.length), [3, 2, 2]);
+  for (const [i, j] of [[0, 3], [1, 5]]) {
+    assert.deepEqual(parts[i].ring[1], parts[i + 1].ring[0]);
+    assert.deepEqual(parts[i].ring[2], parts[i + 1].ring[j]);
+    const rise = parts[i + 1].ridge - parts[i].ridge;
+    assert.ok(rise > .25 && rise < .45);
+  }
+  const walls = openings(new MeshKit(), h, 2026, ground);
+  const row = walls.filter(w => w.face === 'front').flatMap(w => w.floors.flat());
+  assert.equal(row.length, 8);
+  assert.equal(row.filter(o => o.pane === 'door').length, 1);
+  // The full bake knows that the solar array has a single support. A local
+  // plot run may still mask one opening with the footprint of its roof.
+  const end = (beside: House['beside']) => openings(new MeshKit(), { ...h, beside }, 2026, ground)
+    .flatMap(w => w.floors.flat());
+  const free = end(undefined), masked = end([{ edge: 5, start: 1.09, end: 2.5, top: 70.2 }]);
+  assert.equal(free.length, 10);
+  assert.equal(masked.length, 9);
+  for (const list of [free, masked]) assert.equal(list.filter(o => o.pane === 'door').length, 1);
+  const uphill = openings(new MeshKit(), { ...h, land: h.outline!.map(() => .1) }, 2026, ground);
+  const entry = uphill.flatMap(w => w.floors.flat()).filter(o => o.pane === 'door');
+  assert.equal(entry.length, 1);
+  assert.ok(entry[0].y0 > .1 && entry[0].y0 <= .25);
+  assert.ok(Math.abs(entry[0].y1 - entry[0].y0 - 2.15) < .001);
+});
+
 test('the low sheds keep under the laser heights', () => {
   for (const [x, z, y] of [[463.9, 19.4, 69.58], [458, 29, 70.17]]) {
     const h = at(x, z).find(h => h.front?.profile?.ridge === y); assert.ok(h, `${x}, ${z}`);

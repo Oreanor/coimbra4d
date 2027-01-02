@@ -6,6 +6,10 @@ import { MeshKit } from '../../lib/town/build.ts';
 export const TALL = 2.2;
 /** m² of the smallest plan that is shown: a post, a lamp or the arm of a statue is none. */
 export const LEAST = 8;
+/** Kinds that are land built up: they stand high over the wide cells of the relief, and only what has a roof on them is a building. */
+const BUILT_UP = /quay|ramp|terrace|yard|garden|^mainLine/i;
+/** What lies on such land. Elsewhere it may lie on a roof: the walks of the cloister of Sé Velha are covered with earth. */
+const LAND = new Set(['earth', 'bedEarth', 'pathEarth', 'pathSand', 'lawn', 'litter', 'leaf', 'hedge', 'cobbles', 'setts', 'gravel']);
 
 /** Fills one triangle of the sheet, its corners in samples, into the mask: every sample whose middle lies inside. */
 export function fill(mask, w, h, [[ax, ay], [bx, by], [cx, cy]]) {
@@ -30,11 +34,12 @@ export function sweep(mask, w, least) {
 export function builtPlan(monuments, year, { builders, ground, spot, w, h, samples }) {
   const mask = new Uint8Array(w * h);
   for (const m of monuments) {
-    // (the terraces of the Botanical Garden are land, however high they stand over the wide cells of the relief)
-    const build = builders[m.kind]; if (!build || /^garden[A-Z]/.test(m.kind)) continue;
+    // (the terraces of the Botanical Garden and the two long quays are land, however high they stand over the wide cells of the relief)
+    const build = builders[m.kind]; if (!build || /^garden[A-Z]|^stationQuay$|^riverRamp$/.test(m.kind)) continue;
     const kit = new MeshKit(), a = m.turn * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), place = (x, z) => [m.at[0] - c * x + s * z, m.at[1] - s * x - c * z];
     build(kit, m, (x, z) => ground(...place(x, z)) - m.floor, 1, year);
-    for (const [, geo] of kit.finish()) {
+    for (const [material, geo] of kit.finish()) {
+      if (LAND.has(material) && BUILT_UP.test(m.kind)) { geo.dispose(); continue; }
       const p = geo.getAttribute('position'), n = geo.getAttribute('normal');
       for (let i = 0; i < p.count; i += 3) {
         if (n.getY(i) <= 0.1) continue;

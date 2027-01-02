@@ -82,7 +82,24 @@ export const stationQuay: Builder = (kit, it, ground, detail) => {
       const c0 = crownAt(z0), c1 = crownAt(z1); wall(z0, z1, back, c0, c1); railing(z0, z1, back);
       // (its far edge comes down to the land there, and a little into it)
       const far = [farAt(z0), farAt(z1)], p = (z: number, d: number, h: number) => at(faceAt(z) + d, h, z);
-      kit.material = 'earth'; kit.quad(p(z0, back + 0.5, c0), p(z1, back + 0.5, c1), p(z1, STRIP, far[1]), p(z0, STRIP, far[0]), UP);
+      // Both sides of a return must meet at the same crown before sloping down to the land.
+      // Taper the extra level paving over at most 3 m, even on the coarsest mesh.
+      kit.material = 'earth';
+      const edge = back + 0.5;
+      const start = k === 0 && i > 1 ? Math.max(back, setBack((marks[i - 2] + z0) / 2)) + 0.5 : edge;
+      const end = k === n - 1 && i + 1 < marks.length ? Math.max(back, setBack((z1 + marks[i + 1]) / 2)) + 0.5 : edge;
+      const taper = Math.min(3, (z0 - z1) / 2);
+      const sections = [[z0, start], ...(start > edge ? [[z0 - taper, edge]] : []),
+        ...(end > edge ? [[z1 + taper, edge]] : []), [z1, end]];
+      const landAt = (z: number) => p(z, STRIP, far[0] + (far[1] - far[0]) * (z0 - z) / (z0 - z1));
+      for (let j = 1; j < sections.length; j++) {
+        const [a, u] = sections[j - 1], [b, v] = sections[j];
+        if (a === b) continue;
+        const left = p(a, u, crownAt(a)), right = p(b, v, crownAt(b));
+        if (u > edge) kit.tri(p(a, edge, crownAt(a)), right, left, UP);
+        if (v > edge) kit.tri(left, p(b, edge, crownAt(b)), right, UP);
+        kit.quad(left, right, landAt(b), landAt(a), UP);
+      }
       kit.quad(p(z0, STRIP, far[0] - 1), p(z1, STRIP, far[1] - 1), p(z1, STRIP, far[1]), p(z0, STRIP, far[0]), LAND);
       if (!ramp) continue;
       const [h, l] = [z0, z1].map((z) => rampLevel(ramp, z));
@@ -91,7 +108,14 @@ export const stationQuay: Builder = (kit, it, ground, detail) => {
   }
   // both ends of it, down into the land
   for (const [z, way] of [[QUAY.face[0][1], 1], [QUAY.face.at(-1)![1], -1]] as const) across(z, 0, STRIP, crownAt(z), way, farAt(z));
-  for (const r of QUAY.ramps) across(r.end, 0, r.wide + 0.5, crownAt(r.end), 1);
+  // The return ends at the wall face. The coping projects another 10 cm over the river.
+  const closeReturn = (z: number, width: number, way: 1 | -1) => {
+    const h = crownAt(z), x = faceAt(z);
+    across(z, 0, width + 0.5, h, way);
+    kit.material = 'stone';
+    kit.quad(at(x - 0.1, h - 0.3, z), at(x, h - 0.3, z), at(x, h, z), at(x - 0.1, h, z), v3(0, 0, way));
+  };
+  for (const r of QUAY.ramps) closeReturn(r.end, r.wide, 1);
   // two flights away from the landing between them
   const CROWN = crownAt(steps.top[0]);
   flat('stone', steps.top[0], steps.top[1], 0.5, steps.wide + 0.5, CROWN + 0.01);
@@ -105,7 +129,7 @@ export const stationQuay: Builder = (kit, it, ground, detail) => {
     }
     flat('stone', foot, end, 0, W, LOW);
     kit.material = 'rubbleGrey'; kit.quad(at(faceAt(foot), BED, foot), at(faceAt(end), BED, end), at(faceAt(end), LOW, end), at(faceAt(foot), LOW, foot), RIVER);
-    across(end, 0, W + 0.5, CROWN, way > 0 ? -1 : 1);
+    closeReturn(end, W, way > 0 ? -1 : 1);
   }
 };
 export const STATION_QUAY_KINDS = { stationQuay };

@@ -2,8 +2,8 @@
   "id": 557,
   "priority": "high",
   "type": "feature",
-  "state": 0,
-  "owner": "",
+  "state": 2,
+  "owner": "Claude · ревьюер Коимбры",
   "phase": "check",
   "title": "Alameda da Conchada, Rua Raul dos Reis Carvalheira",
   "parent": 364,
@@ -29,7 +29,7 @@
     845,
     269
   ],
-  "note": "Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v74. Исполнителю: закрыть · Claude · дворы для съёмки. На втором проходе добавить ступень под калиткой. Обзор: sites/coimbra-timeline/dossiers/today/alameda-da-conchada/README.md, «Повторное ревью №557».",
+  "note": "Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v74. На втором проходе добавить ступень под калиткой. Обзор: sites/coimbra-timeline/dossiers/today/alameda-da-conchada/README.md, «Повторное ревью №557».",
   "comments": [
     {
       "author": "Claude · ревьюер Коимбры",
@@ -85,6 +85,11 @@
       "author": "Claude · дворы для съёмки",
       "date": "2027-01-01T21:45:15.651Z",
       "text": "Принято, правила v74. Оба замечания исправлены, сверил с панорамой: каменная стена с ржавой калиткой, стенка с пиками, решётки 0,3 м, густая плитка. Тест 4 из 4. На втором проходе добавить ступень под калиткой. Обзор: sites/coimbra-timeline/dossiers/today/alameda-da-conchada/README.md, «Повторное ревью №557»."
+    },
+    {
+      "author": "Claude · ревьюер Коимбры",
+      "date": "2027-01-02T10:47:17.431Z",
+      "text": "Закрываю: принят на ревью, других условий не осталось. После пересборки отдельно не осматривал."
     }
   ],
   "moves": [
@@ -111,6 +116,10 @@
     {
       "state": 0,
       "date": "2027-01-01T21:45:15.651Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-02T10:47:17.431Z"
     }
   ],
   "previousOwner": "Claude · дворы для съёмки"

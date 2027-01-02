@@ -113,15 +113,16 @@ export const estrelaCollege: Builder = (kit, _it, ground, detail, year) => {
   const rows = [cell(1.07), cell(4.47), light(8.06)];
   // The range perpendicular to the street, abutting the old five-sided tower.
   wing(kit, { box: [-13.7,-36.5,9.95,-25.83], eaves: 10.96, rise: 1.8, skin: lime, step: 2.52,
-    hide: 'r', cellar: false, quoins: 0.46, faces: {
+    cellar: false, quoins: 0.46, faces: {
       f: [{ ...door, only: i => i === 5 }, { ...rows[0], only: i => i !== 5 }, rows[1], rows[2]],
-      b: rows, l: [],
+      b: rows, l: [], r: [],
     } }, ground, detail);
   wing(kit, { box: [-10.56,-48.94,-5.7,-36.39], eaves: 7.18, rise: 1.34, step: 3.25,
-    hide: 'fb', skin: lime, rows: [cell(1.12), cell(4.48)] }, ground, detail);
+    hide: 'f', leave: face => face === 'b', skin: lime, rows: [cell(1.12), cell(4.48)] }, ground, detail);
   askew(kit, { u: 21.3, v: -11.2, nx: 0.295, nz: Math.sqrt(1 - 0.295 ** 2) }, ground, (own, land) => {
     wing(own, { box: [-6.04,-39.36,0,0], eaves: 9.79, rise: 1.51, step: 3.03, skin: lime, rows,
-      cellar: false, hide: 'b', quoins: 0.38, faces: {
+      cellar: false, quoins: 0.38, faces: {
+        b: [],
         r: [{ ...door, only: i => i === 4 }, { ...cell(1.07), only: i => i !== 4 }, cell(4.47), light(7.7)],
       }, leave: (face, u) => face === 'l' && u < -0.4 && u > -10.6 }, land, detail);
   });

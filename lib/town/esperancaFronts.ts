@@ -2,6 +2,7 @@ import type { Facade } from '../../src/world3d/landmarks/parts.ts';
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import type { House } from './city.ts';
 import type { Hole, Look } from './houses.ts';
+import { ruaEsperanca579 } from './esperanca579.ts';
 
 // Street photographs of the reopening, February 2025, and Commons 01/02,
 // July 2025. All distances on the facade are from its midpoint.
@@ -57,7 +58,7 @@ export function esperancaLook(h:House,look:Look):Look{
   const white=seed===2100281713 && roof.eaves===88.68,triples=seed===1265021652 && roof.eaves===87.13;
   const grey=seed===221311127 && roof.eaves===87.86,yellow=seed===550393225 && roof.eaves===87.61;
   const end=seed===1061705545 && roof.eaves===82.34;
-  if(!white&&!triples&&!grey&&!yellow&&!end)return look;
+  if(!white&&!triples&&!grey&&!yellow&&!end)return ruaEsperanca579(h,look);
   const wall=yellow?'wall':grey?'limeAsh':'white';
   const [base,next]=white?[2.67,2.77]:triples?[2.54,2.44]:grey?[2.42,2.36]:[2.26,2.11];
   const floors=end?[roof.eaves-h.floor]:[base,next,roof.eaves-h.floor-base-next];

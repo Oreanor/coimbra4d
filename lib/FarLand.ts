@@ -239,9 +239,12 @@ export class FarLand {
 
   /** what is still on its way is not wanted once it is gone */
   private readonly leaving = new AbortController();
-  dispose() {
-    this.leaving.abort();
+  stopLoading() {
     this.gone = true;
+    this.leaving.abort();
+  }
+  dispose() {
+    this.stopLoading();
     for (const { mesh } of this.meshes) mesh.geometry.dispose();
     for (const material of this.materials) material.dispose();
   }

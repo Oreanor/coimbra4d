@@ -156,9 +156,16 @@ function westWing(kit: MeshKit, ground: Ground, look: Look, detail: Detail, year
   // (between() wants the house on the left of the way: south along the west side, north along the court)
   const wall = (x0: number, x1: number, n: number, top: number) => { plain(kit, [x0, east(x0)], [x1, east(x1)], foot, top, rows(x0, x1, n), look, detail).kit.material = look.wall; plain(kit, [x1, west(x1)], [x0, west(x0)], foot, top, rows(x0, x1, n, false), look, detail); };
   wall(end, N, fallen ? 7 : 17, eaves);
+  // Follow the skew end of the main house without shifting the window bays.
+  kit.material = look.wall;
+  for (const [a, b] of [[[N, east(N)], FAR], [WEST, [N, west(N)]]] as [P, P][]) {
+    const { f, half } = between(kit, a, b);
+    f.panel(-half, half, foot, eaves, 0);
+  }
   const top = 8.5, ridge = 9.95, q = (x: number, y: number, z: number) => v3(x, y, z), m = (x: number) => (i0(x) + i1(x)) / 2, from = N - 0.2, over = 0.35;
   kit.material = look.tile;
-  kit.quad(q(end - over, eaves - 0.12, east(end) + 0.4), q(from, eaves - 0.12, east(from) + 0.4), q(from, 7.4, i0(from)), q(end - over, 7.4, i0(end)), v3(0, 1, 0.2)); kit.quad(q(end - over, eaves - 0.12, west(end) - 0.4), q(from, eaves - 0.12, west(from) - 0.4), q(from, 7.4, i1(from)), q(end - over, 7.4, i1(end)), v3(0, 1, -0.2));
+  kit.quad(q(end - over, eaves - 0.12, east(end) + 0.4), q(FAR[0], eaves - 0.12, east(FAR[0]) + 0.4), q(FAR[0], 7.4, i0(FAR[0])), q(end - over, 7.4, i0(end)), v3(0, 1, 0.2));
+  kit.quad(q(end - over, eaves - 0.12, west(end) - 0.4), q(WEST[0], eaves - 0.12, west(WEST[0]) - 0.4), q(WEST[0], 7.4, i1(WEST[0])), q(end - over, 7.4, i1(end)), v3(0, 1, -0.2));
   for (const [z, s] of [[i0, 1], [i1, -1]] as const) kit.quad(q(end - over, top - 0.1, z(end) + s * 0.3), q(from + 0.8, top - 0.1, z(from) + s * 0.3), q(from + 4.4, ridge, m(from)), q(end - over, ridge, m(end)), v3(0, 1, s * 0.5));
   if (!detail) kit.beam(q(end - over, ridge + 0.02, m(end)), q(from + 4.2, ridge + 0.02, m(from)), 0.3, 0.16, UP, [true, true]);
   kit.material = look.wall;
@@ -202,7 +209,16 @@ const varzea: Builder = (kit, _, ground, detail, year) => {
   // the garden wall on along the road, and how the court is shut
   const wall = (a: P, b: P, high: number, m: string = look.wall) => walling(kit, a, b, 0.45, ground, m, detail, { high });
   wall([-31.3, -0.35], [-56, -0.35], 2.5);
-  if (!old && year > 1960) { kit.material = 'sheetGrey'; const z = (x: number) => -24.6 - (12 - x) * 0.05; kit.quad(v3(13.4, 5, z(13.4) + 2.4), v3(-28.5, 5, z(-28.5) + 2.4), v3(-28.5, 4.3, z(-28.5) - 7), v3(13.4, 4.3, z(13.4) - 7), UP); kit.material = 'limeGrey'; for (const [x0, x1, d, h] of [[13, -28, 2, 4.9], [13, -28, -6.6, 4.3]] as const) { const p: P = [x1, z(x1) + d], r: P = [x0, z(x0) + d], { f, half } = d > 0 ? between(kit, p, r) : between(kit, r, p); f.panel(-half, half, foot, h, 0); } for (const x of [13, -28]) facade(kit, x, z(x) - 2.3, Math.sign(x), 0).panel(-4.3, 4.3, foot, 4.35, 0); }
+  if (!old && year > 1960) {
+    const z = (x: number) => -24.6 - (12 - x) * 0.05;
+    const onSheet = (x: number, d: number) => v3(x, 4.3 + (d + 7) * 0.7 / 9.4, z(x) + d);
+    kit.material = 'sheetGrey';
+    kit.quad(onSheet(13.4, 2.4), onSheet(-28.5, 2.4), onSheet(-28.5, -7), onSheet(13.4, -7), UP);
+    kit.material = 'limeGrey';
+    const side = (a: V3, b: V3, normal: V3) => kit.quad(a.clone().setY(foot), b.clone().setY(foot), b, a, normal);
+    for (const d of [2, -6.6]) side(onSheet(-28, d), onSheet(13, d), v3(0, 0, Math.sign(d)));
+    for (const x of [13, -28]) side(onSheet(x, -6.6), onSheet(x, 2), v3(Math.sign(x), 0, 0));
+  }
   if (!old) return;
   farmyard(kit, ground, look, detail); wall([-56, -0.35], [-56, -39], 2.4); wall([-51.5, -39], [-56, -39], 2.4);
 };

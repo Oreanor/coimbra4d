@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
-import { posix } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { posix, relative, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { held, plain, press, pressAsync, unpack as unpackMap } from './pack.mjs';
 import { freemem } from 'node:os';
 import { Worker } from 'node:worker_threads';
@@ -13,6 +13,9 @@ import { streetInputs } from './streets.mjs';
 import { MONUMENTS } from '../../lib/town/monuments/index.ts';
 import { PAINTS, plotsOf } from '../../lib/town/squares.ts';
 import { unpack } from '../../lib/town/unpack.ts';
+import { groundOn } from '../../lib/town/relief.ts';
+import { lightsFor } from '../../lib/town/lamps.ts';
+import { Solids } from '../../lib/town/solids.ts';
 import { jobsFor } from '../heavy.mjs';
 import { drawing } from './draw.mjs';
 import { bytesOf, piecesOf, stored } from './stored.mjs';
@@ -21,7 +24,10 @@ import { assetFile, assets, cache, hash, output, readState, signature } from './
 import { landscape } from './land.mjs';
 
 const townPath = 'lib/town/', registry = townPath + 'monuments/index.ts';
-const local = (file, name) => posix.join(posix.dirname(file), name);
+// Resolve package imports with the compiler's own Node conditions (including portable).
+const local = (file, name) => name.startsWith('#')
+  ? relative(process.cwd(), fileURLToPath(import.meta.resolve(name))).split(sep).join('/')
+  : posix.join(posix.dirname(file), name);
 function atomic(path, bytes) {
   const part = path + '.' + process.pid + '.tmp';
   writeFileSync(part, bytes);
@@ -45,7 +51,7 @@ function moduleAt(file) {
     // but does not participate in sampling a tile's relief.
     const source = bytes.toString('utf8').replace(/^\s*(?:import|export)\s+type\s+\{[^}]*\}\s+from\s+['"][^'"]+['"];?/gm, '');
     const imports = ts.preProcessFile(source, true, true).importedFiles
-      .map(({fileName}) => fileName).filter(name => name.startsWith('.')).map(name => local(file, name));
+      .map(({fileName}) => fileName).filter(name => name.startsWith('.') || name.startsWith('#')).map(name => local(file, name));
     modules.set(file, { imports, digest: hash(bytes) });
   }
   return modules.get(file);
@@ -62,7 +68,7 @@ function storage(key) {
     return bytes;
   };
   const digest = path => { if (!sources[path]) source(path); return sources[path]; };
-  const base = ['package-lock.json','lib/maps/format.ts','lib/maps/file.mjs','scripts/maps/compile.mjs','scripts/maps/inputs.mjs','scripts/maps/pack.mjs']
+  const base = ['package.json','package-lock.json','lib/maps/format.ts','lib/maps/file.mjs','scripts/maps/compile.mjs','scripts/maps/inputs.mjs','scripts/maps/pack.mjs']
     .map(file => { checkCode(file); return digest(file); });
   const graph = (file, skip = []) => {
     const seen = new Set();
@@ -172,8 +178,8 @@ async function parallel(town, relief, jobs, plots, receive) {
   } finally { await Promise.all(workers.map(worker => worker.terminate())); }
 }
 
-async function squares(town, terrain, io) {
-  const { previous, graph, keep, read, writeBlock } = io, plots = plotsOf(town);
+async function squares(town, terrain, io, plots) {
+  const { previous, graph, keep, read, writeBlock } = io;
   const versions = {
     common: [PAINTS, graph(townPath + 'squares.ts', [registry, ...['houses','walls','ways','palette'].map(name => townPath + name + '.ts')]),
       graph('scripts/maps/block.worker.mjs', ['squares','palette'].map(name => townPath + name + '.ts'))],
@@ -267,9 +273,12 @@ export async function compile(snapshot, key, grid) {
   const input = signature([io.graph(townPath + 'yards.ts'), yardInput(town)]), previous = io.previous.yards;
   const reuse = previous?.input === input && io.keep(previous.file);
   const yards = reuse ? previous : { input, file: io.write(yardsOf(town)) };
-  const { blocks, pieces, blockBytes, cells, counts, rebuilt } = await squares(town, terrain, io);
+  for (const name of ['lamps','solids','relief','plots']) io.graph(townPath + name + '.ts');
+  const plots = plotsOf(town);
+  const layout = { plots: [...plots.values()], lights: lightsFor(town, groundOn(terrain.relief), new Solids(town)) };
+  const { blocks, pieces, blockBytes, cells, counts, rebuilt } = await squares(town, terrain, io, plots);
   const { land, file: relief } = terrain;
-  const index = io.write({ grid, year: town.year, land: Object.fromEntries(Object.entries(land).map(([k,v]) => [k,v.file])), blocks, pieces, blockBytes, relief, yards: yards.file });
+  const index = io.write({ grid, year: town.year, land: Object.fromEntries(Object.entries(land).map(([k,v]) => [k,v.file])), blocks, pieces, blockBytes, layout, relief, yards: yards.file });
   const size = io.finish({ land, relief, terrainSources, yards, blocks, pieces, blockBytes, cells, counts }, index);
   return { tiles: terrain.rebuilt, totalTiles: Object.keys(land).length, rebuilt, total: Object.keys(cells).length, reuse, size };
 }

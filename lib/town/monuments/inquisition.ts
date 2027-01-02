@@ -118,6 +118,8 @@ function wing(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
     M.block(m(STEP) + 0.02, m(-66.2), 8.92, 9.18, 0, 0.14); M.block(m(STEP) + 0.02, m(-66.2), NORTH_EAVES - 0.45, NORTH_EAVES - 0.2, 0, 0.2);
   }
   walls(kit, ground, [x0, STEP, x1, z1], SOUTH_EAVES, 'f', detail, { f: [hole(4.6, 0.42, 12.4, 13.6), hole(-0.4, 0.25, 12.8, 13.4, { back: DARK, frame: 0.1 })] }); walls(kit, ground, [x0, z0, x1, STEP], NORTH_EAVES, 'b', detail);
+  // The gabled range stops short of the north corner, leaving this return above the lean-to.
+  walls(kit, ground, [x0, z0, x1, -79.7], NORTH_EAVES, 'r', detail);
   tiled(kit, [x0, STEP, x1, z1], SOUTH_EAVES, TALL_RIDGE, 'z', detail, { ends: ['gable', 'gable'], tile: TILE }); tiled(kit, [x0, z0, x1, STEP], NORTH_EAVES, TALL_RIDGE - 0.05, 'z', detail, { ends: ['hip', 'open'], tile: TILE });
   kit.material = WHITE; facade(kit, (x0 + x1) / 2, STEP, 0, -1).panel(-(x1 - x0) / 2, (x1 - x0) / 2, NORTH_EAVES - 0.4, SOUTH_EAVES, 0);
   if (detail < 2) { const a = facade(kit, (x0 + x1) / 2, z1, 0, 1); kit.material = STONE; a.panel(0.45, 1.45, 15.1, 16.3, 0.04); kit.material = 'glass'; a.panel(0.6, 1.3, 15.25, 16.15, 0.08); } // (the attic's window: photographs)

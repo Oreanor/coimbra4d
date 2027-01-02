@@ -10,6 +10,20 @@ const SCRAPS = {
   8244: [[441.1, 51.3], [439.8, 52.7], [445.3, 58.6], [446.6, 57.2]],
 };
 const LONG = [[441.4, 45.7], [417.4, 68.9], [421.3, 73.9], [424.5, 71], [427, 72.7], [448.4, 52.5]];
+// 13885 (ticket 1368). Both slopes step up at 10.55 and 22.26 m from the NE end.
+// The two sides of each step share the same cut. Planes start at each part's first vertex.
+function courtyardRoof() {
+  const [a,b,c,d,e,f] = LONG;
+  const p = [433.815,53.032], q = [440.504,59.953], r = [425.395,61.171], s = [431.988,67.991];
+  return [
+    { ring:[a,p,q,f], edges:[0,-1,4,5], eaves:70.71, ridge:72.35,
+      planes:[[.20845,.23011,70.715],[-.21296,-.22911,73.972],[-.3119,.29232,70.938]] },
+    { ring:[p,r,s,q], edges:[0,-1,4,-1], eaves:71.14, ridge:72.71,
+      planes:[[.21713,.23246,71.145],[-.21302,-.23035,74.260]] },
+    { ring:[r,b,c,d,e,s], edges:[0,1,2,3,4,-1], eaves:71.56, ridge:73.06,
+      planes:[[.21224,.23003,71.570],[-.21313,-.23155,74.546]] },
+  ];
+}
 const flat = level => ({ eaves: level, ridge: level, fullDepth: true });
 
 // Seen from above only: no opening is invented on them.
@@ -40,8 +54,6 @@ export function oliveiraMatos(plots) {
   for (const no of Object.keys(SCRAPS)) plots[no] = { ...plots[no], cleared: true };
   const m = [0, 1].map(k => LONG.reduce((s, p) => s + p[k], 0) / LONG.length);
   const size = Math.abs(LONG.reduce((s, p, i) => { const q = LONG[(i + 1) % LONG.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
-  // Two long slopes and a hip at the north end; the two low party walls between the three roofs are left out.
   plots.push({ built, age, zone, since, old, floors: 1, sure: true, ring: LONG, m, size, seen: { up: 1 }, edge: 0,
-    front: { from: 2026, wall: 'white', roof: 'eaves', profile: { eaves: 70.9, ridge: 73.2, fullDepth: true, measured: { outline: LONG, roof: {
-      slopes: [[0.1774, 0.2322, 70.75], [-0.2312, -0.2068, 73.88], [-0.3047, 0.2978, 70.93]], groups: [[0, 1, 2]] } } } } });
+    front: { from: 2026, wall: 'white', roof: 'eaves', profile: { eaves: 70.71, ridge: 73.06, fullDepth: true, parts: courtyardRoof() } } });
 }

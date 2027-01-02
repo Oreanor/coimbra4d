@@ -72,9 +72,22 @@ export const under = (d: Deck, x: number, z: number) => z >= d.w[0][0] && z <= d
 
 /** x0 z0 x1 z1 of all of it. */
 export const GARDEN_BOX = [285, 246, 510, 585] as const;
+// The two upper flights of the north walk cut into the south edges of their landings.
+const wallLength = Math.hypot(WALL_C[1][1] - WALL_C[0][1], WALL_C[1][0] - WALL_C[0][0]);
+export const NORTH_UP: P2 = [(WALL_C[0][1] - WALL_C[1][1]) / wallLength, (WALL_C[0][0] - WALL_C[1][0]) / wallLength];
+export const NORTH_FLIGHTS = [
+  { landing: deck('walk-top'), foot: [386.6, 280.2], half: 3.2, low: 80.8, high: 84.2, run: 6.4, steps: 20, cheeks: true },
+  { landing: deck('landing'), foot: [389.9, 292.2], half: 2.9, low: HOUSE, high: 80.8, run: 3.9, steps: 11, cheeks: false },
+] as const;
 /** How high the garden's floor lies at a place in a year; null: there the land is as it is. */
 export function gardenLevel(x: number, z: number, year: number): number | null {
   if (x < GARDEN_BOX[0] || x > GARDEN_BOX[2] || z < GARDEN_BOX[1] || z > GARDEN_BOX[3]) return null;
+  for (const { landing, foot, half, low, high, run, steps } of NORTH_FLIGHTS) {
+    const dx = x - foot[0], dz = z - foot[1], along = dx * NORTH_UP[0] + dz * NORTH_UP[1];
+    if (along > run || Math.abs(dz * NORTH_UP[0] - dx * NORTH_UP[1]) > half || !standing(landing, year)) continue;
+    if (along >= 0) return low + (high - low) * Math.min(steps, 1 + Math.floor(steps * along / run)) / steps;
+    if (under(landing, x, z)) return low; // the oblique foot leaves a corner below the first riser
+  }
   for (const d of DECKS) if (standing(d, year) && under(d, x, z)) return on(d.y, z);
   return null;
 }

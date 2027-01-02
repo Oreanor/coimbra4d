@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { almeidaCuts } from '../town/almeidaYard.ts';
 import { almedinaCuts } from '../town/monuments/almedinaTerrace.ts';
 import { beiraCuts } from '../town/beiraRoad.ts';
+import { bellCuts } from '../town/bellYard.ts';
 import { castilhoCuts } from '../town/castilhoYard.ts';
 import { coelhoCuts } from '../town/coelhoYard.ts';
 import { coutadaCuts } from '../town/coutadaYard.ts';
@@ -19,6 +20,7 @@ import { augustoStreetCuts } from '../town/augustoStreetYard.ts';
 import { collegeCuts } from '../town/monuments/collegeLevels.ts';
 import { cruzCuts } from '../town/monuments/cruzLevels.ts';
 import { passageCuts } from '../town/monuments/longHousePassage.ts';
+import { navarroCuts } from '../town/navarroWalk.ts';
 import { wedgeCuts } from '../town/monuments/portagem1934.ts';
 import { rampCuts } from '../town/monuments/riverRamp.ts';
 import { riverQuayCuts } from '../town/monuments/riverQuay.ts';
@@ -41,7 +43,7 @@ import { velhaCuts } from '../town/monuments/velhaTerrace.ts';
 // need have for everything. (Not in a uniform block: the maps of two years share the program of the land, and
 // three.js leaves a program with the first block it was given: the ground would be cut as in the other year.)
 
-export const groundCuts: readonly GroundCut[] = [...beiraCuts, ...montarroioStepsCuts, ...cruzCuts, ...velhaCuts, ...claraCuts, ...collegeCuts, ...court13Cuts, ...correiosCuts, ...rampCuts, ...wedgeCuts, ...passageCuts, ...riverQuayCuts, ...quay1955Cuts, ...bridgeHeadCuts, ...bridgeWayCuts, ...marketCuts, ...riverDeckCuts, ...quayCuts, ...bentoCuts, ...reservoirCuts, ...milagreCuts, ...regrasCuts, ...gableCuts, ...coelhoCuts, ...planchardCuts, ...augustoCuts, ...mendesCuts, ...augustoStreetCuts, ...gulbenkianCuts, ...almeidaCuts, ...almedinaCuts, ...coutadaCuts, ...castilhoCuts, ...junqueiroCuts];
+export const groundCuts: readonly GroundCut[] = [...beiraCuts, ...bellCuts, ...montarroioStepsCuts, ...cruzCuts, ...velhaCuts, ...claraCuts, ...collegeCuts, ...court13Cuts, ...correiosCuts, ...rampCuts, ...wedgeCuts, ...passageCuts, ...navarroCuts, ...riverQuayCuts, ...quay1955Cuts, ...bridgeHeadCuts, ...bridgeWayCuts, ...marketCuts, ...riverDeckCuts, ...quayCuts, ...bentoCuts, ...reservoirCuts, ...milagreCuts, ...regrasCuts, ...gableCuts, ...coelhoCuts, ...planchardCuts, ...augustoCuts, ...mendesCuts, ...augustoStreetCuts, ...gulbenkianCuts, ...almeidaCuts, ...almedinaCuts, ...coutadaCuts, ...castilhoCuts, ...junqueiroCuts];
 export const cutsOf = (year: number) => groundCuts.filter(({ from, to }) => year >= from && year < to);
 
 /** The snapshots before it have none, and one shader without this code. */

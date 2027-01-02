@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кинохроника Коимбры · 1900–1965</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+:root{--ink:#152e30;--muted:#516462;--teal:#075e56;--paper:#f9f7ef;--line:#c9cec2;--rust:#994121;--mint:#b8d7ce;--orange:#ffb679;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 "Segoe UI",Arial,sans-serif}
+.wrap{max-width:1180px;width:90%;margin:auto}
+a{color:var(--teal);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #ed823a;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.year{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+header{background:#113b39;color:var(--paper);overflow:hidden}
+header>.wrap{position:relative}
+nav,.tabs,.bar,.links,.actions,.navgroup{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{padding:18px 0;justify-content:space-between;border-bottom:1px solid #ffffff3d;position:relative;z-index:1}
+.brand,.label,nav span,.year small{font:600 12px/1.5 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.14em}
+nav span{color:var(--mint);letter-spacing:.12em}
+.brand{font-size:14px;letter-spacing:.18em}
+.navgroup svg{color:var(--orange)}
+nav button{color:var(--paper);font-size:14px}
+.copies{color:#113b39;background:var(--mint);font-size:14px;font-weight:600;text-decoration:none;border-radius:4px;padding:7px 12px}
+.languages{display:flex;gap:3px;margin-left:auto}
+.languages button{padding:6px 8px;border-radius:4px}
+.languages [aria-pressed=true]{background:var(--mint);color:#113b39}
+nav button:hover,.reset:hover{text-decoration:underline}
+.mast{padding:clamp(35px,4vw,55px) 0 42px;position:relative}
+.art{position:absolute;width:43%;height:100%;right:-2%;top:0;pointer-events:none}
+.intro{position:relative;z-index:1;width:66%}
+.label{color:var(--orange)}
+h1{font-size:clamp(38px,5vw,71px);line-height:1.04;letter-spacing:-.043em;margin:12px 0 16px}
+.intro p{max-width:610px;color:#d0e3db;font-size:17px}
+.feature{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;background:var(--orange);color:#152f2c;font-weight:650;font-size:15px;text-decoration:none;border-radius:4px;margin-top:24px}
+.feature:hover{background:#ffcb98}
+.first{display:inline-block;color:#fff4d8;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding-top:14px;margin-left:16px}
+@media(max-width:850px){.first{display:block;margin-left:0}}
+.feature small{font-weight:500;opacity:.8;padding-left:9px;border-left:1px solid #84491e66}
+main{padding:28px 0 50px}
+.tabs{gap:26px;border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.tabs button{font-weight:600;white-space:nowrap;line-height:2;padding:0 1px 12px;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+.tabs button:focus-visible{outline-offset:-3px}
+.tabs span{font-size:13px;font-weight:500;padding-left:7px;font-variant-numeric:tabular-nums}
+.controls{display:grid;grid-template-columns:1.45fr 1fr .78fr;gap:12px}
+input,select{border:1px solid #aeb9af;background:#fffef9;padding:12px 15px;border-radius:5px;width:100%;height:49px}
+.search{position:relative}
+.search svg{position:absolute;left:15px;top:15px;color:var(--muted)}
+.search input{padding-left:45px}
+.bar{margin:19px 0 12px;color:var(--muted);font-size:14px;gap:18px}
+.bar #count{margin-right:auto}
+.reset{color:var(--teal);font-weight:600}
+.bar input{width:16px;height:16px;accent-color:var(--teal);margin:0 7px 0 0;vertical-align:-3px}
+#results{border-top:2px solid var(--ink)}
+article{display:grid;gap:25px;grid-template-columns:114px minmax(0,1fr) 196px;border-bottom:1px solid var(--line);padding:24px 0;scroll-margin-top:16px;align-items:start}
+article:target{background:#f9eed9}
+.year{font-size:34px;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:lining-nums;color:var(--rust)}
+.year small{display:block;color:var(--muted);font-size:11px;letter-spacing:.06em;margin-top:5px}
+.meta{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.meta b{color:var(--teal);font-weight:650}
+.meta .checked{color:#76501a}
+h3{margin:6px 0;font-size:clamp(22px,2.1vw,30px);line-height:1.19;letter-spacing:-.017em;overflow-wrap:anywhere}
+.copy p{color:#374d4d;font-size:15px;max-width:76ch}
+.links{margin-top:7px;font-size:14px}
+.actions{justify-content:flex-end;gap:8px;align-items:stretch;flex-direction:column;text-align:center;padding-top:3px}
+.actions a,.actions button{font-size:14px;font-weight:600;color:var(--teal);border:1px solid #8aaca1;text-decoration:none;border-radius:4px;padding:10px 12px}
+.actions a:hover{background:#e2eee7}
+.actions .play{color:#fff;background:var(--teal);border-color:var(--teal)}
+.actions .play:hover{background:#12463f}
+.actions .caption{font-size:13px;font-weight:400;border:0;text-decoration:underline;padding:4px}
+.chip{display:inline-flex;align-items:center;gap:7px}
+.chip:before{content:'';border:5px solid currentColor;width:0;height:0;border-left-width:8px;border-color:transparent transparent transparent currentColor;border-right-width:0}
+.empty{padding:48px 0;text-align:center}
+.empty h2{margin-bottom:12px}
+dialog{background:var(--paper);color:var(--ink);padding:24px;max-height:92dvh;border:0;border-radius:8px;width:min(93vw,900px);box-shadow:0 18px 80px #061d1f48}
+dialog::backdrop{background:#071d20c9}
+dialog h2{font-size:30px;line-height:1.2;padding-right:36px;margin-bottom:12px}
+.close{position:absolute;top:16px;right:16px;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;font-size:23px}
+#screen>*{display:block;width:100%;aspect-ratio:16/9;max-height:60dvh;border:0;background:#111}
+dialog p{margin:12px 0}
+#help{width:min(92vw,640px)}
+footer{color:var(--muted);font-size:14px;padding:22px 0 38px}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.art{width:38%;right:-5%}.intro{width:74%}.intro p{font-size:16px}
+.controls{grid-template-columns:1fr 1fr}.search{grid-column:1/-1}
+article{grid-template-columns:84px minmax(0,1fr);gap:12px 15px}.actions{grid-column:2;flex-direction:row;justify-content:flex-start;align-items:center;flex-wrap:wrap}
+.year{font-size:29px}.tabs{gap:18px}
+}
+@media(max-width:620px){
+.wrap{width:91%}.mast{padding:26px 0 28px}.art{width:155px;height:125px;right:-43px;top:6px}.intro{width:100%}h1{width:75%;font-size:clamp(33px,9vw,45px)}.intro p{font-size:15px}.feature{font-size:14px;padding:11px 13px;margin-top:18px}.feature small,.navgroup span{display:none}
+main{padding-top:20px}.tabs{font-size:14px;flex-wrap:wrap;gap:5px 16px}.tabs button{padding-bottom:4px}.controls{gap:10px}select{font-size:14px;padding:6px 8px}article{display:block;padding:18px 0}.year{font-size:25px;display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.meta{font-size:12px;gap:4px 8px}
+.actions{margin-top:13px}.actions a,.actions button{font-size:13px;padding:9px 10px}.bar{gap:12px;font-size:13px}.bar label{width:100%;order:3}dialog{padding:17px}dialog h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><div class="navgroup"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1" y="1" width="24" height="18" rx="1"/><path d="M1 5h24M1 15h24M13 5v10M6 1v4m7-4v4m7-4v4M6 15v4m7-4v4m7-4v4"/></svg><strong class="brand">Коимбра 4D</strong><span> / Киноархив</span></div><div class="languages" role="group" aria-label="Язык"><button data-lang="ru" lang="ru" aria-label="Русский">RU</button><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="pt" lang="pt-PT" aria-label="Português">PT</button></div><a class="copies" href="films-local.html">▶ Смотреть наши копии</a><button id="about">О подборке ↗</button></nav>
+<div class="mast">
+<svg class="art" viewBox="0 0 495 315" fill="none" aria-hidden="true">
+<defs>
+<pattern id="grid" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#83b5a4"/></pattern>
+<g id="hole"><circle cx="0" cy="-78" r="32" fill="#113b39"/><path d="M-25 -78a25 25 0 0 1 43-17" stroke="#719a8b" stroke-width="2"/><circle cy="-118" r="2" fill="#113b39"/></g>
+<path id="tape" d="M320 233C251 277 199 224 129 243S43 293 -35 283"/>
+</defs>
+<circle cx="267" cy="164" r="150" fill="url(#grid)" opacity=".55"/>
+<g transform="translate(299 151) rotate(13)">
+<circle r="138" fill="#0c302f" stroke="#8eb5a5" stroke-width="2"/>
+<circle r="130" fill="#bdcfc1"/><circle r="125" stroke="#113b39" stroke-width="2"/>
+<circle r="115" stroke="#709289"/><circle r="41" stroke="#113b39" stroke-width="1.5"/>
+<use href="#hole"/><use href="#hole" transform="rotate(60)"/><use href="#hole" transform="rotate(120)"/><use href="#hole" transform="rotate(180)"/><use href="#hole" transform="rotate(240)"/><use href="#hole" transform="rotate(300)"/>
+<circle r="30" fill="#113b39"/><circle r="23" stroke="#ffb679" stroke-width="3"/><circle r="11" fill="#ffb679"/><rect x="-4" y="-4" width="8" height="8" fill="#113b39"/>
+</g>
+<g transform="rotate(-6 132 240)"><use href="#tape" stroke="#113b39" stroke-width="56"/><use href="#tape" stroke="#ffb679" stroke-width="51"/><use href="#tape" stroke="#113b39" stroke-width="44" stroke-dasharray="4 5"/><use href="#tape" stroke="#ffb679" stroke-width="36"/><use href="#tape" stroke="#113b39" stroke-width="31" stroke-dasharray="40 3"/></g>
+</svg>
+<div class="intro"><div class="label">1900 – 1965 &nbsp; / &nbsp; Португалия</div>
+<h1>Кинохроника Коимбры</h1>
+<p>Город на берегах Мондегу в кинохронике, документальных фильмах и любительских съёмках. Ранние фильмы можно искать и по сохранившимся описаниям.</p>
+<button class="feature" id="watch"><span class="chip">Улицы Коимбры в 1962 году</span><small>03:55 · в цвете</small></button>
+<button class="first" id="early">Кадры 1929 года ↓</button>
+</div></div></div></header>
+<main class="wrap">
+<div class="tabs" role="group" aria-label="Доступ к записи">
+<button data-mode="all" aria-pressed="true">Все записи</button>
+<button data-mode="video" aria-pressed="false">С видео</button>
+<button data-mode="embed" aria-pressed="false">Плеер на странице</button>
+<button data-mode="record" aria-pressed="false">Только описания</button>
+</div>
+<div class="controls">
+<label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m12 12 6 6"/></svg><input id="q" type="search" aria-label="Поиск по названию, месту или году" placeholder="Название, место или год"></label>
+<select id="source" aria-label="Источник"><option value="">Все источники</option></select>
+<select id="period" aria-label="Период"><option value="">Все годы</option><option value="early">До 1920 года</option><option value="192">1920-е годы</option><option value="193">1930-е годы</option><option value="194">1940-е годы</option><option value="195">1950-е годы</option><option value="196">1960–1965</option><option value="uncertain">Неточный год</option></select>
+</div>
+<div class="bar"><span id="count" aria-live="polite"></span><label><input id="seen" type="checkbox">Только с проверенными кадрами</label><button class="reset" id="clear">Сбросить</button><button class="reset" id="export" title="Скачать список результатов с прямыми ссылками">Скачать TSV ↓</button></div>
+<section id="results" aria-label="Хронология"></section>
+<noscript>
+ <p>Включите JavaScript для поиска по коллекции.</p>
+ <p lang="en">Enable JavaScript to search the collection.</p>
+ <p lang="pt-PT">Ative o JavaScript para pesquisar na coleção.</p>
+ <a href="https://www.cinept.ubi.pt/pt/procurar/Coimbra">CinePT</a>
+</noscript>
+<footer>Коимбра 4D &nbsp; / &nbsp; Каталог источников &nbsp; · &nbsp; 2 января 2027 г. &nbsp; · &nbsp; <button class="reset" id="up">В начало ↑</button></footer>
+</main>
+<dialog id="player" aria-labelledby="videoTitle"><button class="close" aria-label="Закрыть плеер">×</button><h2 id="videoTitle"></h2><div id="screen"></div><p id="description"></p><a id="origin" target="_blank" rel="noopener">Открыть на сайте источника ↗</a></dialog>
+<dialog id="help" aria-labelledby="infoTitle"><button class="close" aria-label="Закрыть">×</button><h2 id="infoTitle">О подборке</h2>
+<p>Основной период охватывает 1900–1965 годы. Самая ранняя карточка относится к 1896 году. В конце списка отдельно стоит фильм Pan Am с приблизительной датировкой.</p>
+<p>Год относится к архивной записи, выпуску или эфиру. Съёмка могла пройти раньше. В сообщении о Pathé указан месяц съёмки. У одной ленты могут быть разные версии и названия.</p>
+<p>Метка «Кадры проверены» означает, что в проекте просмотрены хотя бы отдельные планы. У остальных записей приведены данные архивов или печатных источников. Время в описании отсчитывается от начала всего выпуска.</p>
+<p>Плееры связываются с сайтами архивов только после нажатия. При ограничениях воспроизведения откройте ссылку на источник. Доступ к видео RTP может зависеть от браузера. Если вместо фильма Cinemateca видна пустая область, см. <a href="https://www.cinemateca.pt/Cinemateca-Digital/Cinemateca-Digital.aspx" target="_blank" rel="noopener">инструкцию архива</a>. Все права сохраняются за владельцами.</p></dialog>
+<script id="films" type="application/json">
+
+[
+{"key": "cp1146", "date": "1896", "name": "Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/1146/Coimbra", "text": "Аурелиу да Паш душ Рейш. Самая ранняя запись подборки, чуть раньше основного периода. Сюжет и сохранность плёнки не установлены. Немая плёнка 35 мм.", "ref": "UBI 1146", "kind": "record"},
+{"key": "cp4876", "date": "1908", "name": "El-Rei em Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/4876/El-Rei+em+Coimbra", "text": "Король Мануэл II в Коимбре. Часть серии «Viagem d’El-Rei ao Norte» о поездке на север страны. Немая плёнка 35 мм.", "ref": "UBI 4876", "kind": "record"},
+{"key": "cp3504", "date": "1910", "name": "Assunto de Portugal - Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/3504/Assunto+de+Portugal+-+Coimbra", "text": "Немой документальный фильм. Конкретные улицы в описи не указаны. Формат 35 мм.", "ref": "UBI 3504", "kind": "record"},
+{"key": "cp3575", "date": "1912", "name": "Eclipse do Sol em Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/3575/Eclipse+do+Sol+em+Coimbra", "text": "Съёмка солнечного затмения. В карточке указан Кошта Лобу. Наличие планов самого города требует проверки. Немая плёнка 35 мм.", "ref": "UBI 3575", "kind": "record"},
+{"key": "gaumont1918", "date": "1918", "name": "Au Portugal : Coïmbra, la ville universitaire", "source": "Gaumont-Pathé", "url": "https://gparchives.com/index.php?urlaction=doc&id_doc=152468", "text": "Немая лента Gaumont, сохранилась в архиве. Панорама города, университет, вход в парк, фонтаны и азулежу, улицы, интерьер университета, библиотека, собор. Открыт один кадр, вид на город с холма Санта-Клара. Фильм показывают только профессионалам после регистрации.", "ref": "1800GS 05305", "length": "03:47", "also": ["Ещё плёнка без даты · 0000GB 00085", "https://gparchives.com/index.php?urlaction=doc&id_doc=158689"], "kind": "record"},
+{"key": "pathe1918", "date": "1918-04", "name": "Coimbra · René Moreau, Pathé Frères", "source": "Hemeroteca de Lisboa", "url": "https://hemerotecadigital.cm-lisboa.pt/Periodicos/RevistadeTurismo/1917/N048/N048_master/RevistadeTurismoVol2N48.pdf#page=7", "text": "Мост Санта-Клара, монастырь на фоне города, Кинта-даш-Лагримаш и лодки на Мондегу. Съёмка в апреле 1918 года. В перечне 1919 года «Coimbra» идёт второй из 24 лент. Копия не найдена.", "ref": "Revista de Turismo 48", "also": ["Список фильмов · №64", "https://hemerotecadigital.cm-lisboa.pt/periodicos/revistadeturismo/1918/N064/N064_master/RevistadeTurismoVol3N64.pdf#page=4"], "kind": "paper"},
+{"key": "cp5187", "date": "1919", "name": "Aspectos da Viagem Presidencial a Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/5187/Aspectos+da+Viagem+Presidencial+a+Coimbra", "text": "Президентский визит из серии кинохроники газеты Diário de Notícias. Немая плёнка 35 мм.", "ref": "UBI 5187", "kind": "record"},
+{"key": "cp43", "date": "1920", "name": "Coimbra e Évora Pitoresca", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/43/Coimbra+e+%C3%89vora+Pitoresca", "text": "Коимбра и Эвора. Премьера 1 марта 1920 года. Год съёмки отдельных планов неизвестен.", "ref": "UBI 43", "kind": "record"},
+{"key": "cp4676", "date": "1924", "name": "Aspectos Coloridos de Coimbra e Aveiro", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/4676/Aspectos+Coloridos+de+Coimbra+e+Aveiro", "text": "Виды Коимбры и Авейру. Архив указывает тонирование немой плёнки.", "ref": "UBI 4676", "kind": "record"},
+{"key": "cp808", "date": "1925", "name": "Aspectos de Coimbra Pitoresca", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/808/Aspectos+de+Coimbra+Pitoresca", "text": "Живописные виды Коимбры. Премьера 3 апреля 1925 года. Немая плёнка 35 мм.", "ref": "UBI 808", "kind": "record"},
+{"key": "invicta", "date": "1926", "name": "Coimbra · титры Артура Кошты де Маседу", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=805456&type=Texto", "text": "Матрицы титров на кальке. В описи материал датирован 1925 годом, фильм в описании отнесён к 1926-му. Сохранилось 83 страницы.", "ref": "Texto 805456", "kind": "paper"},
+{"key": "cp4444", "date": "1926", "name": "Desafio de Foot-Ball Coimbra-Aveiro", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/4444/Desafio+de+Foot-Ball+Coimbra-Aveiro", "text": "Футбольный матч Коимбры и Авейру. Стадион по одной записи не установить. Немая плёнка 35 мм.", "ref": "UBI 4444", "kind": "record"},
+{"key": "cp4625", "date": "1926", "name": "Panorama de Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/4625/Panorama+de+Coimbra", "text": "Панорама города. Точка съёмки пока неизвестна. Немая плёнка 35 мм.", "ref": "UBI 4625", "kind": "record"},
+{"key": "cp1737", "date": "1927", "name": "Paisagens da Serra da Boa Viagem, de Buarcos, Luso, Buçaco, Curia e Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/1737/Paisagens+da+Serra+da+Boa+Viagem%2C+de+Buarcos%2C+Luso%2C+Bu%C3%A7aco%2C+Curia+e+Coimbra", "text": "Коимбра в конце перечня мест съёмки. Остальные части относятся к Бейре и побережью. Немая плёнка 35 мм.", "ref": "UBI 1737", "kind": "record"},
+{"key": "cp4664", "date": "1928", "name": "Coimbra Monumental", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/4664/Coimbra+Monumental", "text": "Памятники Коимбры. В описи нет разбивки по зданиям. Немая плёнка 35 мм.", "ref": "UBI 4664", "kind": "record"},
+{"key": "cm5030", "date": "1929", "name": "Coimbra · Uma Reunião de Curso", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=5030&type=Video", "text": "00:58 портал Санта-Круш. 01:16 купальщики у опор моста. 10:59 Ларгу-да-Портажен. 16:19 фасад Санта-Круш. Несмонтированные немые кадры.", "ref": "CP-MC 7000176", "length": "17:37", "seen": true, "also": ["CinePT 4834", "https://www.cinept.ubi.pt/pt/filme/4834/Coimbra+%28Aspectos%29+-+Uma+Reuni%C3%A3o+de+Curso"], "kind": "video"},
+{"key": "cp4833", "date": "1929", "name": "Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/4833/Coimbra", "text": "Артур Кошта де Маседу. У Синематеки есть титры одноимённого фильма 1926 года. Совпадение двух работ не доказано.", "ref": "UBI 4833", "kind": "record"},
+{"key": "cp1148", "date": "1929", "name": "Coimbra Artística", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/1148/Coimbra+Art%C3%ADstica", "text": "Документальная съёмка. Чёрно-белая плёнка 35 мм.", "ref": "UBI 1148", "kind": "record"},
+{"key": "cp4837", "date": "1929", "name": "Coimbra Pitoresca I", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/4837/Coimbra+Pitoresca+I", "text": "Первая часть серии о городе.", "ref": "UBI 4837", "kind": "record"},
+{"key": "cp4838", "date": "1929", "name": "Coimbra Pitoresca II", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/4838/Coimbra+Pitoresca+II", "text": "Вторая часть серии о городе.", "ref": "UBI 4838", "kind": "record"},
+{"key": "cp4835", "date": "1929", "name": "Coimbra e Tomar", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/4835/Coimbra+e+Tomar", "text": "Документальная съёмка. Чёрно-белая плёнка 35 мм.", "ref": "UBI 4835", "kind": "record"},
+{"key": "cp4836", "date": "1929", "name": "Coimbra em Festa", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/4836/Coimbra+em+Festa", "text": "Праздничная хроника. Чёрно-белая плёнка 35 мм.", "ref": "UBI 4836", "kind": "record"},
+{"key": "cp5458", "date": "1930", "name": "Arredores de Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/5458/Arredores+de+Coimbra", "text": "Окрестности Коимбры. Чёрно-белая плёнка 35 мм.", "ref": "UBI 5458", "kind": "record"},
+{"key": "cp5525", "date": "1930", "name": "Documentário de Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/5525/Document%C3%A1rio+de+Coimbra", "text": "Документальная лента продолжительностью 54 минуты.", "ref": "UBI 5525", "kind": "record"},
+{"key": "cm8481", "date": "1931", "name": "Belezas de Portugal · Coimbra", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=8481&type=Video", "text": "Двор музея Машаду де Каштру, Новый собор и соседние дома, Санта-Клара-а-Велья.", "ref": "CP-MC 7000263", "length": "03:58", "seen": true, "also": ["CinePT 5722", "https://www.cinept.ubi.pt/pt/filme/5722/Belezas+de+Portugal+-+Coimbra"], "kind": "video"},
+{"key": "cm2706", "date": "1931", "name": "Procissão da Rainha Santa e Margens do Mondego", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=2706&type=Video", "text": "00:03 и 04:12 площадь Ларгу-да-Портажен сверху с двух сторон. Режиссёр Мануэл Сантуш.", "ref": "CP-MC 7000106", "length": "04:29", "seen": true, "kind": "video"},
+{"key": "cp5737", "date": "1931", "name": "Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/5737/Coimbra", "text": "Документальная съёмка. Состав планов не указан.", "ref": "UBI 5737", "kind": "record"},
+{"key": "cp5738", "date": "1931", "name": "Coimbra - Aspecto e Tradição", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/5738/Coimbra+-+Aspecto+e+Tradi%C3%A7%C3%A3o", "text": "Городские виды и традиции. Производитель H. da Costa.", "ref": "UBI 5738", "kind": "record"},
+{"key": "cp5739", "date": "1931", "name": "Coimbra - Procissão da Rainha Santa", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/5739/Coimbra+-+Prociss%C3%A3o+da+Rainha+Santa", "text": "Процессия в честь святой королевы Изабеллы. Производитель H. da Costa.", "ref": "UBI 5739", "kind": "record"},
+{"key": "cp2989", "date": "1931", "name": "De Coimbra a Penacova", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/2989/De+Coimbra+a+Penacova", "text": "Маршрут вдоль Мондегу. Показ в Мозамбике датирован 1934 годом.", "ref": "UBI 2989", "kind": "record"},
+{"key": "cp5848", "date": "1931", "name": "Procissão da Rainha Santa no Largo da Portagem (Coimbra), O Mondego na Zona da Portela e Penacova", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/5848/Prociss%C3%A3o+da+Rainha+Santa+no+Largo+da+Portagem+%28Coimbra%29%2C+O+Mondego+na+Zona+da+Portela+e+Penacova", "text": "Процессия на Largo da Portagem, Мондегу у Портелы и Пенакова. Производитель H. da Costa. Возможны общие планы с другими сюжетами 1931 года.", "ref": "UBI 5848", "kind": "record"},
+{"key": "cp5907", "date": "1932", "name": "Coimbra - Museu Machado de Castro", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/5907/Coimbra+-+Museu+Machado+de+Castro", "text": "Музей Машаду де Каштру.", "ref": "UBI 5907", "kind": "record"},
+{"key": "cp1150", "date": "1932", "name": "Coimbra nas Festas da Rainha Santa", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/1150/Coimbra+nas+Festas+da+Rainha+Santa", "text": "Праздничная хроника. Чёрно-белая плёнка 35 мм.", "ref": "UBI 1150", "kind": "record"},
+{"key": "cp771", "date": "1933", "name": "Arredores de Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/771/Arredores+de+Coimbra", "text": "Окрестности Коимбры. Чёрно-белая плёнка 35 мм.", "ref": "UBI 771", "kind": "record"},
+{"key": "cp1147", "date": "1933", "name": "Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/1147/Coimbra", "text": "Документальная съёмка. Чёрно-белая плёнка 35 мм.", "ref": "UBI 1147", "kind": "record"},
+{"key": "cp6127", "date": "1935", "name": "Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/6127/Coimbra", "text": "Документальная съёмка. Чёрно-белая плёнка 35 мм.", "ref": "UBI 6127", "kind": "record"},
+{"key": "cp772", "date": "1936", "name": "Arredores de Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/772/Arredores+de+Coimbra", "text": "Окрестности города. Режиссёр Амелия Боржеш Родригеш.", "ref": "UBI 772", "kind": "record"},
+{"key": "cp807", "date": "1936", "name": "Aspectos de Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/807/Aspectos+de+Coimbra", "text": "Документальная съёмка. Состав планов не указан.", "ref": "UBI 807", "kind": "record"},
+{"key": "cp2990", "date": "1936", "name": "De Coimbra a Penacova", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/2990/De+Coimbra+a+Penacova", "text": "Маршрут из Коимбры в Пенакову. Чёрно-белая плёнка 35 мм.", "ref": "UBI 2990", "kind": "record"},
+{"key": "cp2991", "date": "1936", "name": "De Coimbra ao Buçaco", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/2991/De+Coimbra+ao+Bu%C3%A7aco", "text": "Маршрут из Коимбры в Бусаку. Чёрно-белая плёнка 35 мм.", "ref": "UBI 2991", "kind": "record"},
+{"key": "cp1860", "date": "1936", "name": "Polícia de Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/1860/Pol%C3%ADcia+de+Coimbra", "text": "Городская полиция. Режиссёр Артур Кошта де Маседу.", "ref": "UBI 1860", "kind": "record"},
+{"key": "comicios1936", "date": "1936", "name": "Comícios em Portugal", "source": "Internet Archive", "url": "https://archive.org/details/comicios-em-portugal-salazarismo-1936", "text": "04:50 митинг на берегу Мондегу. 08:13 ратуша с флагами и Санта-Круш. 08:56 Праса-да-Република и вход в парк. 11:08 толпа на набережной. Перед Коимброй показан Порту, после неё Лиссабон.", "ref": "SPN · знак Cinemateca Portuguesa", "length": "19:40", "seen": true, "embed": "https://archive.org/embed/comicios-em-portugal-salazarismo-1936", "kind": "video", "own": true},
+{"key": "cp2992", "date": "1937", "name": "De Coimbra ao Buçaco", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/2992/De+Coimbra+ao+Bu%C3%A7aco", "text": "Дорога из города в Бусаку. Режиссёр Артур Кошта де Маседу.", "ref": "UBI 2992", "kind": "record"},
+{"key": "pathe", "date": "1941", "name": "Oxford in Portugal", "source": "British Pathé", "url": "https://www.youtube.com/watch?v=KNIm71lAMj0", "text": "В подписи названы и Коимбра, и Лиссабон. Университетские фасады требуют проверки по кадрам.", "ref": "KNIm71lAMj0", "embed": "https://www.youtube-nocookie.com/embed/KNIm71lAMj0", "kind": "video", "own": true},
+{"key": "mot1943", "date": "1943", "name": "The March of Time · Portugal", "source": "YouTube", "url": "https://www.youtube.com/watch?v=Urk45JBZKy8", "text": "04:30 двор университета и Виа-Латина. 04:42 Порта-Ферреа. 04:58 студенческая республика. 05:22 Парк миниатюр. Остальное о других местах Португалии. В этой копии музыка вместо диктора.", "ref": "Urk45JBZKy8", "length": "11:59", "seen": true, "embed": "https://www.youtube-nocookie.com/embed/Urk45JBZKy8", "also": ["Копия с диктором · A/V Geeks", "https://www.youtube.com/watch?v=DdibadwWIZQ"], "kind": "video", "own": true},
+{"key": "material1943", "date": "1943", "name": "Portugal de Salazar em 1943", "source": "Internet Archive", "url": "https://archive.org/details/portugal-de-salazar-em-1943-salazarismo", "text": "Несмонтированные планы из разных городов. 14:06 Санта-Круш и площадь. 14:50 и 16:30 Парк миниатюр. 15:54 столовая студенческой республики.", "ref": "Знак Cinemateca Portuguesa", "length": "40:16", "seen": true, "embed": "https://archive.org/embed/portugal-de-salazar-em-1943-salazarismo", "kind": "video", "own": true},
+{"key": "rtve3", "date": "1948-11-15", "name": "NO-DO 306 A", "source": "Filmoteca Española · RTVE", "url": "https://www.rtve.es/play/videos/no-do/not-306/1487584/", "text": "В финальной части выпуска торжественное закрытие мероприятий в университете Коимбры.", "ref": "RTVE 1487584", "length": "10:20", "embed": "https://www.rtve.es/drmn/embed/video/1487584", "kind": "video", "own": true},
+{"key": "rtve2", "date": "1949-11-07", "name": "NO-DO 357 A", "source": "Filmoteca Española · RTVE", "url": "https://www.rtve.es/play/videos/no-do/not-357/1468655/", "text": "Визит Франко. Церемония присвоения почётной степени в университете Коимбры. В других эпизодах показаны Мафра и Фатима.", "ref": "RTVE 1468655", "length": "10:09", "embed": "https://www.rtve.es/drmn/embed/video/1468655", "kind": "video", "own": true},
+{"key": "rtve1", "date": "1950", "name": "Coimbra histórica y tradicional", "source": "Filmoteca Española · RTVE", "url": "https://www.rtve.es/play/videos/documentales-blanco-y-negro/coimbra-historica-tradicional/2845796/", "text": "Прогулка по городу, памятники и студенческая жизнь. Вероятно, испанская версия одноимённого фильма из CinePT.", "ref": "RTVE 2845796", "length": "16:47", "embed": "https://www.rtve.es/drmn/embed/video/2845796", "also": ["CinePT 1149", "https://www.cinept.ubi.pt/pt/filme/1149/Coimbra+Hist%C3%B3rica+e+Tradicional"], "kind": "video", "own": true},
+{"key": "cp6570", "date": "1951", "name": "Acampamento da Mocidade Portuguesa em Coimbra", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/6570/Acampamento+da+Mocidade+Portuguesa+em+Coimbra", "text": "Лагерь Mocidade Portuguesa. Чёрно-белая съёмка на 16 мм.", "ref": "UBI 6570", "kind": "record"},
+{"key": "romantica1951", "date": "1951", "name": "La romántica Coimbra", "source": "Filmoteca Española · RTVE", "url": "https://www.rtve.es/play/videos/revista-imagenes/romantica-coimbra/2852775/", "text": "Весь выпуск о городе. 01:02 Руа-ди-Суб-Рипаш. 01:32 Се-Велья. 02:45 Санта-Круш. 04:35 Кинта-даш-Лагримаш. 05:20 двор университета. 06:55 Paços da República dos Kágados. 08:00 праздник у Се-Новы.", "ref": "RTVE 2852775", "length": "10:10", "seen": true, "embed": "https://www.rtve.es/drmn/embed/video/2852775", "kind": "video", "own": true},
+{"key": "cp5097", "date": "1953", "name": "Coimbra - Festas da Rainha Santa", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/5097/Coimbra+-+Festas+da+Rainha+Santa", "text": "Праздник святой королевы Изабеллы. Чёрно-белая съёмка на 16 мм.", "ref": "UBI 5097", "kind": "record"},
+{"key": "cm3667", "date": "1954", "name": "Imagens de Portugal 45 · Ponte de Santa Clara", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=3667&type=Video", "text": "03:08–05:10 открытие моста Санта-Клара. В 03:21 старый железный мост и новый стоят рядом. В 04:50 виден ряд домов на Ларгу-да-Портажен.", "ref": "CP-MC 7000543", "length": "11:33", "seen": true, "kind": "video"},
+{"key": "cm3651", "date": "1954", "name": "Imagens de Portugal 41 · Claustro do Silêncio", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=3651&type=Video", "text": "В описи указан клуатр Тишины. Принадлежность сюжета к Санта-Круш в Коимбре нужно проверить по кадрам.", "ref": "CP-MC 7000539", "length": "11:48", "kind": "video"},
+{"key": "pulido", "date": "1955", "name": "John Cockcroft e Café Filho · Honoris Causa", "source": "Arquivo Municipal da Vidigueira", "url": "https://portal.arquivos.pt/record?id=oai%3APT%2FAMVDG%3A30754&s=%27fSc1M%27", "text": "Карлуш Пулиду. По описи цветной немой съёмки видны библиотека Жуанина, лестница у башни, Виа-Латина и машины во дворе. Сайт архива отвечал с перебоями.", "ref": "PT/AMVDG/CFFPULIDO/000093", "length": "02:08", "kind": "record"},
+{"key": "cm4078", "date": "1956", "name": "Imagens de Portugal 86-A · Rua Larga", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=4078&type=Video", "text": "02:56–03:27 университетская библиотека, фонари на Руа-Ларга и площадь перед Железными воротами.", "ref": "CP-MC 7000577", "length": "10:45", "seen": true, "kind": "video"},
+{"key": "cm3826", "date": "1956", "name": "Portugal · País de Contrastes", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=3826&type=Video", "text": "02:37–03:10 купол Старого собора, соседние крыши и северный край Байши.", "ref": "CP-MC 7001213", "length": "10:19", "seen": true, "kind": "video"},
+{"key": "cm6132", "date": "1956", "name": "Imagens de Portugal 100 · Bissaya Barreto", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=6132&type=Video", "text": "Чествование Биссайи Баррету в Коимбре.", "ref": "CP-MC 7000592", "length": "11:02", "kind": "video"},
+{"key": "cm7396", "date": "1957", "name": "Imagens de Portugal 121 · Recantos de Coimbra", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=7396&type=Video", "text": "00:30–02:18 сады и общие виды. Отдельные дома различить трудно.", "ref": "CP-MC 7000611", "length": "11:02", "seen": true, "kind": "video"},
+{"key": "rtp-portugal-dos-pequenitos-4", "date": "1957-11-08", "name": "Portugal dos Pequenitos", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/portugal-dos-pequenitos-4/", "text": "Парк на Rossio de Santa Clara, посетители.", "length": "10:08", "kind": "video"},
+{"key": "cm8487", "date": "1958", "name": "Imagens de Portugal 152 · Cardeal Cerejeira", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=8487&type=Video", "text": "Последняя лекция кардинала Сережейры в университете.", "ref": "CP-MC 7000642", "length": "09:25", "kind": "video"},
+{"key": "pleasure1958", "date": "1958", "name": "Portugal with Pleasure", "source": "Periscope Film · Internet Archive", "url": "https://archive.org/details/10134-portugal-with-pleasure-vwr", "text": "В цвете. 08:54 мост Санта-Клара и Алта. 09:04 двор университета. 10:05 стадион на фоне города. Съёмку архив относит к 1958–1959 годам, выпуск к концу 1960-х.", "ref": "PF 10134", "length": "28:12", "seen": true, "embed": "https://archive.org/embed/10134-portugal-with-pleasure-vwr", "kind": "video", "own": true},
+{"key": "rtp-visita-de-baltazar-rebelo-de-sousa-a-coimbra-2", "date": "1958-02-13", "name": "Visita de Baltazar Rebelo de Sousa a Coimbra", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/visita-de-baltazar-rebelo-de-sousa-a-coimbra-2/", "text": "После заставки прибытие на Estação Velha, отъезд, затем помещения студенческих организаций.", "length": "02:50", "kind": "video"},
+{"key": "rtp-futebol-academica-vs-benfica-3", "date": "1958-04-27", "name": "Futebol: Académica vs Benfica", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/futebol-academica-vs-benfica-3/", "text": "Коимбра, ответная игра, обзор матча.", "length": "08:27", "kind": "video"},
+{"key": "rtp-a-queima-das-fitas-em-coimbra", "date": "1958-05-25", "name": "A Queima das Fitas em Coimbra", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/a-queima-das-fitas-em-coimbra/", "text": "Ночная съёмка. 11:23 начало песни, смена ракурса не указана.", "length": "14:19", "kind": "video"},
+{"key": "rtp-encontro-internacional-de-natacao", "date": "1958-07-28", "name": "Encontro Internacional de Natação", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/encontro-internacional-de-natacao/", "text": "Муниципальный бассейн, соревнования двух сборных.", "length": "07:01", "kind": "video"},
+{"key": "cm9016", "date": "1959", "name": "Imagens de Portugal 180 · Abertura do ano lectivo", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=9016&type=Video", "text": "Открытие учебного года в университетах Лиссабона и Коимбры.", "ref": "CP-MC 7000679", "length": "08:18", "kind": "video"},
+{"key": "cm3801", "date": "1959", "name": "Portugal dos Pequenitos", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=3801&type=Video", "text": "Жуан Мендеш. Парк миниатюр на левом берегу Мондегу.", "ref": "CP-MC 7002216", "length": "10:16", "kind": "video"},
+{"key": "rtp-queima-das-fitas-em-coimbra-2", "date": "1959-05-20", "name": "Queima das fitas em Coimbra", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/queima-das-fitas-em-coimbra-2/", "text": "Сожжение лент, парад повозок, общие планы города.", "length": "08:02", "kind": "video"},
+{"key": "rtp-futebol-academica-de-coimbra-vs-sport-lisboa-e-benfica", "date": "1959-11-22", "name": "Futebol: Académica de Coimbra vs Sport Lisboa e Benfica", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/futebol-academica-de-coimbra-vs-sport-lisboa-e-benfica/", "text": "Болельщики входят на стадион перед обзором игры.", "length": "07:39", "kind": "video"},
+{"key": "cm4345", "date": "1960", "name": "Coimbra · Armando da Silva Brandão", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=4345&type=Video", "text": "Цветные виды Алты, музея и Нового собора. Посмотрите 03:20, 07:18, 12:29–12:51 и 19:00.", "ref": "CP-MC 7001683", "length": "21:15", "seen": true, "also": ["CinePT 326", "https://www.cinept.ubi.pt/pt/filme/326/Coimbra"], "kind": "video"},
+{"key": "cm9155", "date": "1960", "name": "Imagens de Portugal 195 · Visita presidencial", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=9155&type=Video", "text": "03:25–04:30 Байша, отель Astória и набережная сверху. В 03:39 виден новый мост.", "ref": "CP-MC 7000694", "length": "10:20", "seen": true, "kind": "video"},
+{"key": "cm9394", "date": "1960", "name": "Imagens de Portugal 201 · Cortejo do Trabalho", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=9394&type=Video", "text": "07:22–08:20 шествие. В 07:33–07:38 площадь 8 Мая, колоннада и портал церкви.", "ref": "CP-MC 7000699", "length": "11:56", "seen": true, "kind": "video"},
+{"key": "rtp-futebol-academica-de-coimbra-vs-sporting-clube-de-portugal", "date": "1960-01-17", "name": "Futebol: Académica de Coimbra vs Sporting Clube de Portugal", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/futebol-academica-de-coimbra-vs-sporting-clube-de-portugal/", "text": "Матч в Коимбре, конкретная арена в кратком описании не названа.", "length": "15:34", "kind": "video"},
+{"key": "rtp-visita-de-americo-tomas-a-coimbra", "date": "1960-05-13", "name": "Visita de Américo Tomás a Coimbra", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/visita-de-americo-tomas-a-coimbra/", "text": "04:31 Santa Cruz, затем кортеж. 06:06 университет и часовая башня, затем зал. 11:11, 14:55 и 18:17 речи.", "length": "24:03", "kind": "video"},
+{"key": "pathe1960a", "date": "1960-10-26", "name": "Portugais · Pathé Journal", "source": "Gaumont-Pathé", "url": "https://gparchives.com/index.php?urlaction=doc&id_doc=57635", "text": "В указателе сюжета названы Коимбра, Лиссабон, Фатима, Томар и другие места. Просмотр только для профессионалов после регистрации.", "ref": "1960 43 11", "length": "04:37", "kind": "record"},
+{"key": "rtp-futebol-academica-de-coimbra-vs-futebol-clube-do-porto", "date": "1960-11-14", "name": "Futebol: Académica de Coimbra vs Futebol Clube do Porto", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/futebol-academica-de-coimbra-vs-futebol-clube-do-porto/", "text": "Estádio Municipal, среди эпизодов конфликт на трибунах.", "length": "17:28", "kind": "video"},
+{"key": "pathe1960b", "date": "1960-11-23", "name": "Portugais · университет и Мондегу · Pathé Journal", "source": "Gaumont-Pathé", "url": "https://gparchives.com/index.php?urlaction=doc&id_doc=57678", "text": "В указателе названы Коимбра, университет, студенты, Мондегу и Лиссабон. Просмотр только для профессионалов после регистрации.", "ref": "1960 47 10", "length": "03:42", "kind": "record"},
+{"key": "cm4469", "date": "1961", "name": "Coimbra Uma Nova Universidade", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=4469&type=Video", "text": "Альфреду Тропа. Новые корпуса университета, театр, студенческая ассоциация и акведук.", "ref": "CP-MC 7005701", "length": "07:56", "seen": true, "also": ["CinePT 4067", "https://www.cinept.ubi.pt/pt/filme/4067/Uma+Nova+Universidade+-+Coimbra"], "kind": "video"},
+{"key": "cm11989", "date": "1961", "name": "Imagens de Portugal 223 · Queima das Fitas", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=11989&type=Video", "text": "08:38–10:20 фасады студенческих домов и вид из окна на крыши Байши.", "ref": "CP-MC 7000709", "length": "10:20", "seen": true, "kind": "video"},
+{"key": "rtp-futebol-academica-de-coimbra-vs-benfica", "date": "1961-11-06", "name": "Futebol: Académica de Coimbra vs Benfica", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/futebol-academica-de-coimbra-vs-benfica/", "text": "Estádio Municipal, обзор игры.", "length": "12:37", "kind": "video"},
+{"key": "rtp-abertura-solene-das-aulas-na-universidade-de-coimbra", "date": "1961-11-24", "name": "Abertura solene das aulas na Universidade de Coimbra", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/abertura-solene-das-aulas-na-universidade-de-coimbra/", "text": "Здание университета, шествие профессоров и речи.", "length": "05:21", "kind": "video"},
+{"key": "tanguy", "date": "1962", "name": "Coimbra et Île de Sein", "source": "Cinémathèque de Bretagne", "url": "https://www.cinematheque-bretagne.bzh/voir-les-films-coimbra-et-ile-de-sein-426-20828-0-780.html", "text": "Франсуа Танги. Любительская плёнка 9,5 мм. В 00:14 ночные огни, в 00:38 цветочные гирлянды между домами, в 00:43 балконы и жёлтый автобус. Улица не установлена. В фильме есть и виды Бретани.", "ref": "20828 · 1292FN0009", "length": "03:55", "seen": true, "embed": "https://diazcdb.oembed.diazinteregio.org/embed/20828?feature=oembed", "kind": "video"},
+{"key": "twa", "date": "1962", "name": "Portugal · Trans World Airlines", "source": "Travel Film Archive", "url": "https://www.travelfilmarchive.com/item.php?id=12329", "text": "В описи после Гимарайнша следуют панорама с набережной и студенты на ступенях университета. Для скачивания требуется вход.", "ref": "TFA-132E", "length": "28:30", "kind": "video"},
+{"key": "rtp-inauguracao-da-biblioteca-geral-da-universidade-de-coimbra", "date": "1962-03-20", "name": "Inauguração da Biblioteca Geral da Universidade de Coimbra", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/inauguracao-da-biblioteca-geral-da-universidade-de-coimbra/", "text": "Открытие библиотеки и протест студентов.", "length": "03:45", "kind": "video"},
+{"key": "cm14204", "date": "1963", "name": "Imagens de Portugal 274 · Instituto Maternal", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=14204&type=Video", "text": "Открытие Instituto Maternal в Коимбре.", "ref": "CP-MC 7000387", "length": "11:41", "kind": "video"},
+{"key": "cp327", "date": "1963", "name": "Coimbra, Cidade dos Doutores", "source": "CinePT", "url": "https://www.cinept.ubi.pt/pt/filme/327/Coimbra%2C+Cidade+dos+Doutores", "text": "Цветной фильм о городе. Производитель Франсишку де Каштру.", "ref": "UBI 327", "kind": "record"},
+{"key": "cm2730", "date": "1964", "name": "Imagens de Portugal 305 · IX centenário", "source": "Cinemateca Portuguesa", "url": "https://www.cinemateca.pt/Cinemateca-Digital/Ficha.aspx?obraid=2730&type=Video", "text": "Празднование 900-летия взятия города в 1064 году.", "ref": "CP-MC 7000791", "length": "09:30", "kind": "video"},
+{"key": "rtp-dia-da-2a-regiao-militar-em-coimbra", "date": "1964-07-09", "name": "Dia da 2ª Região Militar em Coimbra", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/dia-da-2a-regiao-militar-em-coimbra/", "text": "Praça da República, зрители на балконах, парад, месса в Santa Cruz.", "length": "02:46", "kind": "video"},
+{"key": "rtp-centenario-da-reconquista-crista-em-coimbra", "date": "1964-07-11", "name": "Centenário da Reconquista Cristã em Coimbra", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/centenario-da-reconquista-crista-em-coimbra/", "text": "Парад, украшенные балконы, вход в Santa Cruz.", "length": "01:40", "kind": "video"},
+{"key": "rtp-procissao-em-coimbra-no-ambito-da-festa-da-rainha-santa-isabel", "date": "1964-07-13", "name": "Procissão em Coimbra no âmbito da Festa da Rainha Santa Isabel", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/procissao-em-coimbra-no-ambito-da-festa-da-rainha-santa-isabel/", "text": "Выход из Santa Clara-a-Nova, вид сверху, окна и балкон ратуши, мост.", "length": "02:49", "kind": "video"},
+{"key": "rtp-coimbra-queima-das-fitas-maio-1965", "date": "1965-05-08", "name": "Coimbra: Queima das Fitas Maio 1965", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/coimbra-queima-das-fitas-maio-1965/", "text": "03:22 панорама, статуя Изабеллы, Sé Nova, Porta Férrea, Paço das Escolas. 04:58 Жуан III, сад и здание AAC. 10:13 Letras и Medicina. 11:20 студенческие дома и таблички Matemática. 13:50 Sé Velha и серенада.", "length": "14:39", "kind": "video"},
+{"key": "rtp-serenata-monumental-da-queima-das-fitas-de-coimbra", "date": "1965-05-08", "name": "Serenata Monumental da Queima das Fitas de Coimbra", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/serenata-monumental-da-queima-das-fitas-de-coimbra/", "text": "Ночное выступление на ступенях Sé Velha.", "length": "02:12", "kind": "video"},
+{"key": "rtp-marchas-populares-em-coimbra", "date": "1965-06-27", "name": "Marchas populares em Coimbra", "source": "RTP Arquivos", "url": "https://arquivos.rtp.pt/conteudos/marchas-populares-em-coimbra/", "text": "Шествие групп, включая Santa Clara, и трибуна.", "length": "02:24", "kind": "video"},
+{"key": "panam", "date": "1960s", "name": "New Horizons · Portugal", "source": "Periscope Film · Internet Archive", "url": "https://archive.org/details/61194PanAMNewHorizonsPortugalBaldwinVwr", "text": "04:06 башня и университетский двор. 04:16 клуатр. 04:36 площадь перед Санта-Круш. 04:46 предположительно Портажен. 04:49 парк миниатюр. 05:04 клуатр сверху и крыши. Год съёмки не установлен, возможна дата после 1965 года.", "ref": "PF 61194", "length": "13:54", "seen": true, "embed": "https://archive.org/embed/61194PanAMNewHorizonsPortugalBaldwinVwr", "kind": "video", "own": true}
+]</script>
+<!-- The archive fields stay in the original records. Each pair is English, then Portuguese. -->
+<script id="filmTranslations" type="application/json">
+{
+"titles":{"pathe1960b":["Portugais · university and Mondego · Pathé Journal","Portugais · universidade e Mondego · Pathé Journal"],"invicta":["Coimbra · intertitles by Artur Costa de Macedo","Coimbra · intertítulos de Artur Costa de Macedo"]},
+"related":{"gaumont1918":["Another reel, undated · 0000GB 00085","Outra bobina, sem data · 0000GB 00085"],"mot1943":["Copy with narration · A/V Geeks","Cópia com locução · A/V Geeks"],"pathe1918":["Film list · Revista de Turismo, no. 64","Lista de filmes · Revista de Turismo, n.º 64"]},
+"descriptions":{
+ "gaumont1918":["Silent Gaumont film that survives in the archive. Panorama of the city, the university, a park entrance, fountains and tiles, streets, university interior, library and cathedral. One frame is public, a view from the Santa Clara hill. The film itself is open only to registered professionals.","Filme mudo da Gaumont conservado no arquivo. Panorâmica da cidade, universidade, entrada de um parque, fontes e azulejos, ruas, interior da universidade, biblioteca e catedral. Só um fotograma é público, uma vista da colina de Santa Clara. O filme está reservado a profissionais registados."],
+ "comicios1936":["04:50 Rally on the bank of the Mondego. 08:13 Town hall with flags and Santa Cruz. 08:56 Praça da República and the park entrance. 11:08 Crowd on the riverfront. Porto comes before Coimbra, Lisbon after it.","04:50 comício à beira do Mondego. 08:13 Paços do Concelho com bandeiras e Santa Cruz. 08:56 Praça da República e entrada do parque. 11:08 multidão na marginal. Antes de Coimbra surge o Porto, depois Lisboa."],
+ "mot1943":["04:30 University courtyard and Via Latina. 04:42 Porta Férrea. 04:58 A student república. 05:22 Miniature park. The rest covers other parts of Portugal. This copy has music instead of the narration.","04:30 Paço das Escolas e Via Latina. 04:42 Porta Férrea. 04:58 uma república de estudantes. 05:22 Portugal dos Pequenitos. O resto mostra outros locais do país. Esta cópia tem música em vez da locução."],
+ "material1943":["Unedited shots from several cities. 14:06 Santa Cruz and its square. 14:50 and 16:30 Miniature park. 15:54 Dining room of a student república.","Planos sem montagem de várias cidades. 14:06 Santa Cruz e a praça. 14:50 e 16:30 Portugal dos Pequenitos. 15:54 sala de jantar de uma república."],
+ "romantica1951":["The whole programme is about the city. 01:02 Rua de Sub-Ripas. 01:32 Sé Velha. 02:45 Santa Cruz. 04:35 Quinta das Lágrimas. 05:20 University courtyard. 06:55 Paços da República dos Kágados. 08:00 Festivities by Sé Nova.","Todo o programa é sobre a cidade. 01:02 Rua de Sub-Ripas. 01:32 Sé Velha. 02:45 Santa Cruz. 04:35 Quinta das Lágrimas. 05:20 Paço das Escolas. 06:55 Paços da República dos Kágados. 08:00 festa junto à Sé Nova."],
+ "pleasure1958":["In colour. 08:54 Santa Clara Bridge and the Alta. 09:04 University courtyard. 10:05 Stadium with the city behind it. The archive dates filming to 1958–1959 and release to the late 1960s.","A cores. 08:54 Ponte de Santa Clara e a Alta. 09:04 Paço das Escolas. 10:05 estádio com a cidade ao fundo. O arquivo data a filmagem de 1958–1959 e a estreia do final da década de 1960."],
+ "pathe1960a":["The subject index names Coimbra, Lisbon, Fátima, Tomar and other places. Viewing is open only to registered professionals.","O índice menciona Coimbra, Lisboa, Fátima, Tomar e outros locais. Visionamento reservado a profissionais registados."],
+ "pathe1960b":["The index names Coimbra, the university, students, the Mondego and Lisbon. Viewing is open only to registered professionals.","O índice menciona Coimbra, a universidade, estudantes, o Mondego e Lisboa. Visionamento reservado a profissionais registados."],
+ "cp1146":["Aurélio da Paz dos Reis. The earliest entry in this collection, just before the main period. The subject is unknown. It is also unclear whether any copy survives. Silent, 35 mm.","Aurélio da Paz dos Reis. É o registo mais antigo da coleção, pouco anterior ao período principal. Desconhece-se o tema do filme e não se sabe se subsiste alguma cópia. Filme mudo de 35 mm."],
+ "cp4876":["King Manuel II in Coimbra. Part of the series «Viagem d’El-Rei ao Norte» about the royal tour of northern Portugal. Silent, 35 mm.","D. Manuel II em Coimbra. Integra a série «Viagem d’El-Rei ao Norte», sobre a viagem régia ao norte do país. Filme mudo de 35 mm."],
+ "cp3504":["Silent documentary. The catalogue does not specify the streets. 35 mm format.","Documentário mudo. O catálogo não identifica as ruas. Película de 35 mm."],
+ "cp3575":["Footage of a solar eclipse. The record names Costa Lobo. It is unclear whether the film shows the city itself. Silent, 35 mm.","Filmagem de um eclipse solar. A ficha menciona Costa Lobo. Falta confirmar se há planos da própria cidade. Filme mudo de 35 mm."],
+ "pathe1918":["Santa Clara Bridge, the monastery against the city skyline, Quinta das Lágrimas and boats on the Mondego. Filmed in April 1918. Coimbra appears second in a 1919 list of 24 films. No copy has been found.","Ponte de Santa Clara, o mosteiro com a cidade ao fundo, Quinta das Lágrimas e barcos no Mondego. Filmado em abril de 1918. «Coimbra» surge em segundo lugar numa lista de 1919 com 24 filmes. Não se encontrou nenhuma cópia."],
+ "cp5187":["A presidential visit from the Diário de Notícias newsreel series. Silent, 35 mm.","Visita presidencial da série de atualidades do Diário de Notícias. Filme mudo de 35 mm."],
+ "cp43":["Coimbra and Évora. Premiered on 1 March 1920. The year of filming is unknown for individual shots.","Coimbra e Évora. Estreia a 1 de março de 1920. Desconhece-se o ano de filmagem de cada plano."],
+ "cp4676":["Views of Coimbra and Aveiro. The archive describes the silent film as toned.","Vistas de Coimbra e Aveiro. O arquivo assinala a viragem de cor da película muda."],
+ "cp808":["Picturesque views of Coimbra. Premiered on 3 April 1925. Silent, 35 mm.","Vistas pitorescas de Coimbra. Estreia a 3 de abril de 1925. Filme mudo de 35 mm."],
+ "invicta":["Intertitle templates on tracing paper. The catalogue dates the material to 1925 and the description dates the film to 1926. There are 83 surviving pages.","Matrizes de intertítulos em papel vegetal. O inventário data o material de 1925 e a descrição atribui o filme a 1926. Conservam-se 83 páginas."],
+ "cp4444":["Football match between Coimbra and Aveiro. The record alone does not identify the stadium. Silent, 35 mm.","Jogo de futebol entre Coimbra e Aveiro. A ficha por si só não permite identificar o estádio. Filme mudo de 35 mm."],
+ "cp4625":["Panorama of the city. The viewpoint is still unknown. Silent, 35 mm.","Panorâmica da cidade. Desconhece-se ainda o ponto de filmagem. Filme mudo de 35 mm."],
+ "cp1737":["Coimbra comes last in the list of filming locations. The other sections cover the Beira region and the coast. Silent, 35 mm.","Coimbra surge no fim da lista de locais de filmagem. As restantes partes mostram a Beira e o litoral. Filme mudo de 35 mm."],
+ "cp4664":["Monuments of Coimbra. The catalogue does not list individual buildings. Silent, 35 mm.","Monumentos de Coimbra. O inventário não discrimina os edifícios. Filme mudo de 35 mm."],
+ "cm5030":["00:58 Santa Cruz portal. 01:16 Bathers by the bridge piers. 10:59 Largo da Portagem. 16:19 Santa Cruz façade. Unedited silent footage.","00:58 portal de Santa Cruz. 01:16 banhistas junto aos pilares da ponte. 10:59 Largo da Portagem. 16:19 fachada de Santa Cruz. Imagens mudas sem montagem."],
+ "cp4833":["Artur Costa de Macedo. The Cinemateca holds intertitles for a 1926 film of the same name. It has not been established whether the two records refer to the same film.","Artur Costa de Macedo. A Cinemateca conserva intertítulos de um filme de 1926 com o mesmo nome. Não se confirmou que se trate da mesma obra."],
+ "cp1148":["Documentary footage. Black and white, 35 mm.","Imagens documentais a preto e branco em película de 35 mm."],
+ "cp4835":["Documentary footage. Black and white, 35 mm.","Imagens documentais a preto e branco em película de 35 mm."],
+ "cp1147":["Documentary footage. Black and white, 35 mm.","Imagens documentais a preto e branco em película de 35 mm."],
+ "cp6127":["Documentary footage. Black and white, 35 mm.","Imagens documentais a preto e branco em película de 35 mm."],
+ "cp4837":["First part of a series about the city.","Primeira parte de uma série sobre a cidade."],
+ "cp4838":["Second part of a series about the city.","Segunda parte de uma série sobre a cidade."],
+ "cp4836":["Newsreel footage of the festivities. Black and white, 35 mm.","Atualidades sobre as festas. Película de 35 mm a preto e branco."],
+ "cp1150":["Newsreel footage of the festivities. Black and white, 35 mm.","Atualidades sobre as festas. Película de 35 mm a preto e branco."],
+ "cp5458":["The outskirts of Coimbra. Black and white, 35 mm.","Arredores de Coimbra. Película de 35 mm a preto e branco."],
+ "cp771":["The outskirts of Coimbra. Black and white, 35 mm.","Arredores de Coimbra. Película de 35 mm a preto e branco."],
+ "cp5525":["A 54-minute documentary.","Documentário de 54 minutos."],
+ "cm8481":["The courtyard of the Machado de Castro Museum, Sé Nova and the neighbouring houses, and Santa Clara-a-Velha.","Pátio do Museu Machado de Castro, Sé Nova e casas vizinhas, Santa Clara-a-Velha."],
+ "cm2706":["00:03 and 04:12 High-angle views of Largo da Portagem from two different sides. Directed by Manuel Santos.","00:03 e 04:12 O Largo da Portagem visto de cima, de dois lados diferentes. Realização de Manuel Santos."],
+ "cp5737":["Documentary footage. The catalogue gives no shot list.","Imagens documentais. O catálogo não discrimina os planos."],
+ "cp807":["Documentary footage. The catalogue gives no shot list.","Imagens documentais. O catálogo não discrimina os planos."],
+ "cp5738":["City views and traditions. Produced by H. da Costa.","Vistas e tradições da cidade. Produção de H. da Costa."],
+ "cp5739":["Procession in honour of Saint Isabel, Queen of Portugal. Produced by H. da Costa.","Procissão em honra da Rainha Santa Isabel. Produção de H. da Costa."],
+ "cp2989":["A journey along the Mondego. A screening in Mozambique is dated 1934.","Percurso ao longo do Mondego. Há registo de uma exibição em Moçambique em 1934."],
+ "cp5848":["Procession in Largo da Portagem, the Mondego near Portela and Penacova. Produced by H. da Costa. Some shots may also appear in other 1931 reports.","Procissão no Largo da Portagem, o Mondego junto à Portela e Penacova. Produção de H. da Costa. Pode haver planos em comum com outras reportagens de 1931."],
+ "cp5907":["Machado de Castro Museum.","Museu Machado de Castro."],
+ "cp772":["The outskirts of the city. Directed by Amélia Borges Rodrigues.","Arredores da cidade. Realização de Amélia Borges Rodrigues."],
+ "cp2990":["The route from Coimbra to Penacova. Black and white, 35 mm.","Percurso de Coimbra a Penacova. Película de 35 mm a preto e branco."],
+ "cp2991":["The route from Coimbra to Buçaco. Black and white, 35 mm.","Percurso de Coimbra ao Buçaco. Película de 35 mm a preto e branco."],
+ "cp1860":["The city police. Directed by Artur Costa de Macedo.","Polícia da cidade. Realização de Artur Costa de Macedo."],
+ "cp2992":["The road from the city to Buçaco. Directed by Artur Costa de Macedo.","Estrada da cidade para o Buçaco. Realização de Artur Costa de Macedo."],
+ "pathe":["The caption names both Coimbra and Lisbon. The university façades still need to be checked against the footage.","A legenda menciona Coimbra e Lisboa. Falta conferir as fachadas da universidade nas imagens."],
+ "rtve3":["The final part of the newsreel shows the closing ceremony at the University of Coimbra.","A parte final do noticiário mostra a sessão solene de encerramento na Universidade de Coimbra."],
+ "rtve2":["Franco’s visit. Ceremony conferring an honorary degree at the University of Coimbra. Other segments show Mafra and Fátima.","Visita de Franco. Cerimónia de atribuição de um grau honorífico na Universidade de Coimbra. Outros segmentos mostram Mafra e Fátima."],
+ "rtve1":["A walk through the city, monuments and student life. Probably the Spanish version of the film of the same name listed in CinePT.","Passeio pela cidade, monumentos e vida estudantil. Provavelmente a versão espanhola do filme homónimo registado no CinePT."],
+ "cp6570":["Mocidade Portuguesa camp. Black and white, 16 mm.","Acampamento da Mocidade Portuguesa. Filmagem a preto e branco em 16 mm."],
+ "cp5097":["Festivities in honour of Saint Isabel, Queen of Portugal. Black and white, 16 mm.","Festas da Rainha Santa Isabel. Filmagem a preto e branco em 16 mm."],
+ "cm3667":["03:08–05:10 Inauguration of Santa Clara Bridge. At 03:21 the old iron bridge and the new bridge stand side by side. At 04:50 a row of houses is visible in Largo da Portagem.","03:08–05:10 inauguração da Ponte de Santa Clara. Aos 03:21 veem-se lado a lado a antiga ponte de ferro e a nova. Aos 04:50 vê-se uma fila de casas no Largo da Portagem."],
+ "cm3651":["The catalogue mentions the Cloister of Silence. The footage needs to be checked to confirm whether it shows Santa Cruz in Coimbra.","O inventário menciona o Claustro do Silêncio. Falta confirmar pelas imagens se se trata de Santa Cruz de Coimbra."],
+ "pulido":["Carlos Pulido. The catalogue describes silent colour footage of the Joanina Library, the stairs by the tower, the Via Latina and cars in the courtyard. The archive website was intermittently unavailable.","Carlos Pulido. Segundo o inventário, a filmagem muda a cores mostra a Biblioteca Joanina, a escadaria junto à torre, a Via Latina e automóveis no pátio. O sítio do arquivo teve falhas de acesso."],
+ "cm4078":["02:56–03:27 University library, street lamps on Rua Larga and the square in front of the Porta Férrea.","02:56–03:27 biblioteca da universidade, candeeiros da Rua Larga e largo em frente à Porta Férrea."],
+ "cm3826":["02:37–03:10 Dome of the Sé Velha, neighbouring rooftops and the northern edge of the Baixa.","02:37–03:10 cúpula da Sé Velha, telhados vizinhos e limite norte da Baixa."],
+ "cm6132":["Tribute to Bissaya Barreto in Coimbra.","Homenagem a Bissaya Barreto em Coimbra."],
+ "cm7396":["00:30–02:18 Gardens and wide views. Individual houses are hard to distinguish.","00:30–02:18 jardins e planos gerais. É difícil distinguir as casas individualmente."],
+ "rtp-portugal-dos-pequenitos-4":["The park in Rossio de Santa Clara and its visitors.","O parque no Rossio de Santa Clara e os seus visitantes."],
+ "cm8487":["Cardinal Cerejeira’s last lecture at the university.","Última aula do cardeal Cerejeira na universidade."],
+ "rtp-visita-de-baltazar-rebelo-de-sousa-a-coimbra-2":["After the opening titles, arrival at Estação Velha, departure and then the premises of student organisations.","Após o genérico, chegada à Estação Velha, partida e depois as instalações das organizações estudantis."],
+ "rtp-futebol-academica-vs-benfica-3":["Highlights of the second leg in Coimbra.","Resumo do jogo da segunda mão em Coimbra."],
+ "rtp-a-queima-das-fitas-em-coimbra":["Night footage. A song starts at 11:23. No change of camera angle is noted.","Filmagem noturna. A canção começa aos 11:23. Não há indicação de mudança de ângulo."],
+ "rtp-encontro-internacional-de-natacao":["Two representative teams compete at the municipal swimming pool.","Competição entre duas seleções na piscina municipal."],
+ "cm9016":["Opening of the academic year at the universities of Lisbon and Coimbra.","Abertura do ano letivo nas universidades de Lisboa e Coimbra."],
+ "cm3801":["João Mendes. Miniature park on the left bank of the Mondego.","João Mendes. Parque de miniaturas na margem esquerda do Mondego."],
+ "rtp-queima-das-fitas-em-coimbra-2":["Burning of the ribbons, parade of floats and wide views of the city.","Queima das fitas, cortejo de carros alegóricos e planos gerais da cidade."],
+ "rtp-futebol-academica-de-coimbra-vs-sport-lisboa-e-benfica":["Supporters enter the stadium before the match highlights.","Entrada dos adeptos no estádio antes do resumo do jogo."],
+ "cm4345":["Colour views of the Alta, the museum and Sé Nova. See 03:20, 07:18, 12:29–12:51 and 19:00.","Vistas a cores da Alta, do museu e da Sé Nova. Ver 03:20, 07:18, 12:29–12:51 e 19:00."],
+ "cm9155":["03:25–04:30 The Baixa, Hotel Astória and the riverfront from above. The new bridge is visible at 03:39.","03:25–04:30 vistas de cima da Baixa, do Hotel Astória e da frente ribeirinha. Aos 03:39 vê-se a nova ponte."],
+ "cm9394":["07:22–08:20 Procession. 07:33–07:38 Praça 8 de Maio, the colonnade and the church portal.","07:22–08:20 cortejo. 07:33–07:38 Praça 8 de Maio, colunata e portal da igreja."],
+ "rtp-futebol-academica-de-coimbra-vs-sporting-clube-de-portugal":["Match in Coimbra. The brief description does not name the venue.","Jogo em Coimbra. A descrição sumária não identifica o recinto."],
+ "rtp-visita-de-americo-tomas-a-coimbra":["04:31 Santa Cruz, followed by the motorcade. 06:06 University and clock tower, then the hall. Speeches at 11:11, 14:55 and 18:17.","04:31 Santa Cruz, seguida do cortejo automóvel. 06:06 universidade e torre do relógio, depois o salão. Discursos aos 11:11, 14:55 e 18:17."],
+ "rtp-futebol-academica-de-coimbra-vs-futebol-clube-do-porto":["Estádio Municipal. Includes an altercation in the stands.","Estádio Municipal. Inclui um conflito nas bancadas."],
+ "cm4469":["Alfredo Tropa. New university buildings, the theatre, the students’ association and the aqueduct.","Alfredo Tropa. Novos edifícios da universidade, teatro, associação académica e aqueduto."],
+ "cm11989":["08:38–10:20 Façades of student residences and a view from a window over the rooftops of the Baixa.","08:38–10:20 fachadas de casas de estudantes e vista de uma janela sobre os telhados da Baixa."],
+ "rtp-futebol-academica-de-coimbra-vs-benfica":["Match highlights at the Estádio Municipal.","Resumo do jogo no Estádio Municipal."],
+ "rtp-abertura-solene-das-aulas-na-universidade-de-coimbra":["The university building, procession of professors and speeches.","Edifício da universidade, cortejo de professores e discursos."],
+ "tanguy":["François Tanguy. Amateur film, 9.5 mm. Night lights at 00:14, flower garlands between houses at 00:38, balconies and a yellow bus at 00:43. The street has not been identified. The film also shows Brittany.","François Tanguy. Filme amador de 9,5 mm. Luzes noturnas aos 00:14, grinaldas de flores entre casas aos 00:38, varandas e um autocarro amarelo aos 00:43. A rua não foi identificada. O filme inclui também vistas da Bretanha."],
+ "twa":["After Guimarães, the catalogue lists a panorama from the riverfront and students on the university steps. Sign in to download.","Depois de Guimarães, o inventário indica uma panorâmica a partir da marginal e estudantes nas escadas da universidade. É necessário iniciar sessão para descarregar o filme."],
+ "rtp-inauguracao-da-biblioteca-geral-da-universidade-de-coimbra":["Library inauguration and student protest.","Inauguração da biblioteca e protesto estudantil."],
+ "cm14204":["Opening of the Instituto Maternal in Coimbra.","Inauguração do Instituto Maternal em Coimbra."],
+ "cp327":["Colour film about the city. Produced by Francisco de Castro.","Filme a cores sobre a cidade. Produção de Francisco de Castro."],
+ "cm2730":["Celebrations marking the 900th anniversary of the capture of the city in 1064.","Comemorações dos 900 anos da tomada da cidade em 1064."],
+ "rtp-dia-da-2a-regiao-militar-em-coimbra":["Praça da República, spectators on balconies, parade and Mass at Santa Cruz.","Praça da República, público nas varandas, desfile e missa em Santa Cruz."],
+ "rtp-centenario-da-reconquista-crista-em-coimbra":["Parade, decorated balconies and entry into Santa Cruz.","Desfile, varandas engalanadas e entrada em Santa Cruz."],
+ "rtp-procissao-em-coimbra-no-ambito-da-festa-da-rainha-santa-isabel":["Departure from Santa Clara-a-Nova, view from above, windows and balcony of the town hall, and the bridge.","Saída de Santa Clara-a-Nova, vista de cima, janelas e varanda dos Paços do Concelho e ponte."],
+ "rtp-coimbra-queima-das-fitas-maio-1965":["03:22 Panorama, statue of Isabel, Sé Nova, Porta Férrea and Paço das Escolas. 04:58 João III, garden and AAC building. 10:13 The faculties of arts (Letras) and medicine (Medicina). 11:20 Student residences and signs reading “Matemática”. 13:50 Sé Velha and serenade.","03:22 panorâmica, estátua de Isabel, Sé Nova, Porta Férrea e Paço das Escolas. 04:58 João III, jardim e edifício da AAC. 10:13 Letras e Medicina. 11:20 casas de estudantes e placas com a inscrição «Matemática». 13:50 Sé Velha e serenata."],
+ "rtp-serenata-monumental-da-queima-das-fitas-de-coimbra":["Night performance on the steps of the Sé Velha.","Atuação noturna nas escadas da Sé Velha."],
+ "rtp-marchas-populares-em-coimbra":["Parade of groups including Santa Clara, and the reviewing stand.","Desfile de grupos, entre eles o de Santa Clara, e tribuna."],
+ "panam":["04:06 Tower and university courtyard. 04:16 Cloister. 04:36 Square in front of Santa Cruz. 04:46 Probably Portagem. 04:49 Miniature park. 05:04 Cloister and rooftops from above. The year of filming is unknown and may be later than 1965.","04:06 torre e pátio da universidade. 04:16 claustro. 04:36 praça em frente a Santa Cruz. 04:46 provavelmente a Portagem. 04:49 parque de miniaturas. 05:04 vista de cima do claustro e dos telhados. Desconhece-se o ano de filmagem, que poderá ser posterior a 1965."]
+}
+}
+</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const {titles,related,descriptions}=JSON.parse(byId('filmTranslations').textContent);
+const languages=['ru','en','pt'];
+const storageKey='coimbra.coins.language';
+const originals=JSON.parse(byId('films').textContent);
+let films,lang;
+function tr(ru,en,pt){return {ru,en,pt}[lang]}
+
+// Bind once so changing language preserves inputs, event handlers and archive links.
+const labels=[
+ ["title","Coimbra on Film · 1900–1965","Coimbra em filme · 1900–1965"],
+ [".brand","Coimbra 4D","Coimbra 4D"],
+ [".navgroup span"," / Film archive"," / Arquivo de filmes"],
+ [".languages@aria-label","Language","Idioma"],
+ [".copies","▶ Watch our copies","▶ Ver as nossas cópias"],
+ ["#about","About the collection ↗","Sobre a coleção ↗"],
+ [".label","1900 – 1965   /   Portugal","1900 – 1965   /   Portugal"],
+ ["h1","Coimbra on Film","Coimbra em filme"],
+ [".intro p","The city on the banks of the Mondego in newsreels, documentaries and amateur films. You can also find early films by searching their surviving descriptions.","A cidade nas margens do Mondego em atualidades, documentários e filmes amadores. Pode também procurar os primeiros filmes pelas descrições que chegaram até nós."],
+ [".chip","The streets of Coimbra in 1962","As ruas de Coimbra em 1962"],
+ [".feature small","03:55 · in colour","03:55 · a cores"],
+ ["#early","Footage from 1929 ↓","Imagens de 1929 ↓"],
+ [".tabs@aria-label","Access to footage","Acesso às imagens"],
+ ["[data-mode=all]","All entries","Todos os registos"],
+ ["[data-mode=video]","With video","Com vídeo"],
+ ["[data-mode=embed]","Watch here","Ver aqui"],
+ ["[data-mode=record]","Descriptions only","Só descrições"],
+ ["#q@aria-label","Search by title, place or year","Pesquisar por título, local ou ano"],
+ ["#q@placeholder","Title, place or year","Título, local ou ano"],
+ ["#source@aria-label","Source","Fonte"],
+ ["#source option","All sources","Todas as fontes"],
+ ["#period@aria-label","Period","Período"],
+ ["#period option","All years","Todos os anos"],
+ ["[value=early]","Before 1920","Antes de 1920"],
+ ["[value=\"192\"]","1920s","Anos 1920"],
+ ["[value=\"193\"]","1930s","Anos 1930"],
+ ["[value=\"194\"]","1940s","Anos 1940"],
+ ["[value=\"195\"]","1950s","Anos 1950"],
+ ["[value=uncertain]","Uncertain year","Ano incerto"],
+ [".bar label","Reviewed footage only","Só imagens verificadas"],
+ ["#clear","Reset","Limpar"],
+ ["#export@title","Download the results with direct links","Descarregar os resultados com ligações diretas"],
+ ["#export","Download TSV ↓","Descarregar TSV ↓"],
+ ["#results@aria-label","Timeline","Cronologia"],
+ ["footer","Coimbra 4D   /   Source catalogue   ·   2 January 2027   ·   ","Coimbra 4D   /   Catálogo de fontes   ·   2 de janeiro de 2027   ·   "],
+ ["#up","Back to top ↑","Voltar ao início ↑"],
+ ["#player .close@aria-label","Close player","Fechar leitor"],
+ ["#origin","Open on the source website ↗","Abrir no sítio de origem ↗"],
+ ["#help .close@aria-label","Close","Fechar"],
+ ["#infoTitle","About the collection","Sobre a coleção"],
+ ["#help p:nth-of-type(1)","The collection focuses on 1900–1965. The earliest entry dates from 1896. The Pan Am film at the end of the list has only an approximate date.","A coleção centra-se no período de 1900 a 1965. O registo mais antigo data de 1896. O filme da Pan Am, com data aproximada, aparece à parte no fim da lista."],
+ ["#help p:nth-of-type(2)","The year is that of the archive record, release or broadcast. Filming may have taken place earlier. The article about Pathé gives the month of filming. A film may have several versions and titles.","O ano refere-se ao registo no arquivo, à estreia ou à emissão. A filmagem pode ser anterior. A notícia sobre a Pathé indica o mês da filmagem. Um filme pode ter várias versões e títulos."],
+ ["#help p:nth-of-type(3)","“Footage reviewed” means the project team has watched at least some shots. Other entries draw on archive records or printed sources. Timecodes run from the start of the full programme.","«Imagens verificadas» indica que a equipa do projeto viu pelo menos alguns planos. Os restantes registos baseiam-se em dados de arquivos ou fontes impressas. Os tempos contam-se desde o início da emissão completa."],
+ ["#help p:last-child","Players contact archive websites only when you click to play. If playback is restricted, follow the source link. Access to RTP videos may depend on your browser. If the Cinemateca player is blank, see the ","Os leitores só contactam os sítios dos arquivos quando inicia a reprodução. Se houver restrições, siga a ligação para a fonte. O acesso aos vídeos da RTP pode depender do navegador. Se o leitor da Cinemateca ficar em branco, consulte as "],
+ ["#help a","archive’s instructions","instruções do arquivo"],
+ ["#help p:last-child@tail",". All rights remain with their owners.",". Todos os direitos pertencem aos respetivos titulares."]
+].map(([target,en,pt])=>{
+ const [selector,attr]=target.split('@');
+ const el=document.querySelector(selector);
+ if(attr && attr!=='tail'){
+  const ru=el.getAttribute(attr);
+  return ()=>el.setAttribute(attr,tr(ru,en,pt));
+ }
+ const text=attr==='tail'?el.lastChild:[...el.childNodes].find(n=>n.nodeType===3&&n.data.trim());
+ const ru=text.data;
+ return ()=>{text.data=tr(ru,en,pt)};
+});
+function localize(f){
+ if(lang==='ru')return f;
+ const i=lang==='en'?0:1;
+ return {...f,name:titles[f.key]?.[i]??f.name,text:descriptions[f.key][i],
+  also:f.also&&[related[f.key]?.[i]??f.also[0],f.also[1]]};
+}
+function setLanguage(value){
+ lang=languages.includes(value)?value:'ru';
+ document.documentElement.lang=lang==='pt'?'pt-PT':lang;
+ try{localStorage.setItem(storageKey,lang)}catch{}
+ const url=new URL(location.href);
+ url.searchParams.set('lang',lang);
+ try{history.replaceState(history.state,'',url)}catch{}
+ for(const button of document.querySelectorAll('[data-lang]')){
+  button.setAttribute('aria-pressed',String(button.dataset.lang===lang));
+ }
+ labels.forEach(update=>update());
+ films=originals.map(localize);
+ render();
+}
+function kind(f){
+ return {video:tr('Видео','Video','Vídeo'),record:tr('Карточка','Record','Ficha'),paper:tr('Документ','Document','Documento')}[f.kind];
+}
+function shortDate(m,d){
+ const month=new Intl.DateTimeFormat(document.documentElement.lang,{month:'long'}).format(new Date(2000,Number(m)-1,1));
+ if(!d)return month;
+ return Number(d)+tr(' ',' ',' de ')+(lang==='ru'?months[Number(m)-1]:month);
+}
+const q=byId('q'),source=byId('source'),period=byId('period'),seen=byId('seen'),results=byId('results');
+const tabs=[...document.querySelectorAll('[data-mode]')];
+const months=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-–—]/g,' ');
+// A search stays valid when switching languages, including proper names in Cyrillic.
+const searches=originals.map(f=>normalize([f.name,f.date,f.source,f.ref,f.text,f.also?.[0],
+ ...(descriptions[f.key]||[]),...(titles[f.key]||[]),...(related[f.key]||[])].join(' ')));
+let mode='all',shown=[];
+// Our files play from disk and from the local server, not from a published copy.
+const served=location.pathname.startsWith('/films'), disk=served||location.protocol==='file:';
+const own=f=>disk&&f.own?(served?'/films#':'films-local.html#')+f.key:'';
+function node(tag,text,cls){
+ const el=document.createElement(tag);
+ if(text)el.textContent=text;
+ if(cls)el.className=cls;
+ return el;
+}
+function link(text,url,cls){
+ const a=node('a',text,cls);
+ a.href=url;
+ a.target='_blank';
+ a.rel='noopener';
+ return a;
+}
+function openPlayer(f){
+ const screen=byId('screen');
+ const frame=node('iframe');
+ frame.title=f.name;
+ frame.allow='fullscreen; picture-in-picture; encrypted-media';
+ frame.allowFullscreen=true;
+ frame.src=f.embed;
+ screen.replaceChildren(frame);
+ byId('videoTitle').textContent=f.name;
+ byId('description').textContent=f.text;
+ byId('origin').href=f.url;
+ byId('player').showModal();
+}
+function row(f){
+ const item=node('article');
+ item.id=f.key;
+ const [y,m,d]=f.date.split('-');
+ const year=node('div',y==='1960s'?tr('1960-е','1960s','Anos 1960'):y,'year');
+ if(m)year.append(node('small',shortDate(m,d)));
+ if(y==='1960s')year.append(node('small',tr('год неясен','year uncertain','ano incerto')));
+ const copy=node('div',null,'copy');
+ const meta=node('div',null,'meta');
+ meta.append(node('b',f.source),node('span',f.ref||kind(f)));
+ if(f.length)meta.append(node('span',f.length));
+ if(f.seen)meta.append(node('span','✓ '+tr('Кадры проверены','Footage reviewed','Imagens verificadas'),'checked'));
+ copy.append(meta,node('h3',f.name),node('p',f.text));
+ if(f.also){
+  const links=node('div',null,'links');
+  links.append(link(f.also[0]+' ↗',f.also[1]));
+  copy.append(links);
+ }
+ const actions=node('div',null,'actions');
+ if(own(f)){
+  const copy=link('▶  '+tr('Смотреть','Watch','Ver'),own(f),'play');
+  copy.setAttribute('aria-label',tr('Смотреть нашу копию','Watch our copy','Ver a nossa cópia')+' · '+f.name);
+  actions.append(copy);
+ }else if(f.embed){
+  const watch=tr('Смотреть здесь','Watch here','Ver aqui');
+  const play=node('button','▶  '+watch,'play');
+  play.setAttribute('aria-label',watch+' · '+f.name);
+  play.onclick=()=>openPlayer(f);
+  actions.append(play);
+ }
+ const action=f.embed?tr('Перейти к источнику','Go to source','Ir para a fonte'):f.kind==='video'?tr('Смотреть в архиве','Watch in archive','Ver no arquivo'):f.kind==='record'?tr('Карточка в архиве','Archive record','Ficha no arquivo'):tr('Открыть документ','Open document','Abrir documento');
+ const primary=link(action+' ↗',f.url,f.embed?'caption':'');
+ primary.setAttribute('aria-label',action+' · '+f.name);
+ actions.append(primary);
+ if(f.source==='Cinemateca Portuguesa'&&f.kind==='video'){
+  actions.append(link(tr('Если плеер пуст ↗','Blank player? ↗','Leitor em branco? ↗'),'https://www.cinemateca.pt/Cinemateca-Digital/Cinemateca-Digital.aspx','caption'));
+ }
+ item.append(year,copy,actions);
+ return item;
+}
+function matches(f,choice){
+ if(choice==='embed')return Boolean(f.embed);
+ if(choice==='video')return f.kind==='video';
+ if(choice==='record')return f.kind!=='video';
+ return true;
+}
+function render(){
+ const terms=normalize(q.value.trim()).split(/\s+/);
+ const range=period.value;
+ const subset=films.filter((f,i)=>{
+  if(source.value&&source.value!==f.source)return false;
+  if(seen.checked&&!f.seen)return false;
+  if(range==='early'&&!(Number(f.date.slice(0,4))<1920))return false;
+  if(range==='uncertain'&&f.date!=='1960s')return false;
+  if(/^\d/.test(range)&&(!f.date.startsWith(range)||f.date==='1960s'))return false;
+  return terms.every(t=>searches[i].includes(t));
+ });
+ tabs.forEach(b=>{
+  b.setAttribute('aria-pressed',String(mode===b.dataset.mode));
+  b.querySelector('span').textContent=subset.filter(f=>matches(f,b.dataset.mode)).length;
+ });
+ shown=subset.filter(f=>matches(f,mode));
+ byId('count').textContent=tr('Показано ','Showing ','A mostrar ')+shown.length+tr(' из ',' of ',' de ')+films.length;
+ byId('export').hidden=!shown.length;
+ results.replaceChildren(...shown.map(row));
+ if(!shown.length){
+  const empty=node('div',null,'empty');
+  const retry=node('button',tr('Сбросить фильтры','Reset filters','Limpar filtros'),'reset');
+  retry.onclick=clearAll;
+  empty.append(node('h2',tr('Нет подходящих записей','No matching entries','Não há registos correspondentes')),retry);
+  results.append(empty);
+ }
+}
+function clearAll(){
+ q.value=source.value=period.value='';
+ seen.checked=false;
+ mode='all';
+ render();
+}
+for(const archive of [...new Set(originals.map(f=>f.source))].sort())source.add(new Option(archive,archive));
+for(const b of tabs){
+ b.append(node('span'));
+ b.onclick=()=>{mode=b.dataset.mode;render()};
+}
+for(const el of [q,source,period,seen])el.oninput=render;
+byId('clear').onclick=clearAll;
+byId('up').onclick=()=>window.scrollTo(0,0);
+byId('about').onclick=()=>byId('help').showModal();
+byId('watch').onclick=()=>openPlayer(films.find(f=>f.key==='tanguy'));
+byId('early').onclick=()=>{clearAll();byId('cm5030').scrollIntoView();byId('cm5030').querySelector('.actions a').focus({preventScroll:true})};
+for(const dialog of document.querySelectorAll('dialog')){
+ dialog.querySelector('.close').onclick=()=>dialog.close();
+ dialog.onclick=e=>{if(e.target===dialog&&e.target.getBoundingClientRect().top>e.clientY)dialog.close()};
+}
+byId('player').onclose=()=>{
+ byId('screen').replaceChildren();
+ byId('videoTitle').textContent=byId('description').textContent='';
+};
+byId('export').onclick=()=>{
+ const table=[tr(
+  ['Дата в источнике','Название','Источник','Шифр','Доступ','Длительность','Кадры проверены','Описание','Ссылка','Ещё одна ссылка'],
+  ['Source date','Title','Source','Reference','Access','Duration','Footage reviewed','Description','Link','Additional link'],
+  ['Data na fonte','Título','Fonte','Cota','Acesso','Duração','Imagens verificadas','Descrição','Ligação','Outra ligação']
+ )];
+ for(const f of shown)table.push([f.date,f.name,f.source,f.ref,kind(f),f.length,f.seen?tr('Да','Yes','Sim'):'',f.text,f.url,f.also?.[1]]);
+ const tsv=table.map(r=>r.map(s=>(s||'').replace(/[\t\r\n]+/g,' ')).join('\t')).join('\r\n');
+ const a=node('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff',tsv],{type:'text/tab-separated-values;charset=utf-8'}));
+ a.download='coimbra-films.tsv';
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+for(const button of document.querySelectorAll('[data-lang]'))button.onclick=()=>setLanguage(button.dataset.lang);
+let initial=new URLSearchParams(location.search).get('lang');
+if(!languages.includes(initial)){
+ try{initial=localStorage.getItem(storageKey)}catch{}
+}
+setLanguage(initial);
+if(location.hash)byId(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>
+

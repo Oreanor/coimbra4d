@@ -2,6 +2,7 @@ import { VisibleRanges } from '../visibleRanges.ts';
 import { electricIn } from '../../cities/coimbra/night.ts';
 import { legacyId } from '#city-defaults';
 import * as THREE from 'three';
+import type { LngLat } from '../../src/world3d/mercator.ts';
 import type { Detail } from '../../src/world3d/landmarks/parts.ts';
 import type { SimpleLitUniforms } from '../../src/world3d/map/simpleLit.ts';
 import { SHADOW_LAYER } from '../../src/world3d/map/sunShadow.ts';
@@ -10,19 +11,19 @@ import { EPOCHS, SIDE as AGE_SIDE, ageMap } from './ages.ts';
 import type { HouseLayer } from './trust.ts';
 import { SIGHT, type Level } from '../looks/level.ts';
 import type { Ground, Town as TownData } from './city.ts';
+import { townAt } from './coordinates.ts';
 import type { Crew, Hand } from './crew.ts';
 import type { MapReader } from '../maps/reader.ts';
 import { blockOf, geometryBytes } from '../maps/format.ts';
 import { fountainGeometry, fountainMaterial } from './fountainWater.ts';
 import type { Flow } from './flow.ts';
-import { lightsFor } from './lamps.ts';
+import type { Lamp } from './lampFixtures.ts';
 import { streetLights } from './streetLights.ts';
 import { streetFloor } from './streetGrade.ts';
-import type { Solids } from './solids.ts';
 import { paintBox } from './paint.ts';
 import type { Relief } from './relief.ts';
 import type { Builder } from './squares.ts';
-import { PART, SIDE, plotsOf, type Built, type Plot } from './plots.ts';
+import { PART, SIDE, keyOf, plotsOf, type Built, type Plot } from './plots.ts';
 
 // The town of a snapshot, in the scene. It is cut into squares, small ones near the eye with everything on them, larger ones further off
 // with less and less (Detail 0, 1, 2; squares.ts). All of the farthest kind and the middling ones round the eye are there before anything is shown, the other
@@ -61,7 +62,8 @@ export type Help = {
   backup?: () => Crew;
   builder?: typeof Builder;
   failed?: (error: unknown) => void;
-  solids?: Solids | null;
+  /** Resolved by TownMap before construction. Packed viewers never import the facade generators. */
+  lights: Lamp[];
   /** how rich the picture is: the walls' stones go by it */ level?: Level;
   crew?: Crew | null; /** the land for the crew */ relief?: Relief | null;
   /** makes the shaders of an object ready */
@@ -76,7 +78,7 @@ export class TownView {
   readonly group = new THREE.Group();
   /** all that is seen from afar is there */
   ready = false;
-  /** how much of that, 0..1 */
+  /** Progress of the first view, including the near groups it will actually display. */
   share = 0;
   triangles = 0;
   /** what could not be drawn, once each (for the curious) */
@@ -91,9 +93,15 @@ export class TownView {
   private inFlight = 0;
   private waiting = 0;
   private readonly local = new Set<Node>();
+  /** Count each required upload once, even if the camera turns or a request retries. */
+  private readonly completed = new Set<string>();
+  private missingNear = true;
+  get loadSteps() { return this.completed.size; }
+  readonly sources = { blocks: 0, retries: 0, failures: 0, local: 0, bytes: 0 };
   private nearBytes = 0;
   private readonly bytes = new Map<Node, number>();
   private crew: Crew | null;
+  private retriedCrew = false;
   private readonly plots: Map<string, Plot>;
   readonly streetFloor: ReturnType<typeof streetFloor>;
   private readonly nodes = new Map<string, Node>();
@@ -102,6 +110,8 @@ export class TownView {
   private readonly paint: ReturnType<typeof paintBox>;
   /** what the eye wants made, the most wanted first */
   private wanted: Node[] = [];
+  /** Destination squares may fill idle slots, but never decide what is ready or shown. */
+  private readonly ahead = new Set<Node>();
   /** what has come and is to be put up */
   private arrived: Node[] = [];
   private shown: Node[] = [];
@@ -129,20 +139,21 @@ export class TownView {
   /** … and how much more than KEPT there is to be kept for it: what lies round the eye grows by the square */
   private readonly room: number;
 
-  constructor(town: TownData, uniforms: SimpleLitUniforms, ground: Ground, help: Help = {}) {
+  constructor(town: TownData, uniforms: SimpleLitUniforms, ground: Ground, help: Help) {
     this.paint = paintBox(uniforms, help.level); this.data = town; this.ground = ground; this.help = help;
     const sight = SIGHT[help.level ?? 'medium']; this.from = FROM.map((d) => d * sight); this.room = Math.max(1, sight ** 2);
     const electric = town.lighting?.electric ?? ((!town.cityId || town.cityId === legacyId) && electricIn(town.year));
     if (!Array.isArray(this.paint)) this.paint.uniforms.uModern.value = electric ? 1 : 0;
     this.water = fountainMaterial(uniforms);
-    const lights = lightsFor(town, ground, help.solids);
+    const layout = help.reader?.layout;
+    const { lights } = help;
     if (lights.length && !Array.isArray(this.paint)) {
       this.lamps = streetLights(lights, this.paint, uniforms);
       this.group.add(this.lamps.group);
     }
     this.group.name = 'town';
     this.group.matrixAutoUpdate = false;
-    this.plots = plotsOf(town);
+    this.plots = layout ? new Map(layout.plots.map(p => [p.key, p])) : plotsOf(town);
     this.streetFloor = streetFloor(town, ground, this.plots);
     for (const plot of this.plots.values()) this.nodes.set(plot.key, { ...plot, under: [], state: 'none', built: null, meshes: [], triangles: 0, used: 0, shown: 0, low: Infinity, high: -Infinity, rank: 0, hand: 0 });
     for (const node of this.nodes.values()) if (node.detail === 2) this.roots.push(node); else this.nodes.get(`${node.detail + 1}/${node.i >> 1}/${node.j >> 1}`)!.under.push(node);
@@ -154,6 +165,7 @@ export class TownView {
       this.blocks.get(key)!.push(node);
     }
     this.crew = help.crew && help.relief && help.crew.failed == null ? help.crew : null;
+    if (help.crew?.failed != null && help.relief) this.crew = this.retryCrew();
     if (this.crew) this.employ(this.crew, help.relief!);
     this.prepare();
     this.look();
@@ -161,6 +173,42 @@ export class TownView {
 
   // ---- who makes them ----
 
+  /** The place touched and the landing spot. No arguments when the flight ends. */
+  anticipate(...places: LngLat[]) {
+    this.ahead.clear();
+    if (this.over || (!this.reader && !this.crew)) return;
+    for (const at of places) {
+      const [x, z] = townAt(at), i = Math.floor(x / SIDE[0]), j = Math.floor(z / SIDE[0]);
+      const root = this.nodes.get(keyOf(2, i >> 2, j >> 2));
+      const middle = this.nodes.get(keyOf(1, i >> 1, j >> 1));
+      // look() swaps a parent only once every child is ready. Index just those
+      // two sibling groups, starting the finer one with the square touched.
+      if (root) for (const n of root.under) this.ahead.add(n);
+      if (!middle) continue;
+      const near = this.nodes.get(keyOf(0, i, j));
+      if (near) this.ahead.add(near);
+      for (const n of middle.under) this.ahead.add(n);
+    }
+    if (this.ahead.size) this.ask();
+  }
+  private nextAhead() {
+    if (!this.ready || this.waiting + this.reserved >= QUEUE_BYTES / 2 || this.inFlight + this.arrived.length >= QUEUE_COUNT / 2) return;
+    let next: Node | undefined;
+    for (const n of this.ahead) {
+      if (!this.reader && n.state === 'asked') return; // only one worker building ahead
+      if (!next && n.state === 'none' && !this.local.has(n)) next = n;
+    }
+    return next;
+  }
+
+  private retryCrew() {
+    // One replacement, with a single worker. Repeated failures must still reach
+    // the cooperative builder when workers are unavailable altogether.
+    if (this.retriedCrew || this.over) return null;
+    this.retriedCrew = true;
+    const fresh = this.help.backup?.();
+    return fresh && fresh.failed == null ? fresh : null;
+  }
   private employ(crew: Crew, relief: Relief) {
     // Keep neighbouring plots together to minimise transfers between workers.
     const all = this.roots.reduce((sum, n) => sum + n.items.length + n.lines.length, 0); let sum = 0;
@@ -177,8 +225,10 @@ export class TownView {
       this.ask(); this.help.wake?.();
     };
     crew.onFail = (why) => {
-      this.crew = null; this.troubles.add(why);
+      this.crew = this.retryCrew();
       for (const node of this.nodes.values()) if (node.state === 'asked' && (!this.reader || this.local.has(node))) node.state = 'none';
+      if (this.crew) this.employ(this.crew, relief);
+      else this.troubles.add(why);
       this.look(); this.help.wake?.();
     };
     crew.land(relief, this.plots);
@@ -188,12 +238,19 @@ export class TownView {
       // One request per block, even when several of its squares are wanted.
       // Bound the bytes waiting on the graphics card as well as requests in flight.
       while (this.reading < 6) {
-        const next = this.wanted.find(n => n.state === 'none' && !this.local.has(n));
+        const current = this.wanted.find(n => n.state === 'none' && !this.local.has(n));
+        const next = current ?? (this.reading < 2 && this.ahead.size ? this.nextAhead() : undefined);
         if (!next || next.detail !== 2 && Number.isNaN(this.eye.x)) break;
         const key = blockOf(next.key), block = this.blocks.get(key)!;
         const asked = block.filter(n => n.state === 'none');
         const bytes = this.reader.blockBytes?.(key) ?? asked.length * 512 * 1024;
         const queued = this.inFlight + this.arrived.length;
+        // Leave at least four requests and half the queue free for the moving view.
+        if (!current && bytes > QUEUE_BYTES / 2) {
+          for (const n of asked) this.ahead.delete(n);
+          continue;
+        }
+        if (!current && (queued + asked.length > QUEUE_COUNT / 2 || this.waiting + this.reserved + bytes > QUEUE_BYTES / 2)) break;
         // Even a single exceptionally large monument must be allowed through.
         if (queued && (queued + asked.length > QUEUE_COUNT || this.waiting + this.reserved + bytes > QUEUE_BYTES)) break;
         this.inFlight += asked.length;
@@ -206,13 +263,29 @@ export class TownView {
           return built;
         };
         void request().catch(error => {
-          if (this.over) throw error;
+          if (this.over || !current) throw error;
+          this.sources.retries++;
           return request();
         }).then(built => {
           if (this.over) return;
-          for (const node of asked) if (node.state === 'asked') this.come(node, built[node.key]);
+          this.sources.blocks++;
+          for (const n of asked) this.sources.bytes += geometryBytes(built[n.key]);
+          for (const node of asked) if (node.state === 'asked') {
+            if (!current && node.used !== this.clock && !this.ahead.has(node)) node.state = 'none';
+            else this.come(node, built[node.key]);
+          }
         }).catch(error => {
           if (this.over) return;
+          this.sources.failures++;
+          // A speculative miss must not start a local builder. If the camera
+          // now needs this block, ask() will retry it at normal priority.
+          if (!current) {
+            for (const n of asked) {
+              this.ahead.delete(n);
+              if (n.state === 'asked') n.state = 'none';
+            }
+            return;
+          }
           if (!this.local.size) {
             console.warn('[maps] drawing missing squares locally', error);
             const crew = this.help.backup?.();
@@ -230,7 +303,8 @@ export class TownView {
     if (!this.crew || this.waiting >= QUEUE_BYTES || this.arrived.length >= QUEUE_COUNT) return;
     for (const hand of this.crew.hands) {
       if (hand.busy) continue;
-      const next = this.next(hand);
+      let next = this.next(hand);
+      if (!this.reader && this.ahead.size && !hand.pending && (!next || next.rank >= 3e6)) next = this.nextAhead() ?? next;
       // (what is left may be for another of them)
       if (!next) continue;
       next.state = 'asked';
@@ -269,6 +343,7 @@ export class TownView {
     return first && Math.floor(first.rank / 1e6) === 2 && free <= 3 ? own : first;
   }
   private come(node: Node, built: Built) {
+    if (!this.reader || this.local.has(node)) this.sources.local++;
     node.built = built; node.state = 'come';
     this.waiting += geometryBytes(built);
     this.arrived.push(node);
@@ -338,21 +413,23 @@ export class TownView {
     node.triangles = triangles; this.triangles += triangles; if (!node.detail) this.near += triangles;
     if (this.help.upload) this.uploads.push(...node.meshes);
     const { geometry } = mesh, { parts } = built;
-    let pending = false;
+    let pending = false, tail = false;
     const runs = built.index.BYTES_PER_ELEMENT === 2 ? this.shortRuns : this.intRuns;
     mesh.onBeforeRender = (renderer, _scene, camera, drawn, material) => {
       // WarmBatch borrows this callback to submit exactly one triangle.
       // Visibility and multi-draw only apply to the real scene.
       if (this.uploads.length) return;
-      const split = camera !== this.lamp && drawn === geometry && material === this.paint &&
-        renderer.extensions.has('WEBGL_multi_draw');
+      const main = camera !== this.lamp && drawn === geometry && material === this.paint;
+      const split = main && renderer.extensions.has('WEBGL_multi_draw');
       this.narrow(geometry, parts, camera, renderer.info.render.frame, runs, split);
       pending = split;
+      tail = main && !split && runs.splitLargest(geometry, 16_384 * 3);
     };
     mesh.onAfterRender = renderer => {
       geometry.setDrawRange(0, Infinity);
       if (pending) runs.finish(renderer);
-      pending = false;
+      else if (tail) runs.finishTail(renderer);
+      pending = tail = false;
     };
     return bytes;
   }
@@ -433,17 +510,34 @@ export class TownView {
   step(ms: number) {
     const until = performance.now() + ms; let room = ms * RATE, made = false;
     do {
-      const node = this.painted ? this.arrived[0] : undefined;
-      if (node) {
-        this.arrived.shift();
+      const first = this.painted ? this.arrived[0] : undefined;
+      if (first) {
+        // A block for the flight can have become current while it was in transit.
+        // Give the view its uploads first, then warm at most one spare square per frame.
+        const urgent = first.used !== this.clock && this.ahead.has(first)
+          ? this.arrived.findIndex(n => n.used === this.clock) : -1;
+        const node = urgent > 0 ? this.arrived[urgent] : first;
+        const early = node.used !== this.clock && this.ahead.has(node);
+        if (early && made) break;
+        if (urgent > 0) this.arrived.splice(urgent, 1);
+        else this.arrived.shift();
         this.waiting -= geometryBytes(node.built!);
-        // (the eye has gone by before it was here)
-        if (!node.detail && node.used !== this.clock) { this.drop(node); continue; }
+        // The eye has gone by, or the flight was cancelled before this square
+        // was ever wanted (including middle squares already in the queue).
+        if (node.used !== this.clock && !early && (!node.detail || !node.used)) { this.drop(node); continue; }
+        if (node.used === this.clock && node.rank < 3e6) this.completed.add(node.key);
         room -= this.put(node); made = true;
         // Share the render target and lights, but still check the clock
         // between batches and send a large square without waiting for more.
         if (this.uploads.length >= WARM_BATCH_SIZE || !this.arrived.length || room <= 0) this.flushUploads();
         if (node.detail === 1 && !--this.farLeft) { this.crew?.farDone(); this.builder?.farDone(); }
+        if (early) {
+          // Nothing in view changed. Avoid a second walk over the town.
+          this.flushUploads();
+          this.forget();
+          this.ask();
+          return false;
+        }
       } else if (!this.crew && (!this.reader || this.local.size)) {
         if (!this.work) {
           const next = this.next();
@@ -457,7 +551,7 @@ export class TownView {
             }
             this.builder = new this.help.builder(this.data, this.ground, this.plots);
           }
-          this.work = { node: next, run: this.builder.build(next.key) };
+          this.work = { node: next, run: this.builder.build(next.key, undefined, true) };
         }
         const { value, done } = this.work.run.next();
         if (done) { for (const it of this.builder!.troubles) this.troubles.add(it); this.come(this.work.node, value); this.work = null; }
@@ -481,10 +575,10 @@ export class TownView {
     }, error => { if (!this.over) this.help.failed?.(error); });
   }
   /** Something the eye wants is still to be made … */
-  get busy() { return !!this.work || this.arrived.length > 0 || this.wanted.some((n) => n.state !== 'up'); }
-  /** All near replacements for this camera. Background middle squares can keep streaming. */
+  get busy() { return !!this.work || this.arrived.some(n => !this.ahead.has(n)) || this.wanted.some(n => n.state !== 'up'); }
+  /** Wait for complete sibling groups at the current LOD, not for the approach margin. */
   get detailed() {
-    return this.ready && Number.isFinite(this.eye.x) && !this.wanted.some(n => !n.detail && n.state !== 'up');
+    return this.ready && Number.isFinite(this.eye.x) && !this.missingNear;
   }
   /** … and `step` can go on with it now. */
   get due() { return this.arrived.length > 0 && this.painted || !this.crew && !this.loadingBuilder &&
@@ -534,6 +628,7 @@ export class TownView {
   /** True if what is seen has changed. */
   private look() {
     const clock = ++this.clock, somewhere = !Number.isNaN(this.eye.x), seen: Node[] = [], wanted: Node[] = []; let lacking = 0, there = 0;
+    let requiredNear = 0, uploadedNear = 0;
     const show = (n: Node) => { if (n.state === 'up') seen.push(n); };
     const want = (n: Node, how: number, away: number) => {
       n.used = clock;
@@ -553,18 +648,25 @@ export class TownView {
       if (want(root, 0, far)) there++; else lacking++;
       if ((!this.farLeft || this.help.reader) && far > this.from[2]) { show(root); continue; }
       let whole = true;
-      for (const middle of root.under) if (!want(middle, far > this.from[2] ? 3 : 1, this.away(middle))) { whole = false; if (far <= this.from[2]) lacking++; } else if (far <= this.from[2]) there++;
+      for (const middle of root.under) if (!want(middle, far > this.from[2] ? 4 : 1, this.away(middle))) { whole = false; if (far <= this.from[2]) lacking++; } else if (far <= this.from[2]) there++;
       if (far > this.from[2] || !whole) { show(root); if (far > this.from[2]) continue; }
       for (const middle of root.under) {
         const away = somewhere ? this.away(middle) : Infinity;
-        let all = away <= this.from[1];
-        if (away <= this.from[1] + SOONER) for (const n of middle.under) if (!want(n, 2, this.away(n))) all = false;
+        const required = away <= this.from[1];
+        let all = required;
+        if (away <= this.from[1] + SOONER) for (const n of middle.under) {
+          const up = want(n, required ? 2 : 3, this.away(n));
+          if (required) { requiredNear++; if (up) uploadedNear++; }
+          if (!up) all = false;
+        }
         if (whole) if (all) middle.under.forEach(show); else show(middle);
       }
     }
     this.wanted = wanted.sort((a, b) => a.rank - b.rank);
+    this.missingNear = uploadedNear < requiredNear || lacking > 0;
     this.ready ||= !lacking;
-    this.share = this.ready ? 1 : Math.max(this.share, there / (there + lacking));
+    const total = there + lacking + requiredNear;
+    this.share = Math.max(this.share, total ? (there + uploadedNear) / total : 1);
     this.ask();
     if (!this.ready) return false;
     const came: Node[] = [], gone: Node[] = [], within = (n: Node, o: Node) => n.detail < o.detail && n.i >> o.detail - n.detail === o.i && n.j >> o.detail - n.detail === o.j; let changed = false;
@@ -577,14 +679,18 @@ export class TownView {
   }
   private forget() {
     if (this.near <= KEPT * this.room && this.nearBytes <= KEPT_BYTES * this.room) return;
-    for (const n of [...this.nodes.values()].filter(it => !it.detail && it.state === 'up' && it.used !== this.clock).sort((a,b) => a.used - b.used)) {
+    // Keep the destination ahead of old views, but never pin it over budget.
+    const lastUse = (n: Node) => this.ahead.has(n) ? this.clock : n.used;
+    for (const n of [...this.nodes.values()].filter(it => !it.detail && it.state === 'up' && it.used !== this.clock).sort((a,b) => lastUse(a) - lastUse(b))) {
       if (this.near <= KEPT * this.room && this.nearBytes <= KEPT_BYTES * this.room) break;
+      this.ahead.delete(n); // no speculative re-request after eviction
       this.drop(n);
     }
   }
 
   /** The graphics card has lost everything, and the page no longer has it: all of it is made again. */
   lost() {
+    if (this.over) return;
     for (const node of this.nodes.values()) if (node.state !== 'none') this.drop(node);
     this.fountains.clear();
     this.arrived = []; this.shown = []; this.work = null; this.builder = null; this.waiting = this.near = this.triangles = 0;
@@ -593,10 +699,14 @@ export class TownView {
     this.prepare(); this.look();
   }
 
-  dispose() {
+  stopLoading() {
     this.over = true;
+    this.ahead.clear();
     this.crew?.end(); this.crew = null;
     this.work = null; this.wanted = []; this.arrived = []; this.shown = [];
+  }
+  dispose() {
+    this.stopLoading();
     this.lamps?.dispose();
     for (const mesh of this.group.children as THREE.Mesh[]) mesh.geometry.dispose();
     for (const material of [this.paint].flat()) { material.uniforms.uPaints?.value.dispose(); material.dispose(); }

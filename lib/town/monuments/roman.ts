@@ -351,6 +351,12 @@ function forumSquare(kit: MeshKit, detail: Detail) {
     // beams with a ledge towards the square
     const [i0, i1] = [0.34, s ? 0.2 : 0.34];
     crate(kit, XB, XS + i0, top, y1, ZW - i0, ZW + i0, 'fbd'); crate(kit, XB, XS + i0, top, y1, ZE - i0, ZE + i0, 'fbd'); crate(kit, XS - i0, XS + i0, top, y1, ZE, ZW, 'rld');
+    // At the gallery floor the tops of the lower beams are exposed beside the paving.
+    // The long beams cover the two corners, so the cross beam stops at their edges.
+    if (!s) {
+      for (const z of [ZW, ZE]) floor(kit, 'stone', XB, XS + i0, z - i0, z + i0, UPPER);
+      floor(kit, 'stone', XS - i0, XS + i0, ZE + i0, ZW - i0, UPPER);
+    }
     if (detail === 0) { const c = y1 - 0.5, e = 0.3 + i1 * 0.3; crate(kit, XB, XS - i0, c, c + 0.32, ZW - i0 - e, ZW - i0, 'btd'); crate(kit, XB, XS - i0, c, c + 0.32, ZE + i0, ZE + i0 + e, 'ftd'); crate(kit, XS - i0 - e, XS - i0, c, c + 0.32, ZE + i0, ZW - i0, 'ltd'); }
     for (const [x0, x1, z0, z1] of [[XN, XR, ZW + i0, -T], [XS + i0, XR, ZE - i0, ZW + i0], [XN, XR, -D + T, ZE - i0], [XN, XB, ZE - i0, ZE + 0.25]]) {
       kit.material = 'timber'; crate(kit, x0, x1, CEIL[s], CEIL[s], z0, z1, 'd');

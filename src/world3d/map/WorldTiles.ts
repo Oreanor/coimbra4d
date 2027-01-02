@@ -2673,11 +2673,9 @@ export class WorldTiles {
     return { loaded: this.tiles.size, inFlight: this.pending.size, buildings, residentMB: bytes / 1048576, avgFetchMs: avg(this.fetchTimes), avgBuildMs: avg(this.buildTimes) };
   }
 
-  dispose() {
+  /** Stop source work immediately. The renderer can drain tile resources later. */
+  stopLoading() {
     this.disposed = true;
-    this.walls.dispose();
-    this.rubbleMat?.dispose();
-    this.destruction = undefined;
     for (const entry of this.fetching.values()) entry.controller.abort();
     this.fetching.clear();
     this.bytes.clear();
@@ -2686,10 +2684,16 @@ export class WorldTiles {
     this.jobs.clear();
     for (const timer of this.restartTimers.values()) clearTimeout(timer);
     this.restartTimers.clear();
-    for (const [key, live] of [...this.tiles, ...this.parked]) this.unload(key, live);
-    this.flushDisposals();
     for (const w of this.workers) w?.terminate();
     this.workers = [];
+  }
+  dispose() {
+    this.stopLoading();
+    this.walls.dispose();
+    this.rubbleMat?.dispose();
+    this.destruction = undefined;
+    for (const [key, live] of [...this.tiles, ...this.parked]) this.unload(key, live);
+    this.flushDisposals();
     for (const m of [this.roadMat, this.railMat, this.standMat, this.farMat, this.perBuildingMat, this.distantMat, this.groundMat, this.waterMat, ...this.overlayMats]) m.dispose();
     this.farMat.uniforms.uSigns.value.dispose();
     this.groundContact.texture.dispose();

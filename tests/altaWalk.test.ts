@@ -1,5 +1,6 @@
 import { SE_SILL, backCourse, backPolygon, returnCourse, returnDrop, returnPolygon } from '../lib/town/monuments/seVelhaWalk.ts';
-import { collegeLevels } from '../lib/town/monuments/collegeLevels.ts';
+import { inCut } from '../lib/town/groundCut.ts';
+import { collegeLevels, collegeCuts, terrainLevels } from '../lib/town/monuments/collegeLevels.ts';
 import { unpack } from '../lib/town/unpack.ts';
 import { castleSideLevel, gateBox } from '../lib/town/monuments/alcacovaWalk.ts';
 import { courseOf, liftOf } from '../lib/town/paving.ts';
@@ -361,6 +362,25 @@ test('Almedina is open through both faces of the wall but solid at its jambs',as
     assert.equal(s.blocked(p,37.7,()=>36),false);
   }
   for(const u of [-1.8,1.8])assert.ok(s.top(point(0,u),()=>36)!=null);
+});
+
+test('Sé Velha: ground stays below both stair thresholds at the nave edge',()=>{
+  const se=models.find(m=>m.id==='se-velha')!;
+  const cut=terrainLevels.find(c=>c.id===se.id)!;
+  for(const year of [1395,1500,1570,1660,1777,1873,1934,1960,2026]){
+    const solids=new Solids({year,houses:[],walls:[],monuments:[{...se,floor:se.floor!}]});
+    const v=year<1939?-17.6:-30.8;
+    // Above the first tread, as on the 1960 and 2026 relief.
+    const ground=()=>65.3;
+    for(const u of [8-1e-6,8,8+1e-6]){
+      const x=cut.x+cut.c*u+cut.s*v,z=cut.z-cut.s*u+cut.c*v;
+      const label=year+' x='+u;
+      assert.equal(cut.cutAt(x,z),se.floor,label);
+      assert.ok(collegeCuts.some(c=>inCut(c,x,z,ground(),year)),label);
+      const h=solids.raisedFloor(x,z,ground(),ground);
+      assert.ok(h!=null&&h>=SE_SILL-1e-6&&h<SE_SILL+.19,label+' floor '+h);
+    }
+  }
 });
 
 test('The southern route changes after 1939 and does not pierce the nave supports',()=>{

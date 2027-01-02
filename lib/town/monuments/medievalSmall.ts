@@ -17,7 +17,11 @@ export const mosque: Builder = (kit, it, ground, detail) => {
   // the court's walls with the gate, a gallery along either side
   const front = facade(kit, 0, 0, 0, 1);
   kit.material = 'white'; front.panel(-W, W, foot, wall, 0); kit.material = 'plaster'; for (const s of [-1, 1]) facade(kit, s * W, -court / 2, s, 0).panel(-court / 2, court / 2, foot, wall, 0);
-  if (detail < 2) { kit.material = 'white'; front.block(-2.6, 2.6, foot, wall + 0.8, 0, 0.5); const g = facade(kit, 0, 0.5, 0, 1); horseshoe(g, 0, 1.15, 0, 2, detail); kit.material = 'white'; teeth(g, -2.6, 2.6, wall + 0.8, detail, STEPPED); flight(g, 0, 1.5, 0, ground, detail); }
+  if (detail < 2) {
+    kit.material = 'white'; front.block(-2.6, 2.6, foot, wall + 0.8, 0, 0.5);
+    facade(kit, 0, 0, 0, -1).panel(-2.6, 2.6, wall, wall + 0.8, 0);
+    const g = facade(kit, 0, 0.5, 0, 1); horseshoe(g, 0, 1.15, 0, 2, detail); kit.material = 'white'; teeth(g, -2.6, 2.6, wall + 0.8, detail, STEPPED); flight(g, 0, 1.5, 0, ground, detail);
+  }
   kit.material = 'white'; for (const [f, half] of [[front, W], [facade(kit, -W, -court / 2, -1, 0), court / 2], [facade(kit, W, -court / 2, 1, 0), court / 2]] as [Facade, number][]) { kit.material = 'white'; const c = f.at(0, 0, -0.5), b = facade(kit, c.x, c.z, -f.out.x, -f.out.z); b.panel(-half, half, -0.5, wall, 0); kit.quad(f.at(-half, wall, 0), f.at(half, wall, 0), f.at(half, wall, -0.5), f.at(-half, wall, -0.5), UP); teeth(f, -half, half, wall, detail, STEPPED); }
   kit.material = 'paving'; flat(kit, [-W + 0.5, -court, W - 0.5, -0.5], 0.06);
   if (detail < 2) { kit.material = 'stoneOld'; for (const { f, half } of boxFaces(kit, -1.6, -court / 2 - 1.6, 1.6, -court / 2 + 1.6)) f.block(-half, half, -0.2, 0.55, -0.35, 0); kit.material = 'water'; flat(kit, [-1.25, -court / 2 - 1.25, 1.25, -court / 2 + 1.25], 0.35); }
@@ -39,6 +43,13 @@ export const mosque: Builder = (kit, it, ground, detail) => {
     horseshoe(f, x, half * 0.52, 0, mid ? 2.3 : 2.1, detail, { back: 'dark', frame: 'plaster' });
     tiled(kit, b, eaves - 0.3 + (mid ? 0.9 : 0), eaves - 0.3 + half * 0.75 + (mid ? 0.9 : 0), 'z', detail, { wall: 'white', over: 0 });
     if (mid) for (const s of [-1, 1]) { kit.material = 'white'; facade(kit, s * half, (b[1] + b[3]) / 2, s, 0).panel(-len / 2 + 0.4, len / 2 - 0.4, eaves - 0.6, eaves + 0.65, 0); }
+  }
+  // Carry the outer aisles' eaves to the inside of the parapet.
+  kit.material = 'tile';
+  for (const s of [-1, 1]) {
+    const x = s * (W - 0.8), edgeX = s * (W - 0.35);
+    kit.quad(v3(x, eaves - 0.3, z0 + 0.35), v3(x, eaves - 0.3, -court - 0.35),
+      v3(edgeX, eaves - 0.6, -court - 0.35), v3(edgeX, eaves - 0.6, z0 + 0.35), UP);
   }
   // the niche that shows the way to Mecca stands out of the back wall
   kit.material = 'white'; const niche: Box = [-1.6, -d - 0.6, 1.6, z0]; for (const [i, { f: g, half }] of boxFaces(kit, ...niche).entries()) if (i) g.panel(-half, half, foot, 4, 0); kit.material = 'tile'; pyramid(kit, niche, 4, 5.2, 0.2, detail);

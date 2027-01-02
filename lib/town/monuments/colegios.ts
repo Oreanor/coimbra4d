@@ -321,7 +321,11 @@ const colegioTeotonio: Builder = (kit, _it, ground, detail) => {
     pier(g, a - 28 + (i ? 0 : 0.17), low, V);
   }
   if (!T) { pier(g, 9.83, low, V); kit.material = 'teotonioPier'; g.block(-4.6, -0.6, 2.9, 3.1, 0, 1.5); kit.material = 'glass'; g.panel(-4, -1.2, 0.05, 2.8, 0.1); }
-  flat([x1, zb, 43.7, zf], 19.2, { ...C, wall: 'teotonioPanel' }, 'frbl', []); flat([16, zb, x0, -7], 19.5, { ...C, wall: 'teotonioPier' }, 'fbrl', []);
+  const returnZ = -7;
+  flat([x1, zb, 43.7, zf], 19.2, { ...C, wall: 'teotonioPanel' }, 'frbl', []); flat([16, zb, x0, returnZ], 19.5, { ...C, wall: 'teotonioPier' }, 'fbrl', []);
+  // The left pier stops short of the folded front, exposing this cheek above the classroom roof.
+  kit.material = CREAM.wall;
+  facade(kit, x0, returnZ, -1, 0).panel(0, zf - returnZ, 15, V, 0);
 
   // the range along Ladeira do Seminário: a long slope to the street, a short one to the court; a terrace before it
   const roof = (a: number, ya: number, r: number, yr: number, c: number, yc: number, b: number, d: number, skin: Skin) => {

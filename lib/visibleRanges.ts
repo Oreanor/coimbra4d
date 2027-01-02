@@ -12,6 +12,7 @@ export class VisibleRanges {
   private firstEnd = 0;
   private n = 0;
   private extra = 0;
+  private tail = 0;
 
   private readonly bytes: number;
   private readonly gap: number;
@@ -36,6 +37,25 @@ export class VisibleRanges {
   begin(geometry: THREE.BufferGeometry, split: boolean) {
     const end = split && this.n ? this.firstEnd : this.end;
     geometry.setDrawRange(this.first, end - this.first);
+  }
+
+  /** Without multi-draw, spend at most one more draw on a large index gap.
+   * Never reorder faces or skip triangles inside a selected part. */
+  splitLargest(geometry: THREE.BufferGeometry, minGap: number) {
+    let best = minGap - 1, end = this.firstEnd, cut = 0;
+    for (let i = 0; i < this.n; i++) {
+      const start = this.offsets[i] / this.bytes;
+      if (start - end > best) { best = start - end; cut = end; this.tail = start; }
+      end = start + this.counts[i];
+    }
+    if (!cut) return false;
+    geometry.setDrawRange(this.first, cut - this.first);
+    return true;
+  }
+  finishTail(renderer: THREE.WebGLRenderer) {
+    const gl = renderer.getContext(), count = this.end - this.tail;
+    gl.drawElements(gl.TRIANGLES, count, this.bytes === 2 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT, this.tail * this.bytes);
+    renderer.info.update(count, gl.TRIANGLES, 1);
   }
 
   finish(renderer: THREE.WebGLRenderer) {

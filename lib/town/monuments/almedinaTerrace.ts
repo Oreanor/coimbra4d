@@ -1,10 +1,10 @@
 import { v3, type MeshKit, type V3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import type { Builder } from '../build.ts';
 import type { P } from '../city.ts';
-import type { GroundCut } from '../groundCut.ts';
+import { ACROSS, HALF, LANE, squareCuts, squareGround, squareLevel, WAY } from '../almedinaSquare.ts';
 
 // The level terrace behind the Arco de Almedina on which the bronze "Almedina" stands (almedinaFado.ts), the wall that holds it over the lane and its iron railing.
-// Level and the edge over the lane by the laser of 2024 (0.1 m), its points moved 0.595 m east and 0.514 m north onto the outlines of the houses (ticket 1108); the sides by those outlines; the railing by photographs of 2018 and 2020. The relief of the model climbs evenly here: the terrace comes out of it to the west and runs into it to the east.
+// Level and the edge over the lane by the laser of 2024 (0.1 m), its points moved 0.595 m east and 0.514 m north onto the outlines of the houses (ticket 1108); the sides by those outlines; the railing by photographs of 2018 and 2020. The relief of the model climbs evenly here: it is left out over the whole square and the lane, whose paving is laid by almedinaSquare.ts (ticket 1426).
 // In this frame x runs east along the edge over the lane, z south, y over the paving at the figure. Dossier: today/arco-de-almedina/fado-1371.md.
 
 /** The outline from the corner by the arch, along the edge over the lane, then back along the houses; metres in the frame. */
@@ -13,11 +13,15 @@ export const TERRACE: readonly P[] = [[-2.7, -0.38], [3.6, -0.76], [3.8, -12.2],
 export const terraceTop = (x: number) => 0.015 - 0.035 * (Math.min(x, 3.6) - 2);
 /** The little square between the houses, all of it paved: its western and its eastern wall at a place, the edge over the lane. */
 const west = (z: number) => -0.9 - (z + 12.65) * 0.1463, east = (z: number) => 7.1 + (z + 12.15) * 0.0659, edge = (x: number) => -0.38 - 0.0603 * (x + 2.7);
-/** East of the train, and where there is no wall towards the lane, the paving goes back to the relief of the model within three metres: 0 level, 1 on the relief. */
+/** East of the train and by the houses in the north the paving follows the laser: 0 on the terrace round the bronze, 1 on the levels of almedinaSquare.ts. */
 const smooth = (t: number) => { const s = Math.min(1, Math.max(0, t)); return s * s * (3 - 2 * s); };
-export const toRelief = (x: number, z: number) => Math.max(smooth((x - 3.05) / 3), smooth((z + 2.05) / 0.95) * smooth((x - 3) / 0.6));
-/** The relief is left out from just under the level paving up; metres from the forum and over the sea. */
-export const almedinaCuts: readonly GroundCut[] = [{ from: 2013, to: 9999, above: 30.42, ring: [[-269, 18.7], [-260.35, 18.1], [-260.35, 6.15], [-267.3, 6.15]] }];
+export const toSquare = (x: number, z: number) => Math.max(smooth((x - 2.9) / 1.1), smooth((-7 - z) / 3));
+const AT: P = [-266.4, 19.2], FLOOR = 30.5;
+export const courtTop = (x: number, z: number) => { const t = toSquare(x, z), flat = terraceTop(x); return t ? flat + (squareLevel(x + AT[0], z + AT[1]) - FLOOR - flat) * t : flat; };
+/** The same by metres from the forum and over the sea. */
+export const courtLevel = (x: number, z: number) => FLOOR + courtTop(x - AT[0], z - AT[1]);
+/** The relief is left out from just under the paving up. */
+export const almedinaCuts = squareCuts;
 
 /** The railing: how far inside the edge, its rails, how far apart the balusters are; one in four goes up to the hand rail. */
 export const RAIL = { inside: 0.16, from: 0.2, high: 0.92, second: 0.7, low: 0.07, step: 0.19 } as const;
@@ -37,23 +41,29 @@ function strap(kit: MeshKit, at: readonly V3[], across: V3, half: number, thick:
 }
 
 export const almedinaTerrace: Builder = (kit, _m, ground, detail) => {
-  const [a, b, c, d] = TERRACE, top = ([x, z]: P) => v3(x, terraceTop(x), z), n = detail === 2 ? 1 : 6;
+  const [a, b, , d] = TERRACE, top = ([x, z]: P) => v3(x, terraceTop(x), z), n = detail === 2 ? 1 : 6;
   kit.material = 'cobbles';
-  if (detail === 2) kit.quad(top(a), top(b), top(c), top(d), UP);
-  else {
-    const X = 16, Z = 14, rows = Array.from({ length: Z + 1 }, (_, j) => Array.from({ length: X + 1 }, (_q, i) => {
+  {
+    const [X, Z] = [[16, 14], [10, 8], [5, 4]][detail], rows = Array.from({ length: Z + 1 }, (_, j) => Array.from({ length: X + 1 }, (_q, i) => {
       const t = j / Z, z0 = -13 + 13 * t, x = west(z0) + (east(z0) - west(z0)) * i / X, z = -13 + (edge(x) + 13) * t;
-      const flat = terraceTop(x), land = Math.max(flat, ground(x, z) + 0.03);
-      return v3(x, flat + (land - flat) * toRelief(x, z), z);
+      return v3(x, courtTop(x, z), z);
     }));
     for (let j = 1; j <= Z; j++) for (let i = 1; i <= X; i++) kit.quad(rows[j - 1][i - 1], rows[j][i - 1], rows[j][i], rows[j - 1][i], UP);
-    // its edge goes down into the land, or one sees under it from the lane
-    for (let i = 1; i <= X; i++) { const [p, q] = [rows[Z][i - 1], rows[Z][i]], low = (r: V3) => v3(r.x, r.y - 0.45, r.z); kit.quad(low(p), low(q), q, p, v3(0, 0, 1)); }
   }
+  // The lane: cobbles, and along the houses and into the tower a way of dark slabs (Street View, March 2019). Under both their edges go down, or one sees under them.
+  const real = (x: number, z: number) => ground(x - AT[0], z - AT[1]) + FLOOR, at3 = (x: number, z: number) => v3(x - AT[0], squareLevel(x, z, real(x, z)) - FLOOR, z - AT[1]);
+  const spread = (rows: V3[][], what: string) => { kit.material = what; for (let j = 1; j < rows.length; j++) for (let i = 1; i < rows[j].length; i++) if (rows[j][i].distanceTo(rows[j][i - 1]) > 0.01 || rows[j - 1][i].distanceTo(rows[j - 1][i - 1]) > 0.01) kit.quad(rows[j - 1][i - 1], rows[j - 1][i], rows[j][i], rows[j][i - 1], UP); };
+  const steps = [3, 2, 1][detail], fine = LANE.slice(1).flatMap((q, i) => Array.from({ length: steps }, (_, k) => LANE[i].map((v, j) => v + (q[j] - v) * k / steps))).concat([[...LANE[LANE.length - 1]]]);
+  const over = [4, 3, 1][detail], bands = (from: number, to: number) => fine.map((r) => Array.from({ length: over + 1 }, (_, k) => at3(r[0], r[from] + (r[to] - r[from]) * k / over)));
+  spread(bands(1, 2), 'cobbles'); spread(bands(2, 3), 'slate');
+  const long2 = [6, 4, 2][detail], way = WAY.slice(1).flatMap((q, i) => Array.from({ length: long2 }, (_, k): P => [WAY[i][0] + (q[0] - WAY[i][0]) * k / long2, WAY[i][1] + (q[1] - WAY[i][1]) * k / long2])).concat([WAY[WAY.length - 1]]);
+  const strip = (from: number, to: number) => way.map(([x, z]) => [0, 0.5, 1].map((t) => { const u = from + (to - from) * t; return at3(x + ACROSS[0] * u, z + ACROSS[1] * u); }));
+  spread(strip(-HALF, -0.3), 'slate'); spread(strip(-0.3, HALF), 'cobbles');
+  const lane = squareGround(real, 2026), under = (x: number, z: number) => lane(x + AT[0], z + AT[1]) - FLOOR;
   // the wall over the lane with its kerb; it goes down into the land
   const along = (t: number, inside = 0): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - inside];
   for (let i = 0; i < n; i++) {
-    const p = along(i / n), q = along((i + 1) / n), low = (r: P) => v3(r[0], Math.min(ground(r[0], r[1] + 0.3), terraceTop(r[0])) - 0.5, r[1]);
+    const p = along(i / n), q = along((i + 1) / n), low = (r: P) => v3(r[0], Math.min(under(r[0], r[1] + 0.3), terraceTop(r[0])) - 0.5, r[1]);
     kit.material = 'stoneOld'; kit.quad(low(p), low(q), top(q), top(p), v3(0, 0, 1));
   }
   kit.material = 'stoneOld'; kit.quad(v3(d[0], -2, d[1]), v3(a[0], -2, a[1]), top(a), top(d), v3(-1, 0, 0));

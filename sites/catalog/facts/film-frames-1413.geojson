@@ -1,0 +1,1100 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.430634,
+          40.206356
+        ]
+      },
+      "properties": {
+        "reference": "streets/ponte-de-ferro",
+        "place": "Ponte de Ferro · Mondego",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 11,
+        "frames": [
+          "1924-01-ponte-de-ferro-0019_167-f000575.png",
+          "1929-02-ponte-de-ferro-0051_280-f001282.png",
+          "1946-12-ponte-de-ferro-0000_720-f000018.png",
+          "1946-12-ponte-de-ferro-0001_960-f000049.png",
+          "1948-11-15-13-ponte-de-ferro-0840_040-f013001.png",
+          "1948-11-15-13-ponte-de-ferro-0843_400-f013085.png",
+          "1950-15-ponte-de-ferro-0104_360-f001609.png",
+          "1950-15-ponte-de-ferro-0106_440-f001661.png",
+          "1950-15-ponte-de-ferro-0110_560-f001764.png",
+          "1950-15-ponte-de-ferro-0114_520-f001863.png",
+          "1951-23-ponte-de-ferro-0041_600-f001039.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.426103,
+          40.207832
+        ]
+      },
+      "properties": {
+        "reference": "monuments/via-latina",
+        "place": "Paço das Escolas · Via Latina",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 33,
+        "frames": [
+          "1924-01-via-latina-0046_267-f001388.png",
+          "1941-11-via-latina-0005_680-f000142.png",
+          "1941-11-via-latina-0041_000-f001025.png",
+          "1948-11-15-13-via-latina-0908_320-f013708.png",
+          "1948-11-15-13-via-latina-0911_000-f013775.png",
+          "1948-11-15-13-via-latina-0913_440-f013836.png",
+          "1948-11-15-13-via-latina-0916_440-f013911.png",
+          "1948-11-15-13-via-latina-0923_480-f014087.png",
+          "1949-11-07-14-via-latina-0735_240-f011381.png",
+          "1950-15-via-latina-0846_440-f013161.png",
+          "1950-15-via-latina-0847_920-f013198.png",
+          "1950-15-via-latina-1020_400-f015510.png",
+          "1950-15-via-latina-1022_840-f015571.png",
+          "1950-15-via-latina-1431_280-f021782.png",
+          "1950-15-via-latina-1439_960-f021999.png",
+          "1950-15-via-latina-1451_400-f022285.png",
+          "1950-15-via-latina-1500_360-f022509.png",
+          "1950-15-via-latina-1504_200-f022605.png",
+          "1950-15-via-latina-1512_120-f022803.png",
+          "1950-15-via-latina-1532_000-f023300.png",
+          "1950s-16-via-latina-0847_500-f015825.png",
+          "1960s-18-via-latina-0404_996-f005875.png",
+          "1943-20-via-latina-0432_040-f006801.png",
+          "1943-20-via-latina-0435_760-f006894.png",
+          "1943-20-via-latina-0438_960-f006974.png",
+          "1943-22-via-latina-0645_958-f009743.png",
+          "1951-23-via-latina-0517_680-f007942.png",
+          "1951-23-via-latina-0846_560-f013164.png",
+          "1951-23-via-latina-0908_200-f013704.png",
+          "1951-23-via-latina-0927_520-f014188.png",
+          "1958–1959-24-via-latina-0905_079-f013071.png",
+          "1958–1959-24-via-latina-0908_624-f013156.png",
+          "1958–1959-24-via-latina-0911_710-f013230.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.425756,
+          40.208956
+        ]
+      },
+      "properties": {
+        "reference": "monuments/bishops-loggia",
+        "place": "Paço Episcopal · Museu Machado de Castro",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 1,
+        "frames": [
+          "1924-01-bishops-loggia-0054_433-f001633.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.427667,
+          40.205145
+        ]
+      },
+      "properties": {
+        "reference": "catalog/parque-manuel-braga",
+        "place": "Parque Manuel Braga · margem direita",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 2,
+        "frames": [
+          "1929-02-parque-manuel-braga-0005_320-f000133.png",
+          "1929-02-parque-manuel-braga-0030_600-f000765.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.42955,
+          40.207302
+        ]
+      },
+      "properties": {
+        "reference": "monuments/aguiar",
+        "place": "Largo da Portagem",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 18,
+        "frames": [
+          "1929-02-aguiar-0009_640-f000241.png",
+          "1929-02-aguiar-0014_040-f000351.png",
+          "1929-02-aguiar-0018_480-f000462.png",
+          "1930-05-25-05-aguiar-0317_880-f004947.png",
+          "1930-05-25-05-aguiar-0321_360-f005034.png",
+          "1930-05-25-05-aguiar-0325_520-f005138.png",
+          "1930-05-25-05-aguiar-0339_400-f005485.png",
+          "1930-05-25-05-aguiar-0348_800-f005720.png",
+          "1930-05-25-05-aguiar-0352_720-f005818.png",
+          "1930-05-25-05-aguiar-0406_360-f006159.png",
+          "1950-15-aguiar-0125_520-f002138.png",
+          "1950-15-aguiar-0129_960-f002249.png",
+          "1950-15-aguiar-0134_480-f002362.png",
+          "1950-15-aguiar-0136_080-f002402.png",
+          "1950-15-aguiar-0139_440-f002486.png",
+          "1950-15-aguiar-0144_480-f002612.png",
+          "1960s-17-aguiar-0009_600-f000240.png",
+          "1960s-17-aguiar-0011_680-f000292.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.430444,
+          40.207706
+        ]
+      },
+      "properties": {
+        "reference": "monuments/astoria",
+        "place": "Hotel Astória · Avenida Emídio Navarro",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 2,
+        "frames": [
+          "1929-02-astoria-0040_720-f001018.png",
+          "1929-02-astoria-0047_160-f001179.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.416726,
+          40.209954
+        ]
+      },
+      "properties": {
+        "reference": "monuments/campo-de-santa-cruz",
+        "place": "Campo de Santa Cruz · Jardim da Sereia",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 32,
+        "frames": [
+          "1930-06-08-04-campo-de-santa-cruz-0010_800-f000270.png",
+          "1930-06-08-04-campo-de-santa-cruz-0027_640-f000691.png",
+          "1930-06-08-04-campo-de-santa-cruz-0100_520-f001513.png",
+          "1930-06-08-04-campo-de-santa-cruz-0102_480-f001562.png",
+          "1930-06-08-04-campo-de-santa-cruz-0126_400-f002160.png",
+          "1930-06-08-04-campo-de-santa-cruz-0131_440-f002286.png",
+          "1930-06-08-04-campo-de-santa-cruz-0137_080-f002427.png",
+          "1930-06-08-04-campo-de-santa-cruz-0148_560-f002714.png",
+          "1930-06-08-04-campo-de-santa-cruz-0157_840-f002946.png",
+          "1930-06-08-04-campo-de-santa-cruz-0208_760-f003219.png",
+          "1930-05-26-05-campo-de-santa-cruz-1059_600-f016490.png",
+          "1930-05-26-05-campo-de-santa-cruz-1105_640-f016641.png",
+          "1930-05-26-05-campo-de-santa-cruz-1121_720-f017043.png",
+          "1930-05-26-06-campo-de-santa-cruz-0007_800-f000195.png",
+          "1930-05-26-06-campo-de-santa-cruz-0029_200-f000730.png",
+          "1930-05-26-06-campo-de-santa-cruz-0104_080-f001602.png",
+          "1930-05-26-06-campo-de-santa-cruz-0129_320-f002233.png",
+          "1930-05-26-06-campo-de-santa-cruz-0154_120-f002853.png",
+          "1930-05-26-06-campo-de-santa-cruz-0248_920-f004223.png",
+          "1930-06-08-08-campo-de-santa-cruz-0311_160-f004779.png",
+          "1930-06-08-08-campo-de-santa-cruz-0331_280-f005282.png",
+          "1930-10-25-09-campo-de-santa-cruz-0708_080-f010702.png",
+          "1930-10-25-09-campo-de-santa-cruz-0840_880-f013022.png",
+          "1930-10-25-09-campo-de-santa-cruz-0853_120-f013328.png",
+          "1930-10-25-09-campo-de-santa-cruz-0908_320-f013708.png",
+          "1930-10-25-09-campo-de-santa-cruz-1013_400-f015335.png",
+          "1930-10-25-09-campo-de-santa-cruz-1021_120-f015528.png",
+          "1930-10-25-09-campo-de-santa-cruz-1034_400-f015860.png",
+          "1930-10-25-09-campo-de-santa-cruz-1200_200-f018005.png",
+          "1930-10-25-09-campo-de-santa-cruz-1230_520-f018763.png",
+          "1930-10-25-09-campo-de-santa-cruz-1247_600-f019190.png",
+          "1930-10-25-09-campo-de-santa-cruz-1318_680-f019967.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.434063,
+          40.201384
+        ]
+      },
+      "properties": {
+        "reference": "monuments/coliseu",
+        "place": "Coliseu de Coimbra · Santa Clara",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 5,
+        "frames": [
+          "1930-05-25-05-coliseu-0537_040-f008426.png",
+          "1930-05-25-05-coliseu-0546_880-f008672.png",
+          "1930-05-25-05-coliseu-0605_520-f009138.png",
+          "1930-05-25-05-coliseu-0754_320-f011858.png",
+          "1930-05-25-05-coliseu-0802_760-f012069.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.432716,
+          40.218014
+        ]
+      },
+      "properties": {
+        "reference": "monuments/conchada",
+        "place": "Cemitério da Conchada",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 3,
+        "frames": [
+          "1930-05-26-05-conchada-1032_320-f015808.png",
+          "1930-05-26-05-conchada-1047_480-f016187.png",
+          "1930-05-26-05-conchada-1051_280-f016282.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.425468,
+          40.207033
+        ]
+      },
+      "properties": {
+        "reference": "streets/patio-das-escolas",
+        "place": "Paço das Escolas · Pátio da Universidade",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 14,
+        "frames": [
+          "1930-05-27-06-patio-das-escolas-0325_480-f005137.png",
+          "1930-05-27-06-patio-das-escolas-0329_320-f005233.png",
+          "1930-05-27-06-patio-das-escolas-0334_880-f005372.png",
+          "1930-05-27-06-patio-das-escolas-0356_320-f005908.png",
+          "1930-05-27-06-patio-das-escolas-0408_640-f006216.png",
+          "1930-05-27-06-patio-das-escolas-0418_960-f006474.png",
+          "1930-05-27-06-patio-das-escolas-0503_520-f007588.png",
+          "1930-05-27-06-patio-das-escolas-0525_560-f008139.png",
+          "1930-05-27-06-patio-das-escolas-0552_640-f008816.png",
+          "1940-10-patio-das-escolas-0003_036-f000091.png",
+          "1940-10-patio-das-escolas-0007_274-f000218.png",
+          "1940-10-patio-das-escolas-0013_313-f000399.png",
+          "1958–1959-24-patio-das-escolas-0936_397-f013822.png",
+          "1958–1959-24-patio-das-escolas-0938_982-f013884.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.424147,
+          40.209116
+        ]
+      },
+      "properties": {
+        "reference": "streets/largo-da-feira",
+        "place": "Largo da Feira · Alta antiga",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 6,
+        "frames": [
+          "1930-05-27-06-largo-da-feira-0717_760-f010944.png",
+          "1930-05-27-06-largo-da-feira-0727_520-f011188.png",
+          "1930-05-27-06-largo-da-feira-0734_880-f011372.png",
+          "1930-05-27-06-largo-da-feira-0740_560-f011514.png",
+          "1930-05-27-06-largo-da-feira-0757_120-f011928.png",
+          "1930-05-27-06-largo-da-feira-0808_280-f012207.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.419784,
+          40.208031
+        ]
+      },
+      "properties": {
+        "reference": "streets/rua-alexandre-herculano",
+        "place": "Rua Alexandre Herculano",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 6,
+        "frames": [
+          "1930-05-27-06-rua-alexandre-herculano-0812_200-f012305.png",
+          "1930-05-27-06-rua-alexandre-herculano-0818_680-f012467.png",
+          "1930-05-27-06-rua-alexandre-herculano-0824_520-f012613.png",
+          "1930-05-27-06-rua-alexandre-herculano-0833_760-f012844.png",
+          "1930-05-27-06-rua-alexandre-herculano-0843_600-f013090.png",
+          "1930-05-27-06-rua-alexandre-herculano-0901_760-f013544.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.422279,
+          40.210593
+        ]
+      },
+      "properties": {
+        "reference": "streets/avenida-sa-da-bandeira-sul",
+        "place": "Avenida Sá da Bandeira",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 4,
+        "frames": [
+          "1930-05-27-06-avenida-sa-da-bandeira-sul-0909_160-f013729.png",
+          "1930-05-27-06-avenida-sa-da-bandeira-sul-0913_560-f013839.png",
+          "1930-05-27-06-avenida-sa-da-bandeira-sul-0916_200-f013905.png",
+          "1930-05-27-06-avenida-sa-da-bandeira-sul-0918_000-f013950.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.42913,
+          40.208373
+        ]
+      },
+      "properties": {
+        "reference": "streets/rua-ferreira-borges",
+        "place": "Rua Ferreira Borges",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 12,
+        "frames": [
+          "1930-05-27-06-rua-ferreira-borges-0920_960-f014024.png",
+          "1930-05-27-06-rua-ferreira-borges-0923_720-f014093.png",
+          "1930-05-27-06-rua-ferreira-borges-0926_800-f014170.png",
+          "1930-05-27-06-rua-ferreira-borges-0931_040-f014276.png",
+          "1930-05-27-06-rua-ferreira-borges-0935_600-f014390.png",
+          "1930-05-27-06-rua-ferreira-borges-0941_840-f014546.png",
+          "1930-05-27-06-rua-ferreira-borges-0944_160-f014604.png",
+          "1930-05-27-06-rua-ferreira-borges-0951_480-f014787.png",
+          "1930-05-27-06-rua-ferreira-borges-0955_080-f014877.png",
+          "1930-05-27-06-rua-ferreira-borges-0958_240-f014956.png",
+          "1930-05-27-06-rua-ferreira-borges-1023_320-f015583.png",
+          "1930-05-27-06-rua-ferreira-borges-1025_840-f015646.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.430819,
+          40.213147
+        ]
+      },
+      "properties": {
+        "reference": "streets/rua-da-sofia",
+        "place": "Rua da Sofia",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 6,
+        "frames": [
+          "1930s-09-rua-da-sofia-0519_680-f007992.png",
+          "1930s-09-rua-da-sofia-0531_400-f008285.png",
+          "1930s-09-rua-da-sofia-0550_840-f008771.png",
+          "1930s-09-rua-da-sofia-0553_560-f008839.png",
+          "1930s-09-rua-da-sofia-0558_560-f008964.png",
+          "1930s-09-rua-da-sofia-0623_480-f009587.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.426473,
+          40.207773
+        ]
+      },
+      "properties": {
+        "reference": "monuments/university-tower",
+        "place": "Paço das Escolas · Torre da Universidade",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 5,
+        "frames": [
+          "1941-11-university-tower-0004_120-f000103.png",
+          "1948-11-15-13-university-tower-0902_480-f013562.png",
+          "1948-11-15-13-university-tower-0905_080-f013627.png",
+          "1950-15-university-tower-0844_760-f013119.png",
+          "1950-15-university-tower-1429_600-f021740.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.425587,
+          40.207806
+        ]
+      },
+      "properties": {
+        "reference": "monuments/porta-ferrea",
+        "place": "Paço das Escolas · Porta Férrea",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 11,
+        "frames": [
+          "1941-11-porta-ferrea-0006_920-f000173.png",
+          "1948-11-15-13-porta-ferrea-0851_240-f013281.png",
+          "1948-11-15-13-porta-ferrea-0853_440-f013336.png",
+          "1948-11-15-13-porta-ferrea-0855_720-f013393.png",
+          "1948-11-15-13-porta-ferrea-0859_680-f013492.png",
+          "1950-15-porta-ferrea-1006_560-f015164.png",
+          "1950-15-porta-ferrea-1010_720-f015268.png",
+          "1950-15-porta-ferrea-1016_560-f015414.png",
+          "1943-20-porta-ferrea-0442_760-f007069.png",
+          "1943-20-porta-ferrea-0446_960-f007174.png",
+          "1951-23-porta-ferrea-0632_760-f009819.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.427923,
+          40.208489
+        ]
+      },
+      "properties": {
+        "reference": "catalog/republicas-de-coimbra",
+        "place": "Paços da República dos Kágados",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 8,
+        "frames": [
+          "1946-05-12-kagados-0134_400-f002360.png",
+          "1946-05-12-kagados-0141_440-f002536.png",
+          "1946-05-12-kagados-0145_880-f002647.png",
+          "1950-15-kagados-1054_400-f016360.png",
+          "1950-15-kagados-1058_920-f016473.png",
+          "1950-15-kagados-1103_440-f016586.png",
+          "1951-23-kagados-0658_480-f010462.png",
+          "1951-23-kagados-0702_160-f010554.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.428895,
+          40.208909
+        ]
+      },
+      "properties": {
+        "reference": "catalog/arco-da-barbaca",
+        "place": "Arco da Barbacã",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 3,
+        "frames": [
+          "1950-15-arco-da-barbaca-0150_200-f002755.png",
+          "1950-15-arco-da-barbaca-0154_400-f002860.png",
+          "1951-23-arco-da-barbaca-0056_920-f001423.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.428754,
+          40.208892
+        ]
+      },
+      "properties": {
+        "reference": "streets/arco-de-almedina",
+        "place": "Porta e Torre de Almedina",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 6,
+        "frames": [
+          "1950-15-arco-de-almedina-0156_640-f002916.png",
+          "1950-15-arco-de-almedina-0202_160-f003054.png",
+          "1950-15-arco-de-almedina-0203_840-f003096.png",
+          "1950-15-arco-de-almedina-0207_080-f003177.png",
+          "1950-15-arco-de-almedina-0210_720-f003268.png",
+          "1950-15-arco-de-almedina-0215_840-f003396.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.42833,
+          40.209448
+        ]
+      },
+      "properties": {
+        "reference": "monuments/sub-ripas",
+        "place": "Paço de Sub-Ripas",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 5,
+        "frames": [
+          "1950-15-sub-ripas-0227_520-f003688.png",
+          "1950-15-sub-ripas-0229_760-f003744.png",
+          "1950-15-sub-ripas-0234_040-f003851.png",
+          "1951-23-sub-ripas-0103_000-f001575.png",
+          "1951-23-sub-ripas-0105_400-f001635.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.42831,
+          40.209903
+        ]
+      },
+      "properties": {
+        "reference": "monuments/anto",
+        "place": "Torre de Anto",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 4,
+        "frames": [
+          "1950-15-anto-0244_960-f004124.png",
+          "1950-15-anto-0247_040-f004176.png",
+          "1950-15-anto-0251_880-f004297.png",
+          "1951-23-anto-0115_440-f001886.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.419871,
+          40.20651
+        ]
+      },
+      "properties": {
+        "reference": "catalog/aqueduto-de-sao-sebastiao",
+        "place": "Aqueduto de São Sebastião · Arcos do Jardim",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 8,
+        "frames": [
+          "1950-15-aqueduto-de-sao-sebastiao-0304_600-f004615.png",
+          "1950-15-aqueduto-de-sao-sebastiao-0309_000-f004725.png",
+          "1950-15-aqueduto-de-sao-sebastiao-0313_280-f004832.png",
+          "1950-15-aqueduto-de-sao-sebastiao-0314_960-f004874.png",
+          "1950-15-aqueduto-de-sao-sebastiao-0317_920-f004948.png",
+          "1950s-16-aqueduto-de-sao-sebastiao-0136_500-f002895.png",
+          "1950s-16-aqueduto-de-sao-sebastiao-0427_500-f008025.png",
+          "1951-23-aqueduto-de-sao-sebastiao-0119_880-f001997.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.427263,
+          40.208782
+        ]
+      },
+      "properties": {
+        "reference": "monuments/se-velha",
+        "place": "Sé Velha · Largo da Sé Velha",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 12,
+        "frames": [
+          "1950-15-se-velha-0322_000-f005050.png",
+          "1950-15-se-velha-0325_480-f005137.png",
+          "1950-15-se-velha-0327_160-f005179.png",
+          "1950-15-se-velha-0330_080-f005252.png",
+          "1950-15-se-velha-0332_880-f005322.png",
+          "1950-15-se-velha-0336_080-f005402.png",
+          "1950-15-se-velha-0340_160-f005504.png",
+          "1950-15-se-velha-0343_960-f005599.png",
+          "1950s-16-se-velha-0804_500-f014535.png",
+          "1951-23-se-velha-0128_000-f002199.png",
+          "1951-23-se-velha-0135_320-f002383.png",
+          "1951-23-se-velha-0145_360-f002634.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.427067,
+          40.208509
+        ]
+      },
+      "properties": {
+        "reference": "monuments/se-velha-cloister",
+        "place": "Sé Velha · claustro",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 10,
+        "frames": [
+          "1950-15-se-velha-cloister-0426_560-f006664.png",
+          "1950-15-se-velha-cloister-0432_880-f006822.png",
+          "1950-15-se-velha-cloister-0439_000-f006975.png",
+          "1950-15-se-velha-cloister-0442_480-f007062.png",
+          "1950-15-se-velha-cloister-0448_520-f007213.png",
+          "1950-15-se-velha-cloister-0455_840-f007396.png",
+          "1960s-18-se-velha-cloister-0502_419-f007252.png",
+          "1960s-18-se-velha-cloister-0505_505-f007326.png",
+          "1951-23-se-velha-cloister-0230_960-f003774.png",
+          "1951-23-se-velha-cloister-0239_000-f003975.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.428972,
+          40.210907
+        ]
+      },
+      "properties": {
+        "reference": "monuments/santa-cruz",
+        "place": "Santa Cruz · Praça 8 de Maio",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 11,
+        "frames": [
+          "1950-15-santa-cruz-0503_760-f007594.png",
+          "1950-15-santa-cruz-0510_160-f007754.png",
+          "1950-15-santa-cruz-0514_160-f007854.png",
+          "1960s-17-santa-cruz-0000_680-f000017.png",
+          "1960s-17-santa-cruz-0002_080-f000052.png",
+          "1960s-18-santa-cruz-0429_850-f006471.png",
+          "1960s-18-santa-cruz-0432_394-f006532.png",
+          "1943-21-santa-cruz-1407_320-f021183.png",
+          "1943-21-santa-cruz-1410_160-f021254.png",
+          "1951-23-santa-cruz-0243_200-f004080.png",
+          "1951-23-santa-cruz-0249_560-f004239.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.428582,
+          40.211161
+        ]
+      },
+      "properties": {
+        "reference": "monuments/santa-cruz-cloister",
+        "place": "Santa Cruz · Claustro do Silêncio",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 8,
+        "frames": [
+          "1950-15-santa-cruz-cloister-0628_480-f009712.png",
+          "1950-15-santa-cruz-cloister-0632_480-f009812.png",
+          "1950-15-santa-cruz-cloister-0639_200-f009980.png",
+          "1950-15-santa-cruz-cloister-0644_560-f010114.png",
+          "1960s-18-santa-cruz-cloister-0415_296-f006122.png",
+          "1960s-18-santa-cruz-cloister-0422_302-f006290.png",
+          "1960s-18-santa-cruz-cloister-0424_721-f006348.png",
+          "1960s-18-santa-cruz-cloister-0427_223-f006408.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.437235,
+          40.203776
+        ]
+      },
+      "properties": {
+        "reference": "monuments/santa-clara-nova",
+        "place": "Mosteiro de Santa Clara-a-Nova",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 5,
+        "frames": [
+          "1950-15-santa-clara-nova-0648_120-f010203.png",
+          "1950-15-santa-clara-nova-0652_160-f010304.png",
+          "1950-15-santa-clara-nova-0655_560-f010389.png",
+          "1950-15-santa-clara-nova-0659_360-f010484.png",
+          "1951-23-santa-clara-nova-0343_480-f005587.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.437905,
+          40.202848
+        ]
+      },
+      "properties": {
+        "reference": "monuments/santa-clara-cloister",
+        "place": "Santa Clara-a-Nova · claustro",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 6,
+        "frames": [
+          "1950-15-santa-clara-cloister-0705_280-f010632.png",
+          "1950-15-santa-clara-cloister-0709_000-f010725.png",
+          "1950-15-santa-clara-cloister-0714_520-f010863.png",
+          "1950-15-santa-clara-cloister-0718_200-f010955.png",
+          "1950-15-santa-clara-cloister-0720_120-f011003.png",
+          "1951-23-santa-clara-cloister-0352_240-f005806.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.433536,
+          40.198231
+        ]
+      },
+      "properties": {
+        "reference": "monuments/quinta-das-lagrimas",
+        "place": "Quinta das Lágrimas",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 1,
+        "frames": [
+          "1950-15-quinta-das-lagrimas-0803_640-f012091.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.435471,
+          40.196901
+        ]
+      },
+      "properties": {
+        "reference": "monuments/fonte-das-lagrimas",
+        "place": "Quinta das Lágrimas · Fonte das Lágrimas",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 4,
+        "frames": [
+          "1950-15-fonte-das-lagrimas-0807_640-f012191.png",
+          "1950-15-fonte-das-lagrimas-0820_320-f012508.png",
+          "1950-15-fonte-das-lagrimas-0829_640-f012741.png",
+          "1950-15-fonte-das-lagrimas-0835_840-f012896.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.426381,
+          40.20745
+        ]
+      },
+      "properties": {
+        "reference": "monuments/sao-miguel",
+        "place": "Paço das Escolas · Capela de São Miguel",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 8,
+        "frames": [
+          "1950-15-sao-miguel-0849_520-f013238.png",
+          "1950-15-sao-miguel-0852_520-f013313.png",
+          "1950-15-sao-miguel-0857_520-f013438.png",
+          "1960s-18-sao-miguel-0408_415-f005957.png",
+          "1960s-18-sao-miguel-0411_460-f006030.png",
+          "1951-23-sao-miguel-0520_880-f008022.png",
+          "1958–1959-24-sao-miguel-0929_725-f013662.png",
+          "1958–1959-24-sao-miguel-0933_520-f013753.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.426318,
+          40.207165
+        ]
+      },
+      "properties": {
+        "reference": "monuments/joanina",
+        "place": "Paço das Escolas · Biblioteca Joanina",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 3,
+        "frames": [
+          "1950-15-joanina-0926_520-f014163.png",
+          "1950-15-joanina-0930_280-f014257.png",
+          "1951-23-joanina-0551_000-f008775.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.414658,
+          40.205124
+        ]
+      },
+      "properties": {
+        "reference": "catalog/penedo-da-saudade",
+        "place": "Penedo da Saudade",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 7,
+        "frames": [
+          "1950-15-penedo-da-saudade-1225_280-f018632.png",
+          "1950-15-penedo-da-saudade-1231_160-f018779.png",
+          "1950-15-penedo-da-saudade-1234_880-f018872.png",
+          "1950-15-penedo-da-saudade-1240_160-f019004.png",
+          "1950-15-penedo-da-saudade-1253_200-f019330.png",
+          "1950-15-penedo-da-saudade-1257_400-f019435.png",
+          "1951-23-penedo-da-saudade-0742_480-f011562.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.424523,
+          40.209347
+        ]
+      },
+      "properties": {
+        "reference": "monuments/se-nova",
+        "place": "Sé Nova · Largo da Feira dos Estudantes",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 7,
+        "frames": [
+          "1950-15-se-nova-1259_120-f019478.png",
+          "1950-15-se-nova-1303_280-f019582.png",
+          "1950-15-se-nova-1305_560-f019639.png",
+          "1950s-16-se-nova-0506_500-f009195.png",
+          "1950s-16-se-nova-0701_500-f012645.png",
+          "1951-23-se-nova-0755_480-f011887.png",
+          "1951-23-se-nova-0759_520-f011988.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.423796,
+          40.209245
+        ]
+      },
+      "properties": {
+        "reference": "streets/largo-da-feira-dos-estudantes",
+        "place": "Largo da Feira dos Estudantes",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 4,
+        "frames": [
+          "1950-15-largo-da-feira-dos-estudantes-1309_640-f019741.png",
+          "1950-15-largo-da-feira-dos-estudantes-1321_400-f020035.png",
+          "1950-15-largo-da-feira-dos-estudantes-1327_760-f020194.png",
+          "1951-23-largo-da-feira-dos-estudantes-0805_560-f012139.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.422065,
+          40.208118
+        ]
+      },
+      "properties": {
+        "reference": "streets/escadas-monumentais",
+        "place": "Escadas Monumentais",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 2,
+        "frames": [
+          "1950s-16-escadas-monumentais-0024_500-f000735.png",
+          "1950s-16-escadas-monumentais-0812_500-f014775.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.42954,
+          40.207317
+        ]
+      },
+      "properties": {
+        "reference": "catalog/largo-da-portagem",
+        "place": "Café Montanha · Largo da Portagem",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 1,
+        "frames": [
+          "1950s-16-largo-da-portagem-0221_500-f004245.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.43198,
+          40.208746
+        ]
+      },
+      "properties": {
+        "reference": "monuments/station",
+        "place": "Estação Nova · Coimbra-A",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 1,
+        "frames": [
+          "1950s-16-station-0403_500-f007305.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.434038,
+          40.201822
+        ]
+      },
+      "properties": {
+        "reference": "monuments/pequenitos-coimbra-patio",
+        "place": "Portugal dos Pequenitos · Santa Clara",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 18,
+        "frames": [
+          "1960s-17-pequenitos-coimbra-patio-0014_960-f000374.png",
+          "1960s-18-pequenitos-coimbra-patio-0451_743-f006996.png",
+          "1960s-18-pequenitos-coimbra-patio-0454_996-f007074.png",
+          "1960s-18-pequenitos-coimbra-patio-0457_623-f007137.png",
+          "1960s-18-pequenitos-coimbra-patio-0500_209-f007199.png",
+          "1943-20-pequenitos-coimbra-patio-0520_160-f008004.png",
+          "1943-20-pequenitos-coimbra-patio-0522_600-f008065.png",
+          "1943-20-pequenitos-coimbra-patio-0531_680-f008292.png",
+          "1943-20-pequenitos-coimbra-patio-0537_600-f008440.png",
+          "1943-20-pequenitos-coimbra-patio-0540_040-f008501.png",
+          "1943-20-pequenitos-coimbra-patio-0542_680-f008567.png",
+          "1943-21-pequenitos-coimbra-patio-1452_280-f022307.png",
+          "1943-21-pequenitos-coimbra-patio-1537_080-f023427.png",
+          "1943-21-pequenitos-coimbra-patio-1631_200-f024780.png",
+          "1943-21-pequenitos-coimbra-patio-1708_120-f025703.png",
+          "1943-21-pequenitos-coimbra-patio-2340_400-f035510.png",
+          "1943-21-pequenitos-coimbra-patio-2348_000-f035700.png",
+          "1943-22-pequenitos-coimbra-patio-0758_583-f011486.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.428984,
+          40.211197
+        ]
+      },
+      "properties": {
+        "reference": "monuments/town-hall",
+        "place": "Paços do Concelho · Praça 8 de Maio",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 2,
+        "frames": [
+          "1936-11-30-19-town-hall-0812_640-f012316.png",
+          "1936-11-30-19-town-hall-0818_360-f012459.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.430431,
+          40.206107
+        ]
+      },
+      "properties": {
+        "reference": "streets/ponte-de-santa-clara",
+        "place": "Ponte de Santa Clara",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 4,
+        "frames": [
+          "1958–1959-24-ponte-de-santa-clara-0853_903-f012803.png",
+          "1958–1959-24-ponte-de-santa-clara-0856_322-f012861.png",
+          "1958–1959-24-ponte-de-santa-clara-0859_283-f012932.png",
+          "1958–1959-24-ponte-de-santa-clara-0901_785-f012992.png"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.434995,
+          40.205634
+        ]
+      },
+      "properties": {
+        "reference": "monuments/university-stadium",
+        "place": "Estádio Universitário de Coimbra",
+        "scope": "Ориентир, положение камеры не установлено",
+        "count": 2,
+        "frames": [
+          "1958–1959-24-university-stadium-1005_088-f014510.png",
+          "1958–1959-24-university-stadium-1008_090-f014582.png"
+        ]
+      }
+    }
+  ]
+}

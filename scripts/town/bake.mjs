@@ -70,7 +70,8 @@ export function referenceTown(year) {
 const plan = (year) => year >= 1560 && year < 1600 ? [seenOutlines(), readBlocks()] : year === 1960 ? [outlines1960(), undefined] : [undefined, undefined];
 /** Houses pulled down since. Of 1960 a plan of the whole town has them all. */
 const goneIn = (year) => year === 1960 ? [...GONE, ...drawn1960()] : GONE;
-export function townOf(city, year, ground, after = referenceTown(year), fitCompound = true, fitPhoto = true, fine = true, local = true, repeated = true, neighbours = true, shadows = true, silhouettes = true, multi = true) {
+// Independent input to wall and floor corrections, also used to verify reviewed levels.
+export function lotsOf(city, year, ground, after = referenceTown(year)) {
   const all = cityIn(city, year), now = { ...all, streets: joined(all.streets, year) }, monuments = now.monuments.map((m) => settled(m, ground));
   const previous = year === 1185 ? readSnapshot(YEARS.find(y => y.year === 1000), year)
     : year === 1500 || year === 1395 ? readSnapshot(YEARS.find(y => y.year === 1185), year) : undefined;
@@ -80,6 +81,10 @@ export function townOf(city, year, ground, after = referenceTown(year), fitCompo
   if (after?.unlaid) after = { ...after, houses: [...after.houses, ...after.unlaid] };
   const laid = lowTowardsCastle(setHouses({ ...now, monuments, previous, reference1500: kingdomReference, reviewed1500, storeysToday, gone: goneIn(year), before: year >= 1560 && year < 1800 ? cityIn(city, 1500).quarters : undefined }, year, ground, ...plan(year), after), now.streets, year);
   const open = OPEN.filter((g) => year >= g.from && year < g.to), unbuilt = (h) => open.some((g) => inside(g.outline, ...middle(footOf(h)))), unlaid = open.length ? laid.filter(unbuilt) : [], lots = unlaid.length ? laid.filter((h) => !unbuilt(h)) : laid;
+  return { now, monuments, lots, unlaid, after };
+}
+export function townOf(city, year, ground, later = referenceTown(year), fitCompound = true, fitPhoto = true, fine = true, local = true, repeated = true, neighbours = true, shadows = true, silhouettes = true, multi = true) {
+  const { now, monuments, lots, unlaid, after } = lotsOf(city, year, ground, later);
   const plots = detailHouses(fitMedievalWalls(year === 1960 ? works1960(lots) : lots, year, ground), year, ground, sampleWalls);
   const houses = year === 1395 ? marketPlots1395(plots, ground) : marketHouses(plots, year, ground);
   const town = { year, streets: ribelaRoad(figueirinhas(calcadaStreets(throughPortagem(detailStreets(fitted(now.streets, houses, year), year, houses), monuments), year), year), now.walls, year), walls: now.walls, monuments, houses, quarters: now.quarters.map(({ id, outline, kind, built }) => ({ id, outline, kind, built })) };

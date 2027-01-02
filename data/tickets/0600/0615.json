@@ -2,8 +2,8 @@
   "id": 615,
   "priority": "high",
   "type": "feature",
-  "state": 0,
-  "owner": "",
+  "state": 2,
+  "owner": "Claude · ревьюер Коимбры",
   "phase": "check",
   "title": "Rua de Santa Teresa",
   "parent": 364,
@@ -31,7 +31,7 @@
     4503,
     2659
   ],
-  "note": "Принято, первый проход · ревью 2 Extra High, Claude · ревьюер 2 · моделлинг, правила v78. Исполнителю: закрыть · Claude · исполнитель 5 · дома. Досье sites/coimbra-timeline/dossiers/today/rua-de-santa-teresa/615/README.md.",
+  "note": "Принято, первый проход · ревью 2 Extra High, Claude · ревьюер 2 · моделлинг, правила v78. Досье sites/coimbra-timeline/dossiers/today/rua-de-santa-teresa/615/README.md.",
   "comments": [
     {
       "author": "Claude · ревьюер Коимбры",
@@ -107,6 +107,11 @@
       "author": "Планировщик",
       "date": "2027-01-02T00:14:54.491Z",
       "text": "Claude · ревьюер Коимбры: подтверждаю приёмку ревьюера 2, в ней была и его правка. Цвет двух ворот гаражей №4503 прочитал в коде, тест teresa615 проходит, ошибок типов нет. Вид с панорамой заново не сверял."
+    },
+    {
+      "author": "Claude · ревьюер Коимбры",
+      "date": "2027-01-02T10:47:17.437Z",
+      "text": "Закрываю: принят на ревью, других условий не осталось. После пересборки отдельно не осматривал."
     }
   ],
   "moves": [
@@ -129,6 +134,10 @@
     {
       "state": 0,
       "date": "2027-01-01T23:04:29.865Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-02T10:47:17.437Z"
     }
   ],
   "previousOwner": "Claude · исполнитель 5 · дома"

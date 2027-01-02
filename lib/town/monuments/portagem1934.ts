@@ -3,6 +3,7 @@ import type { Builder, Detail } from '../build.ts';
 import type { Ground, Monument, P } from '../city.ts';
 import { drape } from '../draped.ts';
 import type { GroundCut } from '../groundCut.ts';
+import { besideWalk } from '../navarroWalk.ts';
 import { deck, faceOf } from './estrela.ts';
 import { front, ledge, round, shaped, v3, type Facade, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
@@ -132,7 +133,8 @@ function booth(kit: MeshKit, [x, z]: P, y: number, detail: Detail) {
   for (const [a, w, y0, y1, matter] of [[215, 0.42, 0.1, 2.1, 'timberDark'], [125, 0.5, 1, 2, 'glass'], [305, 0.5, 1, 2, 'glass']] as const) { const t = a * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), p = (u: number, h: number) => v3(x + c * 1.13 - s * u, y + h, z + s * 1.13 + c * u); kit.material = matter; kit.quad(p(-w, y0), p(w, y0), p(w, y1), p(-w, y1), v3(c, 0, s)); }
 }
 /** The garden wedge: its level floor, a bed with shrubs, the wall under the Couraça with the street above, the kiosk and the booth. */
-export const wedge1934: Builder = (kit, it: Monument, ground: Ground, detail) => {
+export const wedge1934: Builder = (kit, it: Monument, land: Ground, detail) => {
+  const ground = besideWalk(land, it.at, it.floor ?? 0, 1934);
   const own = ([x, z]: P): P => [x - it.at[0], z - it.at[1]], [T, H, C, K] = [TIP, HILL, HOUSE, KERB].map(own), y = 0.05, near = detail === 0;
   // the last metre by the avenue goes with the pavement there, a little over the edge of what is cut out
   const long = length(K, C), sx = (C[0] - K[0]) / long, sz = (C[1] - K[1]) / long, rim = (t: number, d: number): P => { const [a, b] = mix(K, C, t); return [a - sz * d, b + sx * d]; }, parts = [10, 5, 2][detail], flat = (p: P, h: number) => v3(p[0], h, p[1]);

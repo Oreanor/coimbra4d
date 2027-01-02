@@ -50,8 +50,9 @@ scope.onmessage = async ({ data }: MessageEvent<ToWorker>) => {
   try {
     if ('peer' in data) connect(data.peer, data.port);
     else if ('town' in data) { town = unpack(data.town); await town; }
+    else if ('snapshot' in data) tell({ snapshot: await town! });
     else if ('yards' in data) { const yards = yardsOf(await town!); tell({ yards }, handedYards(yards)); }
-    else if ('land' in data) { const { land } = data; builder = town!.then((it) => new Builder(it, groundOn(land))); await builder; }
+    else if ('land' in data) { const { land, plots } = data; builder = town!.then((it) => new Builder(it, groundOn(land), plots && new Map(plots))); await builder; }
     else {
       const mine = await builder!;
       if ('far' in data) return mine.farDone();

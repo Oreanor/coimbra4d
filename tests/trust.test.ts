@@ -57,7 +57,7 @@ test('a named building keeps its own grade in a year without house dates', () =>
 });
 
 test('switching between trust, age and natural paint uses the same meshes', () => {
-  const view = new TownView(town, standaloneUniforms(), () => 20, { builder: Builder });
+  const view = new TownView(town, standaloneUniforms(), () => 20, { lights: [], builder: Builder });
   try {
     view.showHouses('trust');
     view.choose(new Vector3(20, 24, 20));

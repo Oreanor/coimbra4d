@@ -1,9 +1,12 @@
-import { TERRACE as ALMEDINA_TERRACE } from './monuments/almedinaTerrace.ts';
+import { courtLevel as almedinaCourt } from './monuments/almedinaTerrace.ts';
+import { squareFloors as almedinaFloors } from './almedinaSquare.ts';
+import { stairFloors as almedinaStairFloors, stairRail as almedinaStairRail } from './almedinaStair.ts';
 import { JOSE_FLOORS } from './monuments/joseTerrace.ts';
 import { GARDEN_FLOORS } from './monuments/ilhaGarden.ts';
 import { SE_FLOORS } from './monuments/seNovaTerrace.ts';
 import { marketFloors } from './monuments/marketYard.ts';
 import { PASSAGE as LONG_PASSAGE, passageFloor, passageSolids } from './monuments/longHousePassage.ts';
+import { walkFloor } from './navarroWalk.ts';
 import { localOf, stepsFloors, stepsSolids } from './monuments/montarroioStepsPlan.ts';
 import { FORUM_BODY, FORUM_FLOORS } from './monuments/forumLane.ts';
 import { SEBASTIAO_BEDS, SEBASTIAO_STEPS } from './monuments/suburbChapels.ts';
@@ -17,6 +20,9 @@ import * as ARTES from './monuments/artesPlan.ts';
 import { FACE as JERONIMO_FACE, footprint as jeronimoFootprint, SETBACK } from './monuments/jeronimoPlan.ts';
 import { apronAt, apronBoxes, bedRings, bedTop, churchRings, platformRing, REBUILT as CHURCH_REBUILT, SILL, slabRing, stairAt, stairRing, STEPS as CHURCH_STEPS, stepsAt, stepsRing } from './monuments/trindadeChurchPlan.ts';
 import { houseRing } from './footprint.ts';
+import { annex7081 } from './santoAntonio556.ts';
+import { apron597Plan, villa597Plan } from './bairro597Plan.ts';
+import { lagar575Plan } from './lagar575Plan.ts';
 import { postSolids } from './anteportas.ts';
 import { barnOutline, worksOutline } from './monuments/cruzHouses.ts';
 import { inRing } from '../../src/geometry/planar.ts';
@@ -42,6 +48,9 @@ import { isWaterTower, waterTowerSolids } from './waterTower.ts';
 import { isHotelCanopy } from './machado529.ts';
 import { CANOPY, canopySolids, isPetrolCanopy } from './lousa553.ts';
 import { isMilagreCanopy, milagreCanopySolids, SHED8427 } from './milagreYards.ts';
+import { esperancaFence, isEsperancaCanopy } from './esperanca579.ts';
+import { isCancaoStage, STAGE, stageSolids } from './cancaoStage.ts';
+import { bellFloors, isBellRange } from './bellYard.ts';
 import { isForno534Open } from './forno534.ts';
 import { CEILING, CORREIOS, correiosFloors, correiosWalls, PASSAGE } from './correiosLevels.ts';
 import { privatePlan, type PrivatePlan } from './altaPrivate.ts';
@@ -302,6 +311,7 @@ const squareOf = (i: number, j: number) => (i + 32768) * 65536 + j + 32768;
 type Terrace = { replace?:boolean; ring: P[]; height: number; slope?: (x: number,z: number,land?: number | null) => number };
 
 /** The volumes of one year. */
+type SolidTown = Pick<Town, 'houses' | 'monuments' | 'walls'> & { year?: number };
 export class Solids {
   private norte=false;
   private couraca13=false;
@@ -346,9 +356,29 @@ export class Solids {
   private castleStair?: { p: P; dx: number; dz: number; length: number; top: number };
   private readonly approaches: { at: P; dx: number; dz: number; top: number; half: number; landing: number; apron?: number; straight?: boolean }[] = [];
 
-  constructor(town: Pick<Town, 'houses' | 'monuments' | 'walls'> & { year?: number }) {
+  constructor(town: SolidTown) {
+    for (const _ of this.indexTown(town)) { /* synchronous callers */ }
+  }
+  /** The grid has callbacks into the original house objects. Build in place
+   * without publishing a partial grid or blocking a neighbouring map's frames. */
+  static async prepare(town: SolidTown, signal: AbortSignal) {
+    signal.throwIfAborted();
+    const solids = new Solids({ houses: [], walls: [], monuments: [] });
+    let until = performance.now() + 4;
+    for (const _ of solids.indexTown(town)) {
+      if (performance.now() < until) continue;
+      const scheduler = (globalThis as { scheduler?: { yield?(): Promise<void> } }).scheduler;
+      await (scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve, 0)));
+      signal.throwIfAborted();
+      until = performance.now() + 4;
+    }
+    return solids;
+  }
+  private *indexTown(town: SolidTown) {
     const terraces: Terrace[] = [];
+    let count = 0;
     for (const h of town.houses) {
+      if (!(++count % 128)) yield;
       if (isFootbridge(h, town.year ?? 2026)) { this.add({ ring: houseRing(h), low: FOOTBRIDGE.low, high: FOOTBRIDGE.top, full: FOOTBRIDGE.top, passage: true, house: h }); continue; }
       const under = undercroftOf(h, town.year ?? 2026);
       if (under) {
@@ -376,6 +406,25 @@ export class Solids {
         }
         continue;
       }
+      const wing=annex7081(h,town.year??2026);
+      if(wing) this.add({ring:wing.ring,low:h.foot-1,high:wing.roof(wing.back)+1.5,full:wing.roof(wing.front),house:h});
+      const apron=apron597Plan(h,town.year??2026);
+      const court575=lagar575Plan(h,town.year??2026);
+      if(court575) {
+        terraces.push(...court575.floors);
+        for(const wall of court575.walls) {
+          const high=wall.railFloor===undefined?wall.height:wall.railFloor+EYE+.3;
+          this.add({ring:wall.ring,low:h.foot-4,high,full:wall.height,clearance:court575.clearance});
+        }
+      }
+      if(apron && !h.lidar?.planes && !h.lidar?.compound && !h.lidar?.parts)
+        terraces.push({ring:apron.walkRing,height:apron.height,slope:apron.slope});
+      const villa=villa597Plan(h,town.year??2026);
+      if(villa) {
+        this.add({ring:villa.outline,low:h.foot-1,high:103.43+1.5,full:100.11,house:h});
+        this.add({ring:villa.terrace,low:h.foot-1,high:95.74,full:94.82,house:h});
+        continue;
+      }
       const parts = h.lidar?.parts ?? h.front?.profile?.parts;
       if (parts) {
         for (const { ring, ridge, eaves } of parts)
@@ -398,11 +447,24 @@ export class Solids {
       if(isForno534Open(h,town.year??2026)) continue;
       // The hotel canopy hangs from the wall across the street: one walks under it.
       if(isHotelCanopy(h,town.year??2026)){ this.add({ring:h.outline!,low:h.floor+3.2,high:h.floor+4.2,full:h.floor+4.1,house:h,passage:true,clearance:.05}); continue; }
+      if(isEsperancaCanopy(h,town.year??2026)){
+        this.add({ring:esperancaFence(h),low:h.foot-.28,high:114.01,full:114.01,house:h,clearance:.1});
+        this.add({ring:h.outline!,low:113.91,high:115.04,full:115.04,house:h,passage:true,clearance:.05});
+        continue;
+      }
       if(isMilagreCanopy(h,town.year??2026)){
         for(const ring of milagreCanopySolids().posts)this.add({ring,low:h.foot-1,high:SHED8427.low,full:SHED8427.low,house:h,clearance:.1});
         this.add({ring:SHED8427.ring,low:SHED8427.low-.1,high:SHED8427.high,full:SHED8427.high,house:h,passage:true,clearance:.05});
         continue;
       }
+      if(isCancaoStage(h,town.year??2026)){
+        const stage=stageSolids();
+        for(const ring of stage.posts)this.add({ring,low:h.foot-1,high:STAGE.under,full:STAGE.under,house:h,clearance:.1});
+        this.add({ring:stage.roof,low:STAGE.under,high:34.9,full:34.9,house:h,passage:true,clearance:.05});
+        terraces.push({ring:stage.slab,height:STAGE.slab,replace:true});
+        continue;
+      }
+      if(isBellRange(h,town.year??2026)) terraces.push(...bellFloors());
       if(isPetrolCanopy(h,town.year??2026)){
         // One walks between the pumps under the deck; the far side is a wall.
         const w=canopySolids(h);
@@ -441,12 +503,13 @@ export class Solids {
         this.norte=true;
         this.add({ring:cell.ring,low:l.ceiling,high,full:l.ceiling,passage:true,clearance:.05});
       }
-      this.add({ route:east?nortePath:route, ring: houseRing(h), low: h.foot - 1, high, full: profile?.eaves ?? h.floor + h.floors * 3.3 + 1.5, house: h });
+      this.add({ route:east?nortePath:route, ring: houseRing(h), low: h.foot - 1, high, full: profile?.eaves ?? h.floor + h.floors * 3.3 + 1.5, house: h, clearance:court575?.clearance });
       if (h.courts?.deck != null) for (const ring of h.courts.rings) {
         this.add({ ring, low: h.foot - 1, high: h.courts.deck, full: h.courts.deck });
       }
     }
     for (const m of town.monuments) {
+      if (!(++count % 8)) yield;
       if (m.blocks) {
         for (const block of m.blocks) {
           const high = m.floor + block.top;
@@ -659,7 +722,7 @@ export class Solids {
       if (m.kind === 'combaChapel') for (const box of [[-2.55, 0, 2.55, 1.64], [-0.85, 1.64, 2.55, 3]] as Footprint[]) terraces.push({ ring: monumentRing(m, box), height: m.floor });
       if (m.kind === 'forumCoimbra') terraces.push(...FORUM_FLOORS);
       if (m.kind === 'market' && (m.look?.state === 'rows' || m.look?.state === 'halls')) terraces.push(...marketFloors(m.floor).map((f) => ({ ...f, replace: true })));
-      if (m.kind === 'almedinaTerrace') terraces.push({ ring: ALMEDINA_TERRACE.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor });
+      if (m.kind === 'almedinaTerrace') { terraces.push(...almedinaStairFloors(), ...almedinaFloors(almedinaCourt)); this.add({ ...almedinaStairRail(), passage: true, clearance: 0.1 }); }
       if (m.kind === 'joseTerrace') for (const f of JOSE_FLOORS) terraces.push({ ring: f.ring.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor + f.y });
       if (m.kind === 'seNovaTerrace') for (const f of SE_FLOORS) terraces.push({ ring: monumentRing(m, [...f.box]), height: m.floor + f.y });
       if (m.kind === 'montarroioSteps') {
@@ -667,6 +730,7 @@ export class Solids {
         for (const f of stepsFloors()) terraces.push({ ring: ring(f.ring), height: f.y, replace: true, slope: f.at && ((x, z) => f.at!(...localOf(x, z))) });
         for (const s of stepsSolids()) this.add({ ring: ring(s.ring), low: s.low, high: s.high, full: s.high, passage: true, clearance: 0.15, surface: s.top && ((x, z) => s.top!(...localOf(x, z))) });
       }
+      if (m.id === 'navarro-yellow-house' && (town.year ?? m.from) >= 1934) terraces.push(walkFloor(town.year ?? m.from));
       if (m.id === 'navarro-yellow-house' && (town.year ?? m.from) >= LONG_PASSAGE.from) {
         terraces.push({ ...passageFloor(), replace: true });
         for (const s of passageSolids()) this.add({ ...s, full: s.high, passage: true, clearance: 0.15 });
@@ -850,6 +914,7 @@ export class Solids {
       }
     }
     for (const w of town.walls) {
+      if (!(++count % 8)) yield;
       const line = lineOf(w), top = w.level == null ? null : (typeof w.level === 'number' ? w.level : Math.max(...w.level)) + 0.4;
       const gates = w.gates.filter((g) => !g.shut), arches = w.kind === 'aqueduct', path = arches ? pathOf(w.line) : null, spans = path && (spansOf(w, path)?.map((o): Span => { const m = path.spot((o.a + o.b) / 2); return { at: [m.x, m.z], along: [m.tx, m.tz], half: (o.b - o.a) / 2, crown: o.crown + 0.4, slant: o.slant ?? 0 }; }) ?? null);
       const clearance = w.kind === 'castle' ? 0.35 : BODY;
@@ -1168,7 +1233,16 @@ export function clearanceOf(towns: readonly Town[], at: LngLat) {
   let best = Infinity;
   for (const town of towns) {
     for (const h of town.houses) {
-      const ring = houseRing(h), court = h.courts?.rings.find(r => inRing(x, z, r));
+      const wing=annex7081(h,town.year);
+      if(wing) {
+        if(inRing(x,z,wing.ring)) return -1;
+        best=Math.min(best,awayFrom(x,z,wing.ring));
+      }
+      const ring = isEsperancaCanopy(h,town.year) ? esperancaFence(h) : villa597Plan(h,town.year)?.footprint ?? houseRing(h), court = h.courts?.rings.find(r => inRing(x, z, r));
+      for(const wall of lagar575Plan(h,town.year??2026)?.walls ?? []) {
+        if(inRing(x,z,wall.ring))return -1;
+        best=Math.min(best,awayFrom(x,z,wall.ring));
+      }
       if ((!court || h.courts?.deck != null) && inRing(x, z, ring)) return -1;
       best = Math.min(best, awayFrom(x, z, court ?? ring));
     }

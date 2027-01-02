@@ -450,7 +450,10 @@ export const porcosHouse: Builder = (kit, it, ground, detail) => {
   if (detail < 2) {
     const a = p(555.3, 711.85), g0 = p(552.8, 711.85), g1 = p(551.7, 711.85), b = p(550, 711.85), c = p(550, 715), top = h(88.4);
     walling(kit, a, g0, 0.3, ground, WALL, detail, { top, cope: STONE }); walling(kit, g1, b, 0.3, ground, WALL, detail, { top, cope: STONE }); walling(kit, b, c, 0.3, ground, WALL, detail, { top, cope: STONE });
-    const f = face(kit, g0, g1); kit.material = WALL; f.f.block(0, f.l, h(88), top, -0.15, 0.15); kit.material = 'door'; f.f.panel(0, f.l, footAlong(ground, f), h(88), 0.02);
+    const f = face(kit, g0, g1), garden = face(kit, g1, g0), sill = footAlong(ground, f);
+    // Both the lintel and the leaf stand free. A facade block omits its back.
+    kit.material = WALL; f.f.block(0, f.l, h(88), top, -0.15, 0.15); garden.f.panel(0, f.l, h(88), top, 0.15);
+    kit.material = 'door'; f.f.panel(0, f.l, sill, h(88), 0.02); garden.f.panel(0, f.l, sill, h(88), 0.02);
   }
 };
 

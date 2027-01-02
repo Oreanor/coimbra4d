@@ -45,6 +45,9 @@ function bedOf(way: Street): Bed | undefined {
   if (id.startsWith('quinta-entrada') || id === 'estrada-de-entre-muros' || /^estrada-de-entre-muros-(1600|1845)-alem$/.test(id))
     return { low: 0, high: .055, exclusive: true, weight: x => clamp((x-102)/12,0,1) };
   if (id === 'estrada-baixa-da-ribela') return { low: 0, high: .035 };
+  // Up the slope east of Praça the smoothed road stood 0.3-0.6 m over the pavement
+  // and hid the sills of thirteen houses. Laser 2024 and Street View agree with the land (ticket 602).
+  if (id === 'rua-antero-de-quental') return { low: 0, high: .04, weight: x => clamp((x-425)/14,0,1) };
   // Different thresholds on the two sides of the old Calçada. Keep the
   // same bed on both sides of the Santiago steps, from Sansão to Portagem.
   if ((id === 'rua-visconde-da-luz-1210' || id === 'rua-ferreira-borges-1392') && way.room?.length)

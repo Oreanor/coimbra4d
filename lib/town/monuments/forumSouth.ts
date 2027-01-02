@@ -78,6 +78,7 @@ const LIGHTS = [[627, 160], [702, 160], [608, 237], [481, 278], [387, 355], [462
 const PANELS = [[380, 402, 430, 358, 457, 392, 407, 432], [466, 320, 567, 243, 600, 280, 500, 362], [610, 206, 663, 168, 693, 202, 640, 248], [523, 487, 578, 440, 625, 492, 572, 545], [511, 543, 540, 520, 558, 547, 533, 568], [610, 465, 638, 442, 657, 466, 630, 490], [620, 405, 680, 360, 723, 412, 663, 467], [707, 384, 738, 362, 757, 388, 727, 410], [718, 330, 775, 286, 817, 342, 765, 387], [657, 570, 770, 482, 780, 498, 670, 585], [570, 636, 622, 598, 635, 616, 585, 655]] as const;
 
 export const forumStore: Builder = (kit, _it, ground, detail) => {
+  const deep = o(75.5); // Both outer walls of the open equipment pit meet its floor.
   const WHITE = 'ironWhite', BROWN = 'orange', BLUE = 'azulejoBlue', [slab, beam, rim, front] = [o(69.8), o(71.1), o(79), o(79.9)];
   const plan = ([[-41, 5.3], [0, 5.3], [0, 2], [25, 2], [25, 4.5], [32.3, 4.5], [32.3, 46.8], [23.5, 46.8], [23.5, 71.5], [-36.5, 71.5], [-36.5, 21.5], [-41, 21.5]] as const).map(([d, s]) => [d, s] as const), ring = plan.map(([d, s]) => from(d, s)), back = drawnIn(ring, 0.3), low = under(ground, ring);
   for (let i = 0; i < plan.length; i++) {
@@ -91,7 +92,7 @@ export const forumStore: Builder = (kit, _it, ground, detail) => {
     if (detail === 0 && kit.material === WHITE) joints(f, -half, half, Math.max(foot, 0), top - 0.3, [2.2, 20], 'limeAsh');
     if (open) { kit.material = 'concrete'; f.panel(-half, half, slab, beam, 0.04); if (detail < 2) kit.quad(f.at(-half, beam, 0.04), f.at(half, beam, 0.04), f.at(half, beam, 0), f.at(-half, beam, 0), UP); }
     // the back of the parapet, its coping, and the end of the high one where it stands over the low one
-    kit.material = WHITE; const k = (i + plan.length - 1) % plan.length, inside = i === 5 ? o(75.5) : Math.min(roofAt(p[0]), roofAt(q[0])) - 0.6, v = (r: P2, y: number) => v3(r[0], y, r[1]), [a, b, c, e] = [ring[i], ring[j], back[j], back[i]], was = k < 5 ? front : rim;
+    kit.material = WHITE; const k = (i + plan.length - 1) % plan.length, inside = i === 5 || i === 6 ? deep : Math.min(roofAt(p[0]), roofAt(q[0])) - 0.6, v = (r: P2, y: number) => v3(r[0], y, r[1]), [a, b, c, e] = [ring[i], ring[j], back[j], back[i]], was = k < 5 ? front : rim;
     kit.quad(v(e, inside), v(c, inside), v(c, top), v(e, top), f.out.clone().negate());
     if (was !== top) for (const s of [1, -1]) kit.quad(v(a, rim), v(e, rim), v(e, front), v(a, front), v3(-(e[1] - a[1]) * s, 0, (e[0] - a[0]) * s));
     kit.material = 'limeAsh'; kit.quad(v(a, top), v(b, top), v(c, top), v(e, top), UP);
@@ -99,7 +100,7 @@ export const forumStore: Builder = (kit, _it, ground, detail) => {
   // the folded roof, with a pit for the machines at the south-east
   const pit = [21.7, 46.8] as const, piece = (d0: number, d1: number, s0: number, s1: number, y0: number, y1: number) => { const c = (d: number, s: number, y: number) => { const [x, z] = from(d, s); return v3(x, y, z); }; kit.quad(c(d0, s0, y0), c(d0, s1, y0), c(d1, s1, y1), c(d1, s0, y1), UP); };
   kit.material = 'limeAsh'; for (let i = 0; i + 1 < FOLDS.length; i++) { const [d0, d1] = [FOLDS[i][0], FOLDS[i + 1][0]], s0 = d0 < 0 ? 5.3 : d0 < 25 ? 2 : 4.5, s1 = d1 <= -36.5 ? 21.5 : d1 <= 23.5 ? 71.5 : pit[0]; piece(d0, d1, s0, s1, roofAt(d0), roofAt(d1)); }
-  const deep = o(75.5); piece(23.5, 32.3, pit[0], pit[1], deep, deep);
+  piece(23.5, 32.3, pit[0], pit[1], deep, deep);
   kit.material = WHITE; { const e = [from(23.5, pit[0]), from(23.5, pit[1]), from(32.3, pit[0])]; kit.quad(v3(e[0][0], deep, e[0][1]), v3(e[1][0], deep, e[1][1]), v3(e[1][0], roofAt(23.5), e[1][1]), v3(e[0][0], roofAt(23.5), e[0][1]), v3(0.598, 0, 0.801)); kit.quad(v3(e[0][0], deep, e[0][1]), v3(e[2][0], deep, e[2][1]), v3(e[2][0], roofAt(32.3), e[2][1]), v3(e[0][0], roofAt(23.5), e[0][1]), v3(0.801, 0, -0.598)); }
   const block = (d0: number, d1: number, s0: number, s1: number, y0: number, y1: number, matter: string) => mass(kit, { ring: [from(d0, s0), from(d1, s0), from(d1, s1), from(d0, s1)], foot: y0, top: y1, wall: matter, roof: matter, parapet: 0 }, 2);
   if (detail < 2) {

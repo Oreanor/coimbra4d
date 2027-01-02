@@ -309,17 +309,18 @@ const fronts=new Map<number,Front>([
       }
     }}],
   // 2196. The same flats with dark grey sheets, the door up a flight of steps under the blind white stair.
-  [1741544385,{parts:true,floors:[3.67,3.1,2.9,2.95,1.55],
-    rows:{0:[[roll(2.9,.6,2.1,3.35,.4),roll(4.4,.45,2.1,3.35,1),glass(7.6,.5,1.4,3.4),roll(9.3,.55,2.1,3.35,.4),roll(10.7,.5,2.1,3.35,.6)],...[0,1,2].map(()=>[loggia(.35,4.85,.95,2.6),loggia(8.15,12.6,.95,2.6)]),[]]},
+  // Storeys by two frames of its panorama from the walk at 78.05 m (laser) up: the sill of the door 0.8 over it, slabs at 81, 83.7, 86.4 and 89.1 m (ticket 1428).
+  [1741544385,{parts:true,floors:[2.95,2.7,2.7,2.7,1.4],
+    rows:{0:[[roll(2.9,.6,1.35,2.4,.4),roll(4.4,.45,1.35,2.4,1),glass(7.6,.5,.8,2.75),roll(9.3,.55,1.35,2.4,.4),roll(10.7,.5,1.35,2.4,.6)],...[0,1,2].map(()=>[loggia(.35,4.85,.95,2.6),loggia(8.15,12.6,.95,2.6)]),[]]},
     look:{wall:'limeAsh',band:'limeSand',wide:.03},
     draw:({kit,side,levels,detail})=>{
       const f=side(0);
       for(const [a,b] of [[.2,5],[8,12.75]]) {
         for(const at of levels.slice(1,4)) { back(kit,f,a+.15,b-.15,at,2.6,'limeAsh'); inner(kit,f,at,[.2,.5,.8].map(t=>[a+(b-a)*t,.62,.95,2.2,t===.5 ? .4 : .9] as const)); }
-        for(const at of levels.slice(1)) clad(kit,f,a,b,at,at===levels[4] ? 1.5 : .95,'sheetGrey',detail);
+        for(const at of levels.slice(1)) clad(kit,f,a,b,at,at===levels[4] ? 1.4 : .95,'sheetGrey',detail);
       }
       kit.material='sheetGrey'; f.block(5,8,levels[1]-.12,levels[1]+.1,0,.12);
-      kit.material='limeSmoke'; for(let i=0;i<5;i++) f.block(6.8,8.4,levels[0],levels[0]+1.4-i*.28,i*.3,(i+1)*.3);
+      kit.material='limeSmoke'; for(let i=0;i<5;i++) f.block(6.8,8.4,levels[0]-.3,levels[0]+.8-i*.16,i*.3,(i+1)*.3);
     }}],
   // 644. Red render and white, behind a forecourt: a porch bay in front, a stack of corner balconies on its left.
   [535631701,{floors:[1.8,2.65,2.8,3,3.4],
@@ -423,6 +424,13 @@ export const mendes518House=(h:House):House=>{
         caps:[[8.5,1.4,89.7],[11.5,1.3,89.7],[15.4,2.2,90.2],[18,1.3,89.7],[16,6.9,92.7]].map(([u,v,top])=>({plane:[0,0,top] as [number,number,number],chimney:true,ring:box(o,u-.4,u+.4,v-.45,v+.45)}))},
       {ring:[o[9],o[10],p(.3,14.6),p(23.6,14.6),p(23.6,18.8),p(-3,18.8)],edges:[9,-1,-1,-1,5,8],eaves:78,ridge:78,planes:[[0,0,78]],finish:'gravel'},
     ]}};
+  }
+  // 2196: the flat part over the street and the roof behind it, off the laser. The walk before it lies at 78.05 m, whatever the land of the app made of its floor.
+  if (h.seed===1741544385 && o.length===5 && Math.abs(h.floor-78.05)<2.5) {
+    const a:P=[-945.37,1045.4], b:P=[-943.83,1057.9], by=h.floor-78.05, land=h.land?.map(v=>Array.isArray(v) ? v.map(y=>y+by) : v+by);
+    return {...h,floor:78.05,foot:Math.min(h.foot,77.55),floors:5,land,lidar:{eaves:90.5,ridge:90.5,parts:[
+      {ring:[o[0],o[1],o[2],a,b],edges:[0,1,2,-1,4],eaves:90.5,ridge:90.5},
+      {ring:[a,o[3],o[4],b],edges:[2,3,4,-1],eaves:93.31,ridge:95.79,planes:[[-.3883,.0389,93.43],[.3988,-.0414,98.2]]}]}};
   }
   if (!r || !onFloor(h,r.was)) return h;
   const floor=r.floor ?? h.floor, k=r.from ?? 0, q=[...o.slice(k),...o.slice(0,k)];

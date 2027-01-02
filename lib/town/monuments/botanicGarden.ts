@@ -5,6 +5,8 @@ import type { Monument } from '../city.ts';
 import { CORNERS, DECKS, HOUSE, NICHES, POOL, RAILING_NORTH, RAILING_SOUTH, SQUARE, WALK, WALL_A, WALL_B, WALL_C, WALL_U, Y_A, Y_B, Y_C, Y_U, across, deck, gardenLevel, on, place, ringBeds, standing, strips, type Deck, type Line, type P2 } from './gardenPlan.ts';
 import { broteroMonument } from './brotero.ts';
 import { henriquesMonument } from './henriques.ts';
+import { NORTH_FLIGHTS, NORTH_UP } from './gardenPlan.ts';
+import { deck as paved } from './estrela.ts';
 import { facade, fan, MeshKit, v3, walling, wing, type Detail, type Facade } from './modernParts.ts';
 
 // The Botanical Garden of the University, from 1774. The hill is too steep and the drawn land too coarse for its terraces, so the garden brings its own ground:
@@ -204,11 +206,54 @@ const gardenTerraces = town((s) => {
   if (detail < 2) { const f = facade(kit, 417.4, 358.4, -0.97, 0.24); kit.material = STONE; fan(f, 0, 2.6, 2.7, 76.2, 76.75, 1, 6); kit.material = 'water'; fan(f, 0, 2.2, 2.3, 76.6, 76.8, 2, 6); }
 });
 
+/** Return the retaining wall along the stair, leaving the full width of the treads clear. */
+function northLanding(s: Scene, stair: typeof NORTH_FLIGHTS[number]) {
+  const { landing: d, foot, half, run, steps, low, high, cheeks } = stair, { kit } = s;
+  const [dx, dz] = NORTH_UP, end = d.w[d.w.length - 1][0];
+  const point = (u: number, t: number): P2 => [foot[0] - dz * u + dx * t, foot[1] + dx * u + dz * t];
+  const mouth = (u: number) => point(u, (end - foot[1] - dx * u) / dz);
+  const west: P2 = [on(d.w, end), end], east: P2 = [on(d.e, end), end];
+  // Keep the returns inside the stone cheeks, clear of their visible inner faces.
+  const edge = cheeks && s.detail < 2 ? half + 0.12 : half;
+  const a = mouth(-edge), b = point(-edge, run), c = point(edge, run), e = mouth(edge);
+  const xy = ([z, x]: P2): P2 => [x, z];
+  paved(kit, [...d.w.map(xy), a, b, c, e, ...d.e.map(xy).reverse()], high, SAND);
+  kit.material = WALL;
+  for (const [p, q] of [[west, a], [a, b], [c, e], [e, east]]) {
+    const { f, l } = face(kit, p, q);
+    f.panel(0, l, low - 0.3, high, 0);
+  }
+  // At the grove the far end of the upper landing faces the land below the north gate.
+  if (d.id === 'walk-top') {
+    const p = xy(d.e[0]), q = xy(d.w[0]), { f, l } = face(kit, p, q);
+    f.panel(0, l, Math.min(low, s.ground(...p), s.ground(...q)) - 0.8, high, 0);
+  }
+  // The foot is oblique to the lower terrace. Fill the wedge under the first step.
+  paved(kit, [point(-half, -1), point(half, -1), point(half, 0), point(-half, 0)], low - 0.01, SAND);
+  // The first steps project past the west return. Close the exposed ends up to that wall.
+  if (!cheeks || s.detail === 2) {
+    const n = [steps, 4, 1][s.detail], side = face(kit, point(-half, run), point(-half, 0)).f;
+    kit.material = STONE;
+    for (let i = 0; i < n; i++) {
+      const start = run * i / n, stop = Math.min(run * (i + 1) / n, (end - foot[1] + dx * half) / dz);
+      if (start >= stop) break;
+      const rise = (high - low) / run, y = low + (high - low) * (i + 1) / n;
+      kit.quad(side.at(run - start, low - 0.1, 0), side.at(run - stop, low - 0.1, 0),
+        side.at(run - stop, n === 1 ? low + rise * stop : y, 0), side.at(run - start, n === 1 ? low + rise * start : y, 0), side.out);
+    }
+  }
+  flight(s, foot, NORTH_UP, half, low, high, run, steps, cheeks);
+}
+
 const gardenParterres = town((s) => {
   const { kit, detail, year } = s, C = alongWall(WALL_C), up: P2 = [-C[0], -C[1]];
-  for (const d of DECKS) if (standing(d, year) && ['north-parterre', 'walk', 'south-parterre', 'south-west', 'glasshouse-terrace', 'behind-glasshouse', 'landing', 'walk-top', 'grove'].includes(d.id)) { top(s, d, d.id === 'grove' ? 'lawn' : SAND); held(s, d); }
+  for (const d of DECKS) if (standing(d, year) && ['north-parterre', 'walk', 'south-parterre', 'south-west', 'glasshouse-terrace', 'behind-glasshouse', 'landing', 'walk-top', 'grove'].includes(d.id)) {
+    const stair = NORTH_FLIGHTS.find(t => t.landing === d);
+    if (stair) northLanding(s, stair); else top(s, d, d.id === 'grove' ? 'lawn' : SAND);
+    held(s, d);
+  }
   // the walk goes down from the grove by three flights
-  flight(s, [386.6, 280.2], up, 3.2, 80.8, 84.2, 6.4, 20); flight(s, [389.9, 292.2], up, 2.9, 78.3, 80.8, 3.9, 11, false); flight(s, [392.4, 305.8], up, 3, WALK, 78.3, 3.6, 11);
+  flight(s, [392.4, 305.8], up, 3, WALK, 78.3, 3.6, 11);
   flight(s, [417.8, 408.3], [C[0], C[1]], 3, WALK, 78.45, 4.6, 11);
   // half-round steps on the middle line, up to the glasshouse and up to the south
   kit.material = STONE;
@@ -773,7 +818,16 @@ const gardenWall = town((s) => {
     }
     for (const m of panes.map((v) => v - run).filter((v) => v > 1.2 && v < l - 1.2)) {
       put(m - 1.1); from = m + 1.1; const [x, z] = along(a, b, m / l), y = floor(x, z), up = y + high, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, o = { u: 0, half: 0.55, y0: y + 0.72, spring: up - 0.45, rise: 0 }, sides = [1, -1].map((k) => facade(kit, x + nx * 0.25 * k, z + nz * 0.25 * k, nx * k, nz * k));
-      if (detail === 2) { kit.material = skin; for (const f of sides) f.panel(-1.1, 1.1, y - 1, up, 0); continue; }
+      if (detail === 2) {
+        kit.material = skin; for (const f of sides) f.panel(-1.1, 1.1, y - 1, up, 0);
+        const f = sides[0]; kit.material = STONE;
+        kit.quad(f.at(-1.1, up, 0), f.at(1.1, up, 0), f.at(1.1, up, -0.5), f.at(-1.1, up, -0.5), UP);
+        continue;
+      }
+      if (detail === 1) {
+        const f = sides[0]; kit.material = STONE;
+        for (const c of [-1, 1]) kit.quad(f.at(c * 1.1, up, 0), f.at(0, up + 0.42, 0), f.at(0, up + 0.42, -0.5), f.at(c * 1.1, up, -0.5), UP);
+      }
       for (const f of sides) {
         if (detail) { kit.material = skin; f.panel(-1.1, 1.1, y - 1, up, 0); kit.tri(f.at(-1.1, up, 0), f.at(1.1, up, 0), f.at(0, up + 0.42, 0), f.out); kit.material = STONE; f.panel(-0.71, 0.71, o.y0 - 0.14, o.spring + 0.16, 0.05); kit.material = 'stoneDark'; f.panel(-0.55, 0.55, o.y0, o.spring, 0.08); continue; }
         kit.material = skin; f.wall(-1.1, 1.1, y - 1, up, [o], 2, { depth: 0.25, reveal: STONE }); kit.material = STONE; f.surround(o, 0.16, 0.05, 2, true); f.block(-0.75, 0.75, o.y0 - 0.14, o.y0, 0, 0.09);

@@ -9,6 +9,7 @@ import { aqueduct } from './aqueduct.ts';
 import { almedinaEast, almedinaLanding } from './almedinaEast.ts';
 import { almedinaTop, BELT } from './almedinaTop.ts';
 import { almedinaRelief, olderStones, RELIEF } from './almedinaRelief.ts';
+import { squareGround } from './almedinaSquare.ts';
 import { survivingCrest } from '../../cities/coimbra/walls.ts';
 import type { Detail } from './build.ts';
 import type { Gate, Ground, P, Tower, Wall } from './city.ts';
@@ -498,6 +499,7 @@ function gateBlock(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: D
  * and 2025 and the survey of the end wall (Almeida 2017, fig. 5) agree within 0.1 m. Behind it the way turns to the old gate (ticket 221).
  */
 function almedina(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: Detail, year: number) {
+  ground = squareGround(ground, year); // it stands on the paving of the square, not on the relief of the app (ticket 1426)
   const { o, x, z, T } = almedinaFace(c, it), front = facade(kit, x, z, o.x, o.z), back = facade(kit, x - o.x * T, z - o.z * T, -o.x, -o.z), W0 = 0.85 - TOWER.wide / 2, W1 = 0.85 + TOWER.wide / 2, n = [14, 8, 4][detail], askew = -2.2 / 8.3 * (T - 1.5);
   const here = (u: number, d: number) => { const p = front.at(u, 0, d); return ground(p.x, p.z); }, lands = [0, -T / 2, -T].flatMap((d) => [-1.5, 0, 1.5].map((u) => here(u - askew * d / T, d))), F = Math.min(...lands.slice(0, 3)), inner = Math.max(...lands.slice(6)), foot = Math.min(...lands, here(W0, 0), here(W1, 0)) - 1.5, house = year >= 1541, eaves = house && stands(...it.gate!.at) ? 52.4 : F + (house ? 21.4 : 18.6);
   const real = stands(...it.gate!.at), vault = archHole('pointed', 1.88, Math.max(11.6, inner - F + 6.5), F, foot, n), gate = archHole(year < 1850 ? 'horseshoe' : 'round', year < 1850 ? 1.27 : 1.42, 4.1 + (inner - F), F, foot, n), rear = gate.map(([u, y]): [number, number] => [-u - askew, y]).reverse(), door = real ? -6.9 : -T + 1.5, lean = real ? -0.7 : askew;

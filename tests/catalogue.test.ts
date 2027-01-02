@@ -29,6 +29,8 @@ test('paging preserves row identity and result totals, filters invalidate previo
   const query = { ...all, query: 'se velha' };
   const page = search({ ...query, limit: 1 });
   assert.equal(page.matches, 2);
+  assert.deepEqual(search({ ...query, offset: 1, limit: 1 }).rows.map(r => r.id), [1]);
+  assert.deepEqual(search({ ...query, offset: 2, limit: 1 }).rows, []);
   assert.deepEqual(
     page.rows.map((r) => r.id),
     [0],

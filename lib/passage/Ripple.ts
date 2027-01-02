@@ -48,12 +48,23 @@ export class Ripple {
   }
   /** The pass's shader, and when it is made. */
   shaders(renderer: THREE.WebGLRenderer) {
-    const bound = renderer.getRenderTarget();
-    renderer.setRenderTarget(null);
-    renderer.compile(this.scene, this.camera);
-    renderer.setRenderTarget(bound);
-    const { currentProgram } = renderer.properties.get(this.pass) as { currentProgram: { isReady(): boolean } };
-    return () => currentProgram.isReady();
+    let properties = renderer.properties;
+    const compile = () => {
+      const bound = renderer.getRenderTarget();
+      properties = renderer.properties;
+      try {
+        renderer.setRenderTarget(null);
+        renderer.compile(this.scene, this.camera);
+        return (properties.get(this.pass) as { currentProgram?: { isReady(): boolean } }).currentProgram;
+      } finally {
+        renderer.setRenderTarget(bound);
+      }
+    };
+    let current = compile();
+    return () => {
+      if (properties !== renderer.properties) current = compile();
+      return current?.isReady() ?? false;
+    };
   }
   /** Both pictures as one, onto the page: so many seconds after the nudge, its waves so old, the water still so lively, so much of the new year. */
   draw(renderer: THREE.WebGLRenderer, seconds: number, age: number, stir: number, fresh: number) {

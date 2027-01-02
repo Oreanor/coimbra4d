@@ -10,17 +10,17 @@
 
 | Что подсчитано | Количество |
 |---|---:|
-| Файлы в docs без самой системы каталога | 56 734 · 73,10 ГБ |
-| Разных файлов по SHA-256 | 55 695 |
-| PDF с копиями / без байтовых копий | 3517 / 3412 |
-| Страниц в разных PDF / с извлечением более 40 знаков | 264 810 / 180 757 |
-| PDF с хорошим, редким, практически отсутствующим текстовым слоем | 2126 / 36 / 1245 |
-| Позиции в атласе / отобранные листы | 45 679 / 170 |
-| Идентификаторы объектов / готовые карточки | 552 / 250 |
-| Записи о владельцах и пользователях / ссылки в карточках | 557 / 1 783 |
-| Пары «название объекта и PDF» / усадьбы с совпадениями из 92 | 37 415 / 88 |
+| Файлы в docs без самой системы каталога | 59 803 · 77,37 ГБ |
+| Разных файлов по SHA-256 | 58 763 |
+| PDF с копиями / без байтовых копий | 3610 / 3505 |
+| Страниц в разных PDF / с извлечением более 40 знаков | 274 607 / 189 912 |
+| PDF с хорошим, редким, практически отсутствующим текстовым слоем | 2219 / 36 / 1245 |
+| Позиции в атласе / отобранные листы | 48 569 / 170 |
+| Идентификаторы объектов / готовые карточки | 588 / 287 |
+| Записи о владельцах и пользователях / ссылки в карточках | 597 / 1 984 |
+| Пары «название объекта и PDF» / усадьбы с совпадениями из 92 | 39 977 / 88 |
 | Строки описи CMC / разные номера | 408 / 406 |
-| Возможные библиографические записи / контексты Alarcão | 10 104 / 4 294 |
+| Возможные библиографические записи / контексты Alarcão | 10 914 / 4 468 |
 | Карточки репозитория UC в отдельном списке | 375 |
 
 Текстовый слой оценён до добавления OCR Россы. Сумма страниц учитывает самостоятельные файлы, в том числе разные издания и фрагменты. Цифры не означают, что все листы прочитаны вручную. Атлас объединяет разные типы записей, включая указатели к тем же файлам.
@@ -29,21 +29,21 @@
 
 | Папка | Файлов | PDF с копиями | Объём, МБ |
 |---|---:|---:|---:|
-| [..](../../) | 46 914 | 3517 | 71644.4 |
+| [..](../../) | 47 849 | 3610 | 75540.8 |
 | [architecture](../architecture/) | 28 | 0 | 0.6 |
 | [coimbra-timeline](../coimbra-timeline/) | 10 | 0 | 0.7 |
-| [coimbra-timeline/cards](../coimbra-timeline/cards/) | 50 | 0 | 4.9 |
+| [coimbra-timeline/cards](../coimbra-timeline/cards/) | 50 | 0 | 5.2 |
 | [coimbra-timeline/castle](../coimbra-timeline/castle/) | 49 | 0 | 18.5 |
-| [coimbra-timeline/data-in](../coimbra-timeline/data-in/) | 210 | 0 | 8.4 |
-| [coimbra-timeline/dossiers](../coimbra-timeline/dossiers/) | 8 120 | 0 | 1032.6 |
-| [coimbra-timeline/fit](../coimbra-timeline/fit/) | 67 | 0 | 17.7 |
-| [coimbra-timeline/images](../coimbra-timeline/images/) | 55 | 0 | 51.8 |
+| [coimbra-timeline/data-in](../coimbra-timeline/data-in/) | 204 | 0 | 8.2 |
+| [coimbra-timeline/dossiers](../coimbra-timeline/dossiers/) | 10 061 | 0 | 1372.7 |
+| [coimbra-timeline/fit](../coimbra-timeline/fit/) | 69 | 0 | 17.7 |
+| [coimbra-timeline/images](../coimbra-timeline/images/) | 56 | 0 | 51.8 |
 | [coimbra-timeline/library](../coimbra-timeline/library/) | 53 | 0 | 0.9 |
-| [coimbra-timeline/literature](../coimbra-timeline/literature/) | 5 | 0 | 2.2 |
+| [coimbra-timeline/literature](../coimbra-timeline/literature/) | 5 | 0 | 2.5 |
 | [coimbra-timeline/newdocs](../coimbra-timeline/newdocs/) | 60 | 0 | 9.5 |
-| [coimbra-timeline/next](../coimbra-timeline/next/) | 595 | 0 | 104.3 |
+| [coimbra-timeline/next](../coimbra-timeline/next/) | 597 | 0 | 104.3 |
 | [coimbra-timeline/refs](../coimbra-timeline/refs/) | 155 | 0 | 45.8 |
-| [coimbra-timeline/review](../coimbra-timeline/review/) | 221 | 0 | 48.4 |
+| [coimbra-timeline/review](../coimbra-timeline/review/) | 415 | 0 | 80.3 |
 | [coimbra-timeline/shots](../coimbra-timeline/shots/) | 120 | 0 | 109.7 |
 | [conimbriga](../conimbriga/) | 12 | 0 | 3.7 |
 | [index.html](../index.html/) | 1 | 0 | 0.0 |
@@ -56,33 +56,34 @@
 | Тип | ID | Карточки | Есть изображение | Название найдено в PDF | В том числе в collections |
 |---|---:|---:|---:|---:|---:|
 | aqueduct | 2 | 2 | 1 | 2 | 2 |
-| bridge | 7 | 1 | 1 | 7 | 7 |
-| chapel | 21 | 17 | 10 | 20 | 19 |
+| bridge | 8 | 6 | 4 | 8 | 7 |
+| castle | 1 | 1 | 1 | 1 | 1 |
+| chapel | 21 | 17 | 12 | 20 | 19 |
 | church | 27 | 18 | 17 | 27 | 27 |
 | college | 37 | 30 | 28 | 37 | 37 |
-| convent | 13 | 6 | 5 | 13 | 13 |
-| factory | 24 | 11 | 7 | 23 | 18 |
-| fountain | 14 | 10 | 8 | 12 | 12 |
-| garden | 12 | 4 | 8 | 12 | 12 |
-| gate | 12 | 3 | 7 | 12 | 12 |
-| hospital | 12 | 5 | 5 | 12 | 12 |
+| convent | 14 | 7 | 5 | 14 | 14 |
+| factory | 25 | 15 | 9 | 24 | 19 |
+| fountain | 14 | 11 | 8 | 12 | 12 |
+| garden | 13 | 6 | 9 | 13 | 13 |
+| gate | 13 | 4 | 9 | 13 | 13 |
+| hospital | 13 | 7 | 5 | 13 | 13 |
 | manor | 24 | 10 | 6 | 19 | 17 |
-| market | 5 | 3 | 2 | 5 | 5 |
+| market | 5 | 4 | 2 | 5 | 5 |
 | monastery | 10 | 4 | 6 | 10 | 10 |
-| other | 124 | 67 | 43 | 109 | 101 |
+| other | 133 | 79 | 46 | 117 | 106 |
 | palace | 26 | 18 | 13 | 23 | 21 |
-| quinta | 66 | 12 | 10 | 66 | 60 |
-| site | 71 | 0 | 18 | 51 | 47 |
-| square | 13 | 6 | 8 | 13 | 13 |
-| station | 5 | 3 | 2 | 4 | 4 |
+| quinta | 66 | 19 | 15 | 66 | 60 |
+| site | 92 | 0 | 20 | 66 | 59 |
+| square | 13 | 6 | 9 | 13 | 13 |
+| station | 5 | 3 | 3 | 4 | 4 |
 | theatre | 7 | 5 | 4 | 6 | 6 |
-| tower | 7 | 4 | 4 | 7 | 6 |
+| tower | 6 | 4 | 3 | 6 | 5 |
 | villa | 13 | 11 | 2 | 10 | 5 |
 
 ## Проверить в первую очередь
 
-- Нет карточки — 302 ID.
-- Нет прямого снимка — 79 ID.
+- Нет прямого снимка — 97 ID.
+- Нет карточки — 301 ID.
 - Мало ссылок — 7 ID.
 
 В [таблице файлов](files.tsv) поле warning заполнено у 15 файлов. Старые файлы оставлены на месте. См. также [проверку ссылок из карточек](card-sources.tsv) и [сопоставление дубликатов](duplicates.tsv).

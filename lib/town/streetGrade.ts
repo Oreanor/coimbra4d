@@ -2,6 +2,8 @@ import { freitas, gradeHalf, gradeRules, hillLane } from '../../cities/coimbra/s
 export { hillLane };
 import type { Ground, Street, Town } from './city.ts';
 import { isRailway } from './monuments/rails.ts';
+import { anteroBed } from './anteroWalk.ts';
+import { navarroBed } from './navarroWalk.ts';
 import { eased, courseOf, liftOf, pavingsOf, pavingRank, roomOf } from './paving.ts';
 import { keyOf, SIDE, type Plot } from './plots.ts';
 import { clamp, mix, pathOf, type Path } from './wallPath.ts';
@@ -225,7 +227,8 @@ export function stairProfile(way: Street, ground: Ground, detail: 0 | 1 | 2, oth
 /** On the downhill side the road can be above eye level from the bare
  * hillside. Use the same profile at walking height, even while the nearest
  * display tile is loading. Only sample streets the eye actually visits. */
-export function streetFloor(town: Town, ground: Ground, plots: ReadonlyMap<string, Plot>) {
+export function streetFloor(town: Town, land: Ground, plots: ReadonlyMap<string, Plot>) {
+  const ground = anteroBed(navarroBed(land, town.year), town.year);
   const stairs = new Map<Street, ReturnType<typeof stairProfile>>();
   const grades = new Map<Street, ReturnType<typeof streetGrade>>();
   const dry = waterIn(town.year) + 0.4;

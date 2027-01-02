@@ -8,14 +8,14 @@ import type { Look } from './houses.ts';
 // steps and gates. Plans, roofs and colours are in scripts/town/voltaCalcadas.mjs. Street View of 2022 to 2026, sizes from the views, +-0.3 m.
 // Dossier: dossiers/today/rua-carlos-alberto-pinto-de-abreu/516
 type Hole = ReturnType<Look['holes']>[number];
-type Kind = 'w' | 'd' | 's' | 'l' | 'b' | 'n';
+type Kind = 'w' | 'd' | 's' | 'l' | 'b' | 'n' | 'slider';
 /** What, from and to along the wall from its left corner, sill and head over the eye of the camera, the colour of a door. */
 type Cut = readonly [kind: Kind, a: number, b: number, y0: number, y1: number, colour?: string];
 type Draw = (f: Facade, l: number, y: (h: number) => number, detail: number, levels: readonly number[], kit: MeshKit, h: House) => void;
 /** `eye`: the height of the camera, m; `k` corrects the height scale of a wall that stands farther back than the plan says. */
 type Front = { eye: number; k?: number; /** the rise of flat arches over all openings */ arch?: number; /** a party wall behind: no windows below the ground floor */ noCellar?: true; cuts: Record<number, readonly Cut[]>; draw?: Draw };
 
-const PANE: Record<Kind, Hole['pane']> = { w: 'casement', d: 'door', s: 'casement', l: 'loggia', b: 'plain', n: 'plain' };
+const PANE: Record<Kind, Hole['pane']> = { w: 'casement', d: 'door', s: 'casement', l: 'loggia', b: 'plain', n: 'plain', slider: 'casement' };
 const each = (us: readonly (readonly [number, number])[], kind: Kind, y0: number, y1: number): Cut[] => us.map(([a, b]) => [kind, a, b, y0, y1]);
 
 /** Steps up to a door from the pavement: the lowest farthest out. */
@@ -36,6 +36,36 @@ function breast(f: Facade, a: number, b: number, y: number, high: number, out: n
 function gate(f: Facade, a: number, b: number, y0: number, y1: number, finish: string, detail: number) {
   f.kit.material = finish; f.block(a, b, y0, y1, 0, .06);
   if (!detail) for (let u = a + .15; u < b - .1; u += .3) f.block(u, u + .05, y0 + .05, y1 - .05, .06, .085);
+}
+/** South end of the garage row, 13889. The landing shelters the left gate only.
+ * The parked car hides the foot of the stairs. The run is estimated along the white wall. */
+function garageEnd(f: Facade, l: number, floor: number, landing: number, detail: number) {
+  const { kit } = f, left = -l / 2, turn = left - 2, right = left + 2.85, out = 1.35;
+  for (const [a, b] of [[.42, 2.48], [3.25, 5.57]]) {
+    // Closed sheet down to the sloping drive, with no pedestrian step in front of it.
+    gate(f, left + a, left + b, floor - .4, floor + 2.2, 'doorGreen', detail);
+  }
+  kit.material = 'white';
+  box(f, turn, right, landing - .21, landing, 0, out);
+  box(f, turn, left, floor - 1, landing - .21, 0, out);
+  const count = 18, run = count * .28, base = floor - .41;
+  const at = (i: number) => turn - run + i * .28, rise = (i: number) => base + (landing - base) * i / count;
+  box(f, at(0), left, floor - 1.2, landing + .15, -.17, 0);
+  for (let i = 0; i < count; i++) {
+    kit.material = 'white'; box(f, at(i), at(i + 1), floor - 1.2, rise(i + 1) - .055, 0, out);
+    kit.material = 'limeGrey'; box(f, at(i), at(i + 1), rise(i + 1) - .055, rise(i + 1), 0, out);
+  }
+  kit.material = 'iron';
+  const post = (u: number, y: number, d: number) => box(f, u - .022, u + .022, y, y + .95, d - .022, d + .022);
+  for (const rail of [.47, .95]) {
+    const low = landing + rail - .02;
+    box(f, turn, right - .05, low, low + .04, out - .07, out - .03);
+    box(f, right - .07, right - .03, low, low + .04, 0, out - .07);
+    kit.beam(f.at(at(0), rise(1) + rail, out - .05), f.at(turn, landing + rail, out - .05), .04, .04, v3(0, 1, 0));
+  }
+  for (let i = 0; i < count; i += 6) post(at(i) + .03, rise(i + 1), out - .05);
+  for (let i = 0; i <= 3; i++) post(turn + (right - .05 - turn) * i / 3, landing, out - .05);
+  post(right - .05, landing, .05);
 }
 /** The raised yard before a house: a white wall on the pavement, a fence on it with a gap before the door. */
 function yard(f: Facade, a: number, b: number, top: number, out: number, gap: readonly [number, number] | undefined, wall: string, detail: number) {
@@ -150,6 +180,8 @@ const FRONTS: Record<number, Front> = {
     } },
   1221290494: { eye: 56.85, cuts: { 0: [] }, draw(f, l, y, detail) { for (const [a, b] of [[.5, 2.9], [3.7, 6]]) gate(f, a - l / 2, b - l / 2, y(-2.9), y(.2), 'doorGreen', detail); } },
   1791215056: { eye: 61.9, cuts: { 0: [] }, draw(f, l, y, detail) { for (const u of [1.8, 4.95, 8.1, 11.25, 14.4]) gate(f, u - 1.25 - l / 2, u + 1.25 - l / 2, y(-3.4), y(-.35), 'doorGreen', detail); } },
+  1738182219: { eye: 60.07, cuts: { 0: [['d', .18, 1.07, 2.8, 4.8, 'iron'], ['slider', 3.53, 4.55, 4.02, 4.86]] },
+    draw(f, l, _, detail, [floor, landing]) { garageEnd(f, l, floor, landing, detail); } },
   // No. 136, empty: a cream house on a stone foot, two axes of balconies.
   863552602: { eye: 61.2, cuts: { 0: [['w', 1.68, 2.9, 2.6, 3.58], ['w', 4.3, 5.35, 2.6, 3.58], ['w', 6.9, 7.95, 2.6, 3.58], ['w', 1.66, 2.86, 5.6, 6.8], ['s', 4.38, 5.27, 5.3, 6.85], ['s', 6.96, 7.85, 5.3, 6.85], ['w', 1.68, 2.84, 8.8, 10.05], ['s', 4.38, 5.29, 8.7, 10.1], ['s', 6.96, 7.87, 8.7, 10.1]] },
     draw(f, l, y, detail) {
@@ -196,6 +228,7 @@ export function voltaFront(h: House, look: Look): Look {
   const holes = (cuts: readonly Cut[], i: number, l: number): Hole[] => cuts.filter(([, , , a, b]) => { const mid = (y(a) + y(b)) / 2; return mid >= levels[i] !== (i === 0 && mid < levels[0]) && (i === levels.length - 1 || mid < levels[i + 1]); })
     .map(([kind, a, b, y0, y1, colour]) => {
       const low = Math.max(.02, y(y0) - levels[i]), high = Math.min(look.floors[i] - .12, y(y1) - levels[i]);
+      if (kind === 'slider') return { u: (a + b) / 2 - l / 2, half: (b - a) / 2, y0: low, y1: high, pane: PANE[kind], grid: [2, 1] as const, sill: true };
       return { u: (a + b) / 2 - l / 2, half: (b - a) / 2, y0: low, y1: high - (own.arch ?? 0), ...(own.arch && { rise: own.arch }), pane: PANE[kind], ...(kind === 'd' && { colour: colour ?? 'white', ...(low > .28 && { raisedEntry: true, surveyedEntry: true }) }), ...((kind === 'w' || kind === 'n') && { sill: true }) };
     }).sort((p, q) => p.u - q.u); // the walls take them from left to right
   return { ...openGround(h, look, Object.keys(own.cuts).map(Number)), ...(own.noCellar && { lowerStoreys: 0 }),

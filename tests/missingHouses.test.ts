@@ -15,7 +15,7 @@ test('eight houses of today are added behind the list, and only once', () => {
 
 test('their rings run the way of the map and keep to the measured size', () => {
   const size = (r: [number, number][]) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
-  assert.deepEqual(fresh().map(o => Math.round(size(o.ring))), [-290, -397, -332, -561, -145, -81, -96, -23]);
+  assert.deepEqual(fresh().map(o => Math.round(size(o.ring))), [-290, -397, -332, -561, -7, -81, -96, -23]); // the fifth: of 13881 only the street wall stands (ticket 1369)
 });
 
 test('an outline that is not the known one is left alone', () => {

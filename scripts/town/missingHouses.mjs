@@ -1,21 +1,30 @@
 // Houses of today that the map of outlines lacks, 2026 only (ticket 474). They go behind the numbered list, whose numbers stay.
-// Plans and roofs: the laser survey of 2024. Fronts: Street View, March 2022, Rua da Nogueira 13-21 (panoramas Lx4Aj-t1blRGX7_goAoRTA, tZKTl_ihXAgnBoiMdIigHA).
+// Plans and roofs: the laser survey of 2024. Rua da Nogueira before clearance: Street View, March 2022, Lx4Aj-t1blRGX7_goAoRTA, tZKTl_ihXAgnBoiMdIigHA.
 // The years are a guess by their looks: they serve no other epoch.
 // A ring begins at the left of the street front. A slope: rise per metre east and south, height at the first corner.
 const HOUSES = [
-  { floors: 3, built: 1890, age: [1850, 1920, 'D'], ring: [[-475.2, -264.1], [-483.4, -253.1], [-474.9, -246.8], [-466.7, -257.7]],
-    front: { from: 2026, wall: 'plaster', ground: 'xxxx', entryColours: { 1: 'limeDark', 2: 'limeDark', 3: 'limeDark', 4: 'limeDark' }, rows: ['swws', 'llll'], roof: 'eaves', balconyDetail: { 1: { pattern: 'scroll' }, 2: { pattern: 'scroll' } },
-      sides: Object.fromEntries([1, 2, 3].map(i => [i, { ground: '-', rows: ['-', '-'] }])) },
-    eaves: 30.3, ridge: 32.95, slopes: [[0.41, 0.3057, 30.3], [-0.397, -0.296, 35.45]] },
-  { floors: 2, built: 1900, age: [1850, 1945, 'D'], ring: [[-483.4, -253.1], [-488.4, -246.4], [-480.6, -240.6], [-475.6, -247.3]],
+  // 1369. The 2025 orthophoto and Pedro Olaio in June 2026 (lP1M-qjX_37Gni29nzWDRg,
+  // Fh_zqixlDFCdj6ovyap3Ow, 3pYPlkyHI0QQahiXUjss_A): only the street wall of 13881 stands.
+  { floors: 3, built: 1890, age: [1850, 1920, 'D'], ring: [[-475.2, -264.1], [-483.4, -253.1], [-483, -252.8], [-474.8, -263.8]],
+    // Keep the seed of the original plot. Only the half-metre wall occupies the ground.
+    original: [[-475.2, -264.1], [-483.4, -253.1], [-474.9, -246.8], [-466.7, -257.7]],
+    front: { from: 2026, wall: 'limeOld', ground: 'XXXX', entryHeads: 'aaaa', entryHalf: .94, infill: 'limeSmoke',
+      entryHeights: { 1: 2.98, 2: 2.98, 3: 2.98, 4: 2.98 }, rows: ['swws', 'llll'], rowRise: [.23, .23], upperTop: 2.86,
+      bracketRails: [2], balconyDetail: { 2: { pattern: 'scroll' }, 3: { pattern: 'scroll' } },
+      retained: 'level', roof: 'flat', wallTies: [[0, 2, .01, .99], [0, 3, .01, .99]] },
+    eaves: 30.3, ridge: 30.3 },
+  // Keep the plot of 13882 in its place in the numbered survey.
+  { cleared: true, floors: 2, built: 1900, age: [1850, 1945, 'D'], ring: [[-483.4, -253.1], [-488.4, -246.4], [-480.6, -240.6], [-475.6, -247.3]],
     front: { from: 2026, wall: 'white', ground: 'XX', entryColours: { 1: 'limeDark', 2: 'limeDark' }, rows: ['ww'], roof: 'eaves',
       sides: { 1: { ground: '-', rows: ['-ww'] }, 2: { ground: '-', rows: ['-'] }, 3: { ground: '-', rows: ['-'] } } },
     eaves: 25.8, ridge: 26.75, slopes: [[0.16, 0.119, 25.8], [-0.12, -0.0895, 27.27]], finish: 'slate' },
-  // By the drive at the foot of the botanic garden: seen from above only, so its openings are a guess of the general rules. A low piece at its north end.
+  // Botanic garden, 1370. Pedro Matias, Aug 2019, CIHM0ogKEICAgIDqzeLlJw:
+  // a high barred light on the drive, a downpipe to its left. The back is unseen.
   { floors: 1, built: 1900, age: [1850, 1960, 'D'], zone: 'alta', ring: [[115, 421.8], [112.9, 410], [105, 411.4], [107.1, 423.2]],
-    front: { from: 2026, wall: 'white', roof: 'eaves' }, eaves: 43.2, ridge: 45.2, slopes: [[-0.498, 0.0886, 43.2], [0.498, -0.0886, 47.25]] },
+    front: { from: 2026, wall: 'ochre', ground: 'v', raisedBase: 0.64, downpipes: [{ edge: 0, at: 0.38, finish: 'iron' }], roof: 'eaves' },
+    eaves: 43.16, ridge: 45.46, slopes: [[-0.524, 0.08354, 43.157], [0.53276, -0.08987, 47.795]] },
   { floors: 1, built: 1900, age: [1850, 1960, 'D'], zone: 'alta', ring: [[112.9, 410], [112.4, 407.2], [104.5, 408.6], [105, 411.4]],
-    front: { from: 2026, wall: 'white', ground: '-', roof: 'eaves' }, eaves: 41.4, ridge: 41.6, slopes: [[0, 0.05, 41.5]] },
+    front: { from: 2026, wall: 'limeTan', ground: '-', roof: 'eaves' }, eaves: 41.4, ridge: 41.6, slopes: [[0, 0.05, 41.5]] },
 ];
 
 // Four blocks of flats on Rua Carminé Nobre (ticket 1278), built since the survey behind the map. Only the plans stand here: heights and fronts are in lib/town/carmine1278.ts.
@@ -35,7 +44,21 @@ const KNOWN = {
   7876: { first: [-26.8, -140.2], edge: 3, more: {
     front: { from: 2026, wall: 'limeOld', ground: 'dd', rows: ['ww', 'ww'], roof: 'eaves', sides: { 1: { ground: '-', rows: ['-', '-'] }, 3: { ground: '-', rows: ['-', '-'] } },
       profile: { eaves: 97.3, ridge: 99.35, fullDepth: true, measured: { outline: [[-24.9, -143.4], [-26.8, -140.2], [-20.8, -136.1], [-19.9, -138.4]], roof: { slopes: [[0.387, 0.23, 97.3], [-0.258, -0.153, 100.75]], groups: [[0, 1]] } } } } } },
-  2279: { first: [336.7, 661.5], edge: 0, more: { floors: 1, sure: true, seen: { up: 1 }, front: { from: 2026, roof: 'flat', profile: { eaves: 96.15, ridge: 96.15 } } } },
+  // 1370. DGT 2024: the terrace stays at 96.15, the rim reaches 97 on all four sides.
+  2279: { first: [336.7, 661.5], edge: 0, more: { floors: 1, sure: true, seen: { up: 1 }, front: { from: 2026, roof: 'flat',
+    // Keep both conjectural rear openings on their existing axes. Only the door
+    // rises with the slope (+.34 to +.43 above the floor), without a flight.
+    sides: { 2: { ground: 'dw---', rows: [], span: [0.003, 0.997], stair: { threshold: 0.49, run: 0 },
+      entryWidths: { 1: 0.9, 2: 0.918 }, entryHeights: { 1: 2.49, 2: 1.918 }, sillLift: 0.15 } },
+    profile: { eaves: 96.15, ridge: 96.15, measured: {
+      outline: [[336.7, 661.5], [338.1, 644.2], [327.1, 643.7], [326.2, 660.6]],
+      roof: { slopes: [[0, 0, 96.15]], groups: [[0]], finish: 'gravel', caps: [
+        [[336.7, 661.5], [338.1, 644.2], [337.86, 644.41], [336.5, 661.26]],
+        [[338.1, 644.2], [327.1, 643.7], [327.31, 643.93], [337.86, 644.41]],
+        [[327.1, 643.7], [326.2, 660.6], [326.43, 660.4], [327.31, 643.93]],
+        [[326.2, 660.6], [336.7, 661.5], [336.5, 661.26], [326.43, 660.4]],
+      ].map(ring => ({ ring, plane: [0, 0, 97], finish: 'white', inner: [1, 3] })) },
+    } } } } },
 };
 
 // One the map has where nothing stands (ticket 501): a path between garden walls, 2.6 m wide, east of Rua da Fonte do Castanheiro.
@@ -61,11 +84,12 @@ export function missingHouses(plots) {
     const size = Math.abs(ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
     plots.push({ built, since: 0, age, floors, sure: true, zone: 'outer', old: false, ring, m, size, seen: { up: floors }, edge: 0 });
   }
-  for (const { ring, floors, built, age, zone = 'erva', front, eaves, ridge, slopes, finish } of HOUSES) {
-    const m = [0, 1].map(k => ring.reduce((s, p) => s + p[k], 0) / ring.length);
+  for (const { ring, original = ring, floors, built, age, zone = 'erva', front, eaves, ridge, slopes, finish, cleared } of HOUSES) {
+    const m = [0, 1].map(k => original.reduce((s, p) => s + p[k], 0) / original.length);
     if (plots.some(o => o && Math.hypot(o.m[0] - m[0], o.m[1] - m[1]) < 3)) continue; // the map has it by now
     const size = Math.abs(ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
     plots.push({ built, since: 0, age, floors, sure: true, zone, old: false, ring, m, size, seen: { up: floors }, ...(zone === 'erva' && { on: 'rua-nogueira' }), edge: 0,
-      front: { ...front, profile: { eaves, ridge, fullDepth: true, measured: { outline: ring, roof: { slopes, groups: [slopes.map((_, i) => i)], ...(finish && { finish }) } } } } });
+      ...(cleared && { cleared }),
+      front: { ...front, profile: { eaves, ridge, fullDepth: true, ...(slopes && { measured: { outline: ring, roof: { slopes, groups: [slopes.map((_, i) => i)], ...(finish && { finish }) } } }) } } });
   }
 }

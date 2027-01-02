@@ -74,8 +74,15 @@ export const cityStadium: Builder = (kit, _it, ground, detail) => {
     // the upper storey, farther back
     const h = sideOf(kit, spot(ring[i], F.upper), spot(ring[i + 1], F.upper)); glazed(h.f, -h.half, h.half, LEDGE, BROW - 0.4, { pane: [2.4, 2], frame: 'lead' }, detail);
   }
-  piece(F.upper, LEDGE, 1, LEDGE, 'limeGrey', 'up'); piece(F.back - 0.1, BROW, F.brow, BROW, 'limeGrey', 'up');
-  if (detail < 2) { piece(1, LEDGE - 0.4, 1, LEDGE, 'ironWhite', 'out'); piece(0.94, LEDGE - 0.4, 1, LEDGE - 0.4, 'ironWhite', 'down'); piece(F.brow, BROW - 0.4, F.brow, BROW, 'ironWhite', 'out'); piece(F.upper, BROW - 0.4, F.brow, BROW - 0.4, 'ironWhite', 'down'); }
+  const heel = detail === 2 ? F.back : 0.67;
+  piece(F.upper, LEDGE, detail === 2 ? F.wall : 1, LEDGE, 'limeGrey', 'up'); piece(heel, BROW, detail === 2 ? F.upper : F.brow, BROW, 'limeGrey', 'up');
+  const inset = (i: number, y: number) => at(i, F.wall, y).add(v3(i ? 1.8 : -1.8, 0, 0));
+  if (detail < 2) {
+    const y = LEDGE - 0.4, inner = (i: number) => i === 0 || i === n ? inset(i, y) : at(i, 0.94, y);
+    piece(1, y, 1, LEDGE, 'ironWhite', 'out');
+    for (let i = 0; i < n; i++) kit.quad(inner(i), inner(i + 1), at(i + 1, 1, y), at(i, 1, y), v3(0, -1, 0));
+    piece(F.brow, BROW - 0.4, F.brow, BROW, 'ironWhite', 'out'); piece(F.upper, BROW - 0.4, F.brow, BROW - 0.4, 'ironWhite', 'down');
+  }
   else piece(F.upper, LEDGE, F.upper, BROW, 'glass', 'out');
   // the truss that carries the roof
   if (detail < 2) {
@@ -85,9 +92,25 @@ export const cityStadium: Builder = (kit, _it, ground, detail) => {
   // near by the wall follows the rows, or one looks in under each of them
   const rise = (f0: number, y0: number, f1: number, y1: number): P2[] => detail ? [] : Array.from({ length: 8 }, (_, k): P2[] => { const y = y0 + (y1 - y0) * (k + 1) / 8; return [[f0 + (f1 - f0) * k / 8, y], ...(k < 7 ? [[f0 + (f1 - f0) * (k + 1) / 8, y] as P2] : [])]; }).flat();
   for (const i of [0, n]) {
-    const line: P2[] = [[F.low0, street], [F.low0, LOW0], ...rise(F.low0, LOW0, F.low1, LOW1), [F.low1, LOW1], [F.low1, UP0], ...rise(F.low1, UP0, F.up1, UP1), [F.up1, UP1], [F.back, UP1], [F.back, UP1 - 0.8], [0.67, BROW], [F.upper, BROW], [F.upper, LEDGE], [F.wall, LEDGE], [F.wall, street]];
-    kit.material = 'limeSmoke'; const flat = line.map(([f, y]) => new THREE.Vector2(f * 41, y)); for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(flat, [])) kit.tri(...([a, b, c].map((k) => at(i, line[k][0], line[k][1])) as [THREE.Vector3, THREE.Vector3, THREE.Vector3]), v3(0, 0, 1));
-    if (detail < 2) kit.quad(at(i, 0.943, SILL), at(i, F.wall, SILL), at(i, F.wall, LEDGE), at(i, 0.943, LEDGE), v3(0, 0, -1)); // (the end of the storey set back, from within)
+    const line: P2[] = [[F.low0, street], [F.low0, LOW0], ...rise(F.low0, LOW0, F.low1, LOW1), [F.low1, LOW1], [F.low1, UP0], ...rise(F.low1, UP0, F.up1, UP1), [F.up1, UP1], [F.back, UP1]];
+    if (detail < 2) line.push([F.back, UP1 - 0.8]);
+    if (!detail) for (let k = 2; k >= 0; k--) {
+      const f = heel + (F.back - heel) * k / 3, dy = (UP1 - 0.8 - BROW) / 3;
+      line.push([f, BROW + dy * (k + 1)], [f, BROW + dy * k]);
+    }
+    if (detail) line.push([heel, BROW]);
+    // At the cut the brows turn towards the street. Follow their actual ends,
+    // including the glass recessed parallel to the street, not along the cut.
+    const rim = line.map(([f, y]) => at(i, f, y));
+    if (detail === 2) rim.push(at(i, F.upper, BROW), at(i, F.upper, LEDGE), at(i, F.wall, LEDGE));
+    else {
+      rim.push(at(i, F.brow, BROW), at(i, F.brow, BROW - 0.4), at(i, F.upper, BROW - 0.4),
+        at(i, F.upper, LEDGE), at(i, 1, LEDGE), at(i, 1, LEDGE - 0.4), inset(i, LEDGE - 0.4), inset(i, SILL), at(i, F.wall, SILL));
+    }
+    rim.push(at(i, F.wall, street));
+    kit.material = 'limeSmoke';
+    const flat = rim.map(p => new THREE.Vector2(p.x, p.y));
+    for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(flat, [])) kit.tri(rim[a], rim[b], rim[c], v3(0, 0, 1));
     kit.material = 'ironWhite'; kit.quad(at(i, F.roofOut, ROOF_OUT - 0.7), at(i, F.roofOut, ROOF_OUT), at(i, F.roofIn, ROOF_IN), at(i, F.roofIn, ROOF_IN - 0.7), v3(0, 0, 1));
     if (detail < 2) { kit.material = 'lead'; for (const f of [0.42, 0.62]) bar(kit, at(i, f, UP0 + (UP1 - UP0) * (f - F.low1) / (F.up1 - F.low1)).setZ(at(i, 0, 0).z - 0.6), at(i, f - 0.02, ROOF_OUT - 0.8 + (ROOF_IN - ROOF_OUT) * (F.roofOut - f) / (F.roofOut - F.roofIn)).setZ(at(i, 0, 0).z - 0.6), 0.3, 6); }
   }
@@ -127,7 +150,15 @@ function northStand(kit: MeshKit, detail: Detail, foot: number) {
   // the wall under the walk, towards the Alma centre
   kit.material = 'limeSmoke'; for (let i = 0; i < n; i++) kit.quad(at(i, 1, foot), at(i + 1, 1, foot), at(i + 1, 1, walk), at(i, 1, walk), at(i, 1, 0).sub(at(i, 0, 0)));
   // its two ends stand on the ground
-  for (const i of [0, n]) { kit.material = 'limeSmoke'; const p = [at(i, 0.03, foot), at(i, 0.03, LOW0), at(i, f1, top), at(i, f1, walk), at(i, 1, walk), at(i, 1, foot)], out = v3(i ? -1 : 1, 0, -0.4); kit.tri(p[0], p[1], p[2], out); kit.tri(p[0], p[2], p[3], out); kit.tri(p[0], p[3], p[4], out); kit.tri(p[0], p[4], p[5], out); }
+  for (const i of [0, n]) {
+    const out = v3(i ? -1 : 1, 0, -0.4);
+    for (let k = 0; k < rows; k++) {
+      const u = 0.03 + (f1 - 0.03) * k / rows, v = 0.03 + (f1 - 0.03) * (k + 1) / rows;
+      const y = LOW0 + (top - LOW0) * (k + 1) / rows;
+      kit.quad(at(i, u, foot), at(i, u, detail ? LOW0 : y), at(i, v, y), at(i, v, foot), out);
+    }
+    kit.quad(at(i, f1, foot), at(i, f1, walk), at(i, 1, walk), at(i, 1, foot), out);
+  }
   // ten tents, each drawn down to a point in its middle; a cabin between the two rows of five. Measured about the middle of the Alma centre's arc
   const q = (d: number, r: number, y: number) => { const a = d * Math.PI / 180, p = own(1536 - Math.cos(a) * r, 613.7 - Math.sin(a) * r); return v3(p[0], y, p[1]); };
   for (const from of [48, 97]) for (let k = 0; k < 5; k++) {

@@ -1,6 +1,16 @@
 from coimbra_remote import ssh_target
 import os,sys,hashlib,subprocess,csv,json,time,base64
 from pathlib import Path
+
+# Video stays local, including when a previous transfer is resumed.
+# Keep sidecar metadata and links in the catalogue.
+video_extensions = set("""
+ .mp4 .m4v .m4s .mov .qt .mkv .webm .avi .divx .wmv .asf .flv .f4v
+ .mpg .mpeg .mpe .mpv .m1v .m2v .m2p .vob .ogv .ogm .3gp .3g2 .3gpp
+ .ts .mts .m2ts .m2t .mxf .dv .dif .rm .rmvb .h264 .264 .h265 .265
+ .hevc .av1 .y4m .mjpg .mjpeg .mng .mod .tod .amv .vro .m3u8 .mpd
+""".split())
+
 receiver=r"""
 import os,sys,hashlib,json,shutil
 from pathlib import Path
@@ -57,9 +67,9 @@ with open('verified.jsonl','a',buffering=1) as log:
 print('Verified',len(done),shutil.disk_usage('.').free,flush=True)
 """
 os.chdir(Path(__file__).resolve().parents[1])
-aliases={r['alias']:(r['target'],r['sha256_or_quality']) for r in csv.DictReader(open('sites/catalog/homeserver-links.tsv',encoding='utf8'),delimiter='\t')}
+with open('sites/catalog/homeserver-links.tsv',encoding='utf8') as links_file:
+ aliases={r['alias']:(r['target'],r['sha256_or_quality']) for r in csv.DictReader(links_file,delimiter='\t')}
 files={}
-os.chdir(Path(__file__).resolve().parents[1])
 resume = sys.argv[3] if len(sys.argv)==4 and sys.argv[1:3]==['--library-only','--resume-from'] else None
 if not resume and sys.argv[1:] not in ([], ['--library-only']):
  raise SystemExit('Usage: coimbra-sync.py [--library-only [--resume-from PATH]]')
@@ -71,6 +81,10 @@ for root in roots:
   for name in sorted(names):
    if name.startswith('.') or name.endswith(('.part','.pyc','.tmp')):continue
    p=Path(d)/name
+   if p.suffix.lower() in video_extensions:
+    if p.as_posix()==resume:
+     raise SystemExit('Video stays local. Resume from a non-video file or use --library-only.')
+    continue
    assert not p.is_symlink()
    files[p.as_posix()]=p.stat().st_size
 print('Files',len(files),'GB',sum(files.values())/1e9,flush=True)

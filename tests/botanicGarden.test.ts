@@ -5,7 +5,7 @@ import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import type { Monument } from '../lib/town/city.ts';
 import { GARDEN as BEDS } from '../lib/town/monuments/botanicGarden.ts';
 import { BENTO_CHAPEL_KINDS } from '../lib/town/monuments/bentoChapel.ts';
-import { CORNERS, DECKS, GARDEN_BOX, POOL, across, gardenLevel, on, place, standing } from '../lib/town/monuments/gardenPlan.ts';
+import { CORNERS, DECKS, GARDEN_BOX, NORTH_FLIGHTS, NORTH_UP, POOL, across, gardenLevel, on, place, standing } from '../lib/town/monuments/gardenPlan.ts';
 import { sown, type Green } from '../lib/town/greens.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { Solids } from '../lib/town/solids.ts';
@@ -30,6 +30,21 @@ function drawn(m: Monument, year: number, detail: 0 | 1 | 2) {
   for (const g of parts.values()) { const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const [x, z] = to(p.getX(i), p.getZ(i)); all.push(x, p.getY(i) + floor, z); } }
   return { all, names: [...parts.keys()] };
 }
+
+test('the north walk follows each tread across both flights and meets the landings without a jump', () => {
+  const [dx, dz] = NORTH_UP;
+  for (const { foot, low, high, run, half, steps } of NORTH_FLIGHTS) {
+    for (const year of [1873, 1934, 1960, 2026]) for (const u of [0, half - 0.01, 0.01 - half]) {
+      const height = (t: number) => gardenLevel(foot[0] + dx * t - dz * u, foot[1] + dz * t + dx * u, year);
+      assert.equal(height(-0.01), low);
+      assert.equal(height(run + 0.01), high);
+      for (let i = 0; i < steps; i++) {
+        const t = run * i / steps, before = height(t - 0.001), after = height(t + 0.001);
+        assert.ok(before != null && after != null && Math.abs(after - before - (high - low) / steps) < 1e-6);
+      }
+    }
+  }
+});
 
 test('every part has its own years, and only what stood in a year is drawn in it', () => {
   const w = list(), has = (year: number, id: string, yes = true) => w.ok(ids(year).includes(id) === yes, `${id} ${yes ? 'is wanting' : 'stands'} in ${year}`);

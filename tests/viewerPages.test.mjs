@@ -215,7 +215,8 @@ test('catalogue paginates results, reapplies filters and closes its search worke
       worker = this;
     }
     postMessage(request) {
-      this.onmessage({ data: search(request) });
+      // answers as search.worker.ts does: with the number of the request and where its rows begin
+      this.onmessage({ data: { ...search(request), revision: request.revision, offset: request.offset ?? 0 } });
     }
     terminate() {
       terminate();

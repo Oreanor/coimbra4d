@@ -19,7 +19,7 @@
 .sheet select { flex: 1 1 260px; }
 .sheet button { cursor: pointer; }
 .sheet button:hover { color: white; background: #234e44; }
-.sheet article { border-top: 1px solid #c7c9bc; padding: 20px 0; overflow-wrap: anywhere; }
+.sheet article { border-top: 1px solid #c7c9bc; padding: 20px 0; overflow-wrap: anywhere; content-visibility: auto; contain-intrinsic-block-size: auto 150px; }
 .sheet h2 { font: 500 23px/1.25 Georgia, serif; margin: 6px 0; }
 .sheet small { color: #855034; font-size: 14px; }
 .sheet details { margin-top: 8px; }

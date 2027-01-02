@@ -535,9 +535,12 @@ export class PlantField {
     }
   }
 
-  dispose() {
+  stopLoading() {
     this.gone = true;
     this.leaving.abort();
+  }
+  dispose() {
+    this.stopLoading();
     for (const flock of [this.drawn, this.casting]) if (flock) { (flock.meshes[0].material as THREE.Material).dispose(); flock.dispose(); }
     this.table?.dispose();
     if (this.sheet) leavesDone(this.sheet);
@@ -570,6 +573,8 @@ class ShadeMap {
   drawn = false;
   /** when it was drawn, or last mended */
   drawnAt = -Infinity;
+  /** A change without bounds invalidates this map even if its replacement is abandoned. */
+  dirty = false;
   /** its pieces, a bit each, over which something has changed since they were drawn; and those of them that are being drawn again */
   stale = 0;
   mending = 0;
@@ -602,6 +607,8 @@ export function depthFor(half: number, up: number, ground: number) {
 const WIDER = 1.3;
 /** the shadows are shown so far round the eye, of the map's half; and the map is made anew once the eye is so far from its middle */
 const SHOWN = 0.8, STRAY = 0.17;
+/** Most pieces per visible frame while the current maps still cover the eye. */
+const FRAME_PIECES = 4;
 /**
  * … and its middle is laid so far ahead of an eye on its way, of its half, but no more than two seconds' way: the eye then has that much more to go on it.
  * Less than STRAY, or the ring of shadows would be narrower at first, and an eye that stops would have the map drawn once more.
@@ -639,20 +646,36 @@ function onlyDepth(renderer: THREE.WebGLRenderer, target: THREE.WebGLRenderTarge
   renderer.setRenderTarget(bound);
 }
 
+/** Ground under the final camera position in scene metres, and its height above that ground. */
+type Arrival = { center: THREE.Vector3; height: number };
+
 /** A sharp map round the eye, or a wide one: the one shown, and the one being drawn piece by piece to follow it. */
 class Cascade {
   readonly kind: Kind;
   readonly maps: [ShadeMap, ShadeMap];
+  /** Progress on the spare map survives an urgent draw of the other cascade. */
+  nextPiece = 0;
+  /** While the final map can serve the entire current view too. */
+  landing?: THREE.Vector3;
   /** how wide by the height of the eye: `half` × WIDER^step */
   step = 0;
   /** how far the shadows are shown, m */
   shown = 0;
-  dirty = false;
   constructor(kind: Kind) { this.kind = kind; this.maps = [new ShadeMap(kind), new ShadeMap(kind)]; }
   get half() { return Math.min(this.kind.most, this.kind.half * WIDER ** this.step); }
-  rise(height: number) {
+  private stepAt(height: number) {
     const { half, rise, most } = this.kind, want = Math.log(Math.min(most, Math.max(half, rise * height)) / half) / Math.log(WIDER);
-    if (Math.abs(want - this.step) > 0.65) this.step = Math.round(want);
+    return Math.abs(want - this.step) > 0.65 ? Math.round(want) : this.step;
+  }
+
+  follow(height: number, eye: THREE.Vector3, ground: number, arrival?: Arrival) {
+    this.step = this.stepAt(height);
+    this.landing = undefined;
+    if (!arrival || this.stepAt(arrival.height) !== this.step) return;
+    // STRAY + SHOWN fits inside the usable 97% of a map. The wide map can start
+    // earlier than the sharp one, without shrinking the ring or borrowing another texture.
+    const { center } = arrival;
+    if (Math.hypot(eye.x - center.x, ground - center.y, eye.z - center.z) < STRAY * this.half) this.landing = center;
   }
 }
 
@@ -671,12 +694,14 @@ export class StillShade {
   private readonly near: Cascade;
   private readonly wide: Cascade;
   private readonly reads: number;
-  private work: { cascade: Cascade; piece: number } | null = null;
+  private readonly cascades: readonly Cascade[];
   /** shaders that were not ready when something was to be drawn with them */
   private waiting: { isReady: () => boolean }[] = [];
   private readonly last = new THREE.Vector3(NaN);
   /** the eye's way, m/s */
   private readonly way = new THREE.Vector3();
+  /** Metres per rendered frame. The next map costs frames, even when their duration changes. */
+  private readonly stride = new THREE.Vector3();
   private readonly clip = new THREE.Matrix4();
   private readonly turn = new THREE.Matrix4();
   private clock = 0;
@@ -695,16 +720,15 @@ export class StillShade {
     this.cast = cast;
     const { near, wide, reads } = KINDS[level];
     this.near = new Cascade(near); this.wide = new Cascade(wide); this.reads = reads;
+    this.cascades = [this.near, this.wide];
   }
-
-  private get cascades() { return [this.near, this.wide]; }
 
   /** Something that throws a shadow has come or changed: nobody knows where, or only within `boxes` of the scene; that may wait while the eye flies `patience` metres on, as the next map may well be drawn before. */
   touched(boxes?: readonly THREE.Box3[], patience = 0) {
     for (const cascade of this.cascades) {
-      if (!boxes) cascade.dirty = true;
-      // (the map in work too: some of its pieces may be drawn already)
-      else for (const map of cascade.maps) {
+      // The spare map may already contain some pieces.
+      for (const map of cascade.maps) {
+        if (!boxes) { map.dirty = true; continue; }
         const bits = boxes.reduce((sum, box) => sum | piecesUnder(box, map.matrix, cascade.kind.cut), 0);
         if (bits) { map.stale |= bits; map.by = Math.min(map.by, this.clock + 1000 * patience / Math.max(1, this.way.length())); }
       }
@@ -713,15 +737,17 @@ export class StillShade {
   /** It is time to mend `map` … */
   private ripe(map: ShadeMap, now: number) { return !!map.mending || !!map.stale && now - map.drawnAt > 300 && (now >= map.by || this.way.length() < 1); }
   /** … but it is better drawn anew as a whole. */
-  private worn({ dirty, kind: { cut }, maps: [shown] }: Cascade, now: number) { return dirty && now - shown.drawnAt > 300 || this.ripe(shown, now) && (shown.moved || count(shown.stale | shown.mending) > cut ** 2 / 2); }
+  private worn({ kind: { cut }, maps: [shown] }: Cascade, now: number) { return shown.dirty && now - shown.drawnAt > 300 || this.ripe(shown, now) && (shown.moved || count(shown.stale | shown.mending) > cut ** 2 / 2); }
 
   /** How much `cascade` asks to be drawn anew: from 1 on it is time, the more the sooner. */
   private due(cascade: Cascade, eye: THREE.Vector3, ground: number, sun: THREE.Vector3, now: number) {
-    const [shown] = cascade.maps;
-    if (!shown.drawn) return Infinity;
-    // where the eye will be when the next one is done
-    const soon = cascade.kind.cut ** 2 / 30, x = eye.x + this.way.x * soon - shown.at.x, z = eye.z + this.way.z * soon - shown.at.z, y = (ground - shown.at.y) * 0.7;
-    let due = Math.sqrt(x * x + y * y + z * z) / (STRAY * shown.half);
+    const { maps: [shown], landing } = cascade;
+    if (!shown.drawn || this.lost(shown, eye)) return Infinity;
+    // On approach cover both positions without extrapolating past the end of the flight.
+    const frames = landing ? 0 : cascade.kind.cut ** 2;
+    const x = eye.x + this.stride.x * frames - shown.at.x, z = eye.z + this.stride.z * frames - shown.at.z, y = (ground - shown.at.y) * 0.7;
+    const distance = Math.sqrt(x * x + y * y + z * z);
+    let due = (landing ? Math.max(distance, landing.distanceTo(shown.at)) : distance) / (STRAY * shown.half);
     if (Math.abs(cascade.half - shown.half) > 0.01 || this.worn(cascade, now)) due = Math.max(due, 1);
     const turned = shown.sun.angleTo(sun);
     if (turned > 0.004) due = Math.max(due, 1 + turned * 100);
@@ -729,35 +755,66 @@ export class StillShade {
   }
 
   /** `eye`: in the scene; `ground`: the land's height under it; `sun`: towards it; `strength`: 0 no shadows (by night). */
-  update(renderer: THREE.WebGLRenderer, scene: THREE.Object3D, eye: THREE.Vector3, ground: number, sun: THREE.Vector3, strength: number, now = performance.now()) {
+  update(renderer: THREE.WebGLRenderer, scene: THREE.Object3D, eye: THREE.Vector3, ground: number, sun: THREE.Vector3, strength: number, now = performance.now(), arrival?: Arrival) {
     // (before the eye has its place there is nothing to draw the maps round)
     if (!Number.isFinite(eye.x + eye.y + eye.z + ground)) return;
     const { uShadowParams, uNearParams } = this.uniforms, dt = Math.min(0.1, Math.max(0.001, (now - this.clock) / 1000));
     this.clock = now;
-    // (taken at once: a hundred megabytes more in the middle of a flight are a jerk)
+    if (strength < 0.01) {
+      uShadowParams.value.x = uNearParams.value.x = 0;
+      // The next daylight view may be over different ground or at another scale.
+      // Keep the complete maps, but never finish a partial one from before the gap.
+      for (const cascade of this.cascades) cascade.nextPiece = cascade.shown = 0;
+      this.waiting.length = 0;
+      this.last.x = NaN;
+      this.ready = this.settled = true;
+      return;
+    }
+    // Allocate the full pair before the first daylight draw, not for a night-only map.
     if (!this.roomy) { this.roomy = true; for (const { maps } of this.cascades) for (const { inside } of maps) { const target = inside.ensureTarget(); renderer.initRenderTarget(target); onlyDepth(renderer, target); } }
-    if (strength < 0.01) { uShadowParams.value.x = uNearParams.value.x = 0; this.last.x = NaN; this.ready = this.settled = true; return; }
     // (a leap to another place is no way)
     const gone = this.last.distanceTo(eye);
-    if (gone < 100) this.way.lerp(this.last.subVectors(eye, this.last).divideScalar(dt), 0.25); else this.way.set(0, 0, 0);
+    if (gone < 100) {
+      const step = this.last.subVectors(eye, this.last);
+      this.stride.lerp(step, 0.25);
+      this.way.lerp(step.divideScalar(dt), 0.25);
+    } else {
+      this.stride.set(0, 0, 0);
+      this.way.set(0, 0, 0);
+    }
     this.last.copy(eye);
     // (an eye that rushes by close to the ground makes out no more than one higher up, and would outrun a small map)
     const height = Math.max(eye.y - ground, this.way.length() * RUSH);
-    for (const cascade of this.cascades) cascade.rise(height);
+    for (const cascade of this.cascades) {
+      cascade.follow(height, eye, ground, this.unseen ? undefined : arrival);
+      if (cascade.nextPiece) {
+        const next = cascade.maps[1];
+        // Keep useful intermediate work. Skip a map that would immediately need replacing.
+        const missesLanding = cascade.landing && (next.half !== cascade.half || cascade.landing.distanceTo(next.at) >= STRAY * next.half);
+        if (this.lost(next, eye) || missesLanding) cascade.nextPiece = 0;
+      }
+    }
 
-    if (this.waiting.length && this.waiting.every((program) => program.isReady())) { this.waiting = []; if (this.work) this.work.piece = 0; }
+    if (this.waiting.length && this.waiting.every((program) => program.isReady())) this.waiting = [];
     this.settled = false;
     if (!this.waiting.length) {
       // a frame's share of the work, more of it when the eye outruns it, and all at once where it has leapt out of the map
-      for (let done = 0; done < 64; done++) {
-        const dues = this.cascades.map((cascade) => this.due(cascade, eye, ground, sun, now)), most = Math.max(...dues);
-        if (!this.work) {
-          if (most < 1) { if (!done) this.settled = !this.mend(renderer, scene, now); break; }
-          this.work = { cascade: this.cascades[dues.indexOf(most)], piece: 0 };
+      for (let done = 0; done < 64;) {
+        const near = this.due(this.near, eye, ground, sun, now), wide = this.due(this.wide, eye, ground, sun, now);
+        const most = Math.max(near, wide), urgent = most === Infinity;
+        const pending = this.near.nextPiece ? this.near : this.wide.nextPiece ? this.wide : null;
+        if (most < 1 && !pending) { if (!done) this.settled = !this.mend(renderer, scene, now); break; }
+        if (this.unseen ? done >= 2 : !urgent && done >= Math.min(FRAME_PIECES, Math.floor(most) || 1)) break;
+        let cascade = near >= wide ? this.near : this.wide;
+        if (pending && !urgent && pending !== cascade) {
+          // Finish the other map first unless even at full pace this one needs to start now.
+          const frames = Math.ceil((cascade.kind.cut ** 2 - cascade.nextPiece) / FRAME_PIECES);
+          const atRisk = cascade.landing ? this.lost(cascade.maps[0], cascade.landing) : this.lost(cascade.maps[0], eye, frames);
+          if (this.unseen || !atRisk) cascade = pending;
         }
-        const lost = !this.unseen && this.cascades.some((cascade) => !cascade.maps[0].drawn || this.room(cascade, eye) < cascade.maps[0].half * 0.2);
-        if (!lost && done >= (this.unseen ? 2 : Math.min(4, Math.floor(most) || 1))) break;
-        this.piece(renderer, scene, eye, ground, sun, now);
+        // After a leap every remaining piece of the lost map is due in this frame anyway.
+        const join = urgent && !this.unseen && cascade.maps[0].drawn;
+        done += this.piece(renderer, scene, cascade, eye, ground, sun, now, join);
         if (this.waiting.length) break;
       }
     }
@@ -765,28 +822,44 @@ export class StillShade {
   }
 
   /** How far round the eye the map in use reaches. */
-  private room({ maps: [shown] }: Cascade, eye: THREE.Vector3) { return 0.97 * shown.half - Math.hypot(eye.x - shown.at.x, eye.z - shown.at.z); }
+  private room(map: ShadeMap, eye: THREE.Vector3, frames = 0) {
+    return 0.97 * map.half - Math.hypot(eye.x - map.at.x + frames * this.stride.x, eye.z - map.at.z + frames * this.stride.z);
+  }
+  private lost(map: ShadeMap, eye: THREE.Vector3, frames = 0) { return this.room(map, eye, frames) < map.half * 0.2; }
 
-  /** One piece of the map in work; the last one puts it in use. */
-  private piece(renderer: THREE.WebGLRenderer, scene: THREE.Object3D, eye: THREE.Vector3, ground: number, sun: THREE.Vector3, now: number) {
-    const work = this.work!, { cascade } = work, [, next] = cascade.maps, { size, cut, bits } = cascade.kind, { inside } = next;
-    if (!work.piece) {
-      const half = next.half = cascade.half, ahead = this.way.length() * cut ** 2 / 30 + Math.min(LEAD * half, this.way.length() * 2);
-      next.at.set(eye.x, ground, eye.z);
-      if (ahead > 0.5) next.at.addScaledVector(this.way, Math.min(ahead, 0.3 * half) / this.way.length()).setY(ground);
+  /** Draw the next rectangle. Only a complete map can replace the one in use. */
+  private piece(renderer: THREE.WebGLRenderer, scene: THREE.Object3D, cascade: Cascade, eye: THREE.Vector3, ground: number, sun: THREE.Vector3, now: number, join: boolean) {
+    const [, next] = cascade.maps, { size, cut, bits } = cascade.kind, { inside } = next;
+    if (!cascade.nextPiece) {
+      const half = next.half = cascade.half, speed = this.way.length();
+      if (cascade.landing) next.at.copy(cascade.landing);
+      else {
+        next.at.copy(this.stride).multiplyScalar(cut ** 2 - 1);
+        if (speed > 0) next.at.addScaledVector(this.way, Math.min(2, LEAD * half / speed));
+        next.at.clampLength(0, 0.3 * half).add(eye).setY(ground);
+      }
       next.sun.copy(sun).normalize();
-      next.shadow.setLook({ size, bits, half, steps: 0, ...depthFor(half, next.sun.y, ground) }, 4);
+      next.shadow.setLook({ size, bits, half, steps: 0, ...depthFor(half, next.sun.y, next.at.y) }, 4);
       inside.center.copy(next.at); inside.sun.copy(next.sun);
       inside.aim();
       next.matrix.copy(next.own.uShadowMatrix.value);
       next.texel = next.own.uShadowParams.value.y;
-      cascade.dirty = next.moved = false; next.stale = next.mending = 0; next.by = Infinity;
+      next.dirty = next.moved = false; next.stale = next.mending = 0; next.by = Infinity;
+      next.drawnAt = now;
     }
-    if (!this.draw(renderer, scene, cascade, next, work.piece)) { work.piece = 0; return; }
-    if (++work.piece < cut ** 2) return;
-    next.drawn = true; next.drawnAt = now;
+    // Retry an incomplete rectangle after shader linking, keeping everything drawn before it.
+    const amount = this.draw(renderer, scene, cascade, next, cascade.nextPiece, join);
+    cascade.nextPiece += amount;
+    if (cascade.nextPiece < cut ** 2) return amount;
+    cascade.nextPiece = 0;
+    next.drawn = true;
+    // Changes to the first pieces have already waited while the rest were drawn.
+    if (!next.stale && !next.dirty) next.drawnAt = now;
     cascade.maps.reverse();
-    this.work = null;
+    // After leaving the old coverage there is no useful old radius to ease from.
+    // show() takes the entire safe radius of the newly completed map immediately.
+    if (join) cascade.shown = 0;
+    return amount;
   }
 
   /** One piece of a map in use drawn again where it is, if something over it has changed; false if there is none. */
@@ -804,27 +877,32 @@ export class StillShade {
     return false;
   }
 
-  /** The `n`th piece of `map`, as its light looks now. False: a shader was not ready, and something may be missing. */
-  private draw(renderer: THREE.WebGLRenderer, scene: THREE.Object3D, { kind: { size, cut } }: Cascade, map: ShadeMap, n: number) {
-    // the light sees the whole square as ever; only this piece of it is wiped and drawn, with what stands over it
+  /** Number of consecutive pieces drawn, zero if a shader was not ready. */
+  private draw(renderer: THREE.WebGLRenderer, scene: THREE.Object3D, { kind: { size, cut } }: Cascade, map: ShadeMap, n: number, join = false) {
     const { inside } = map, target = inside.ensureTarget(), { camera } = inside, i = n % cut, j = Math.floor(n / cut), side = 2 * map.half / cut, left = i * side - map.half, low = j * side - map.half;
-    this.clip.multiplyMatrices(this.turn.makeOrthographic(left, left + side, low + side, low, camera.near, camera.far), camera.matrixWorldInverse);
+    // At most two rectangles: the tail of a started row, then all the full rows left.
+    // The light frustum, scissor and stale bits must cover the same rectangle.
+    const fullRows = join && i === 0;
+    const amount = join ? (fullRows ? (cut - j) * cut : cut - i) : 1;
+    const right = join ? map.half : left + side, top = fullRows ? map.half : low + side;
+    this.clip.multiplyMatrices(this.turn.makeOrthographic(left, right, top, low, camera.near, camera.far), camera.matrixWorldInverse);
     inside.frustum.setFromProjectionMatrix(this.clip);
     this.cast(this.clip, map.texel < 0.1 ? 1 : map.texel < 0.36 ? 2 : 3, camera);
     target.scissorTest = true;
-    target.scissor.set(Math.floor(i * size / cut), Math.floor(j * size / cut), Math.ceil(size / cut), Math.ceil(size / cut));
+    const x = Math.floor(i * size / cut), y = Math.floor(j * size / cut), pixels = Math.ceil(size / cut);
+    target.scissor.set(x, y, join ? size - x : pixels, fullRows ? size - y : pixels);
     inside.draw(renderer, scene);
-    this.pieces++;
-    if (inside.waiting.length) { this.waiting = inside.waiting.slice(); return false; }
-    map.stale &= ~(1 << n);
-    return true;
+    this.pieces += amount;
+    if (inside.waiting.length) { this.waiting = inside.waiting.slice(); return 0; }
+    map.stale &= ~(((1 << amount) - 1) << n);
+    return amount;
   }
 
   private show(eye: THREE.Vector3, strength: number, dt: number) {
     const { near, wide, uniforms: u } = this;
     this.ready ||= this.cascades.every(({ maps: [shown] }) => shown.drawn);
     for (const cascade of this.cascades) {
-      const most = SHOWN * cascade.maps[0].half, room = cascade.maps[0].drawn ? Math.max(0, Math.min(most, this.room(cascade, eye))) : 0;
+      const most = SHOWN * cascade.maps[0].half, room = cascade.maps[0].drawn ? Math.max(0, Math.min(most, this.room(cascade.maps[0], eye))) : 0;
       // (drawn in at once where the map ends, let out again little by little)
       cascade.shown = Math.min(room, cascade.shown ? cascade.shown + most * dt : room);
     }
@@ -848,12 +926,13 @@ export class StillShade {
     const k = was[2] / metresPer01, dx = (x01 - was[0]) * was[2], dz = (y01 - was[1]) * was[2], to = new THREE.Matrix4().makeScale(k, 1, k).setPosition(dx, 0, dz), here = (p: THREE.Vector3) => p.set((p.x - dx) / k, p.y, (p.z - dz) / k);
     for (const { maps } of this.cascades) for (const map of maps) { map.matrix.multiply(to); here(map.at); map.moved = true; }
     here(this.last);
-    if (this.work) this.work.piece = 0;
+    for (const cascade of this.cascades) cascade.nextPiece = 0;
   }
 
   /** The graphics card has lost everything. */
   forget() {
-    this.work = null; this.waiting = []; this.ready = this.roomy = false;
+    this.waiting = []; this.ready = this.roomy = false;
+    for (const cascade of this.cascades) cascade.nextPiece = 0;
     for (const { maps } of this.cascades) for (const map of maps) { map.drawn = false; map.shadow.resetContext(); }
   }
 

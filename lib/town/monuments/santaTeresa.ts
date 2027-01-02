@@ -222,9 +222,13 @@ export const santaTeresa: Builder = (kit, _it, ground, detail, year) => {
   };
   const two = (half: number, n: number): Rows => [row(half, n, 2.4, 4.2), row(half, n, 6.7, 8.5)];
   // north of the cloister a lean-to against the church, round the other sides the cells
-  walls(kit, ground, [-9.7, -20.8, 8, -12.8], 9.2, { s: [] }, detail); leanTo(kit, [-9.7, -20.8, 8, -12.8], 'b', 9.2, 12.5, detail, { ends: false, over: 0.3 });
+  walls(kit, ground, [-9.7, -20.8, 8, -12.8], 9.2, { s: [] }, detail); leanTo(kit, [-9.7, -20.8, 8, -12.8], 'b', 9.2, 12.5, detail, { over: 0.3 });
   range([EAST, -44.6, -9.7, -12.8], 9.5, 11.5, 'z', ['open', 'open'], { e: [row(15.9, 8, 6.7, 8.5)], w: [] });
   range([EAST, -49.8, 8, -37.2], 9.6, 12.7, 'x', ['open', 'open'], { s: two(13.65, 8), n: [] });
+  // The adjoining roofs are lower. Close the exposed end flush with the junction, without extending the tiles.
+  kit.material = 'white';
+  facade(kit, EAST, -43.5, -1, 0).panel(-6.3, 6.3, 9.5, 9.6, 0);
+  kit.tri(v3(EAST, 9.6, -49.8), v3(EAST, 9.6, -37.2), v3(EAST, 12.7, -43.5), v3(-1, 0, 0));
   range([8, -40.3, WEST, -12.8], 9.5, 13.1, 'z', ['open', 'open'], { w: two(13.75, 8), e: [] });
   range([-26, -54.8, -13, -43.8], 9.5, 12.2, 'x', ['hip', 'hip'], { n: [], s: two(6.5, 4), e: two(5.5, 3), w: [] });
   const three = (half: number, n: number): Rows => [row(half, n, 2.4, 4.2), row(half, n, 6.7, 8.5, 1.1), row(half, n, 10.2, 12, 1.1)];

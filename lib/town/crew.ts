@@ -2,16 +2,17 @@ import type { Relief } from './relief.ts';
 import type { Plot } from './plots.ts';
 import { RoadPlan } from './roadPlan.ts';
 import type { Built } from './squares.ts';
+import type { Town } from './city.ts';
 import type { Yards } from './yards.ts';
 
 // Each worker builds one square at a time. While the page is starting up it
 // can also hold one more job, so a busy main thread needn't stall the worker.
 
-export type ToWorker = { town: Uint8Array } | { yards: 'wanted' } | { land: Relief } | { far: 'done' }
+export type ToWorker = { town: Uint8Array } | { snapshot: true } | { yards: 'wanted' } | { land: Relief; plots?: ReadonlyMap<string, Plot> } | { far: 'done' }
   | { peer: number; port: MessagePort }
   | { send: string; to: number; lines: number[]; job: number }
   | { build: string; roads?: { job: number; lines: number[]; order: number[]; wait: number } };
-export type FromWorker = { key: string; built: Built; troubles: string[] } | { waiting: string } | { yards: Yards } | { failed: string };
+export type FromWorker = { key: string; built: Built; troubles: string[] } | { snapshot: Town } | { waiting: string } | { yards: Yards } | { failed: string };
 export type Hand = { readonly n: number; busy: boolean; pending: number };
 
 /** How many: the page, the card's own process and whatever else the machine is at keep two cores and more to themselves. */
@@ -32,6 +33,14 @@ export class Crew {
   /** … and why, if that was before anybody asked */
   failed: string | null = null;
   private workers: Worker[] = [];
+  private awaiting?: { done: (data: Town) => void; fail: (why: unknown) => void };
+  snapshot() {
+    return new Promise<Town>((done, fail) => {
+      if (!this.workers.length) { fail(this.failed); return; }
+      this.awaiting = { done, fail };
+      this.tell(0, { snapshot: true });
+    });
+  }
   private roads?: RoadPlan;
   private job = 0;
   private charted: { done: (yards: Yards) => void; fail: (why: string) => void } | null = null;
@@ -48,6 +57,7 @@ export class Crew {
         const occupied = () => hand.pending > waiting.size || hand.pending >= 2 * hands;
         worker.onmessage = ({ data }: MessageEvent<FromWorker>) => {
           if ('failed' in data) this.fail(data.failed);
+          else if ('snapshot' in data) { this.awaiting?.done(data.snapshot); this.awaiting = undefined; }
           else if ('yards' in data) this.charted?.done(data.yards);
           else if ('waiting' in data) {
             waiting.add(data.waiting);
@@ -81,7 +91,7 @@ export class Crew {
           this.workers[j].postMessage({ peer: i, port: port2 } satisfies ToWorker, [port2]);
         }
       }
-      this.workers.forEach((_, n) => this.tell(n, { land: relief }));
+      this.workers.forEach((_, n) => this.tell(n, { land: relief, plots }));
     } catch (error) { this.fail(String(error)); }
   }
   build(hand: Hand, key: string) {
@@ -103,5 +113,10 @@ export class Crew {
   }
 
   /** Nothing is heard of them after this. */
-  end() { for (const worker of this.workers) { worker.onmessage = worker.onerror = worker.onmessageerror = null; worker.terminate(); } this.workers = []; this.hands.length = 0; this.roads = undefined; }
+  end() {
+    this.awaiting?.fail(this.failed ?? 'town closed'); this.awaiting = undefined;
+    this.charted?.fail(this.failed ?? 'town closed'); this.charted = null;
+    for (const worker of this.workers) { worker.onmessage = worker.onerror = worker.onmessageerror = null; worker.terminate(); }
+    this.workers = []; this.hands.length = 0; this.roads = undefined;
+  }
 }

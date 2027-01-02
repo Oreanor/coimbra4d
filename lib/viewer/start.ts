@@ -47,7 +47,7 @@ function fromUrl(params: URLSearchParams): CameraState {
 }
 
 export function startPoint(params: URLSearchParams) {
-  const year = params.get('year');
+  const year = params.get('year') || CITY.presentEpoch;
   return Math.max(
     0,
     SNAPSHOTS.findIndex((it) => it.id === year || String(it.year) === year),

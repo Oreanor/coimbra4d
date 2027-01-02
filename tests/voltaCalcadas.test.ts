@@ -23,6 +23,26 @@ test('the row of Rua da Volta das Calçadas has a door between windows in each h
   }
 });
 
+test('the south end of the garage row has two closed gates under a landing and a sliding window', () => {
+  const h = house(13889, 60.07), kit = new MeshKit();
+  const [lower, upper] = openings(kit, h, 2026)[0].floors;
+  assert.equal(lower.length, 0);
+  assert.deepEqual(upper.map(o => o.pane), ['door', 'casement']);
+  assert.deepEqual(upper[1].grid, [2, 1]);
+  assert.ok(upper[0].u < 0 && upper[1].u > 0);
+  const mesh = new MeshKit();
+  buildHouse(mesh, h, 2026, 0);
+  const gates = mesh.finish().get('doorGreen')!.getAttribute('position'), [a, b] = h.outline!;
+  const extents = [[Infinity, -Infinity], [Infinity, -Infinity]];
+  for (let i = 0; i < gates.count; i++) {
+    const u = ((gates.getX(i) - a[0]) * (b[0] - a[0]) + (gates.getZ(i) - a[1]) * (b[1] - a[1])) / h.w;
+    const side = extents[Number(u > 3)];
+    side[0] = Math.min(side[0], u); side[1] = Math.max(side[1], u);
+  }
+  assert.ok(extents.every(([a, b]) => b - a > 2));
+  assert.ok(extents[1][0] - extents[0][1] > .6);
+});
+
 test('the large houses keep every opening seen on their fronts', () => {
   const count = (no: number) => walls(no, FLOORS[no])[0].floors.map((f) => f.length);
   assert.deepEqual(count(2111), [6, 5]);

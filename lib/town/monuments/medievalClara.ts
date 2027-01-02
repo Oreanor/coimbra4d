@@ -63,7 +63,8 @@ export const santaClaraVelhaCloister: Builder = (own, it, land, detail, year) =>
     return;
   }
   const { kit, ground } = within('santaClaraVelhaCloister', own, it, land), up = highest(ground, GARTH), floor = Math.max(0, Math.min(up, 1.6)), foot = Math.min(-1, under(ground, [10, -64, SOUTH, 9])), high = year >= 1612 ? 2.4 : 0, Y = floor + 4.6 + high;
-  cloister(kit, GARTH, detail, { bays: [15, 18], walk: w, floor, arch: 'pointed', top: 4.6, roofTop: high ? 5.9 : 6.2, upper: high, stone: 'stoneOld', well: false });
+  const roofTop = high ? 5.9 : 6.2, walkRidge = floor + roofTop + high;
+  cloister(kit, GARTH, detail, { bays: [15, 18], walk: w, floor, arch: 'pointed', top: 4.6, roofTop, upper: high, stone: 'stoneOld', well: false });
   // the nuns' way from the choir, under the round light (Macedo, fig. 38)
   if (detail < 2) { const f = facade(kit, x0 - w + 0.02, -24.75, 1, 0), o = hole(0, 2, floor + 0.12, floor + 4.1, 1.4); kit.material = 'door'; f.fill(o, 0.02, 8); hood(f, o, 0.42, 0.14, detail, 'stone', true); }
   // broad props between the arches, five on a side
@@ -79,7 +80,17 @@ export const santaClaraVelhaCloister: Builder = (own, it, land, detail, year) =>
   wing(kit, [HALF + 1.5, W0, SOUTH, W0 + 8.8], floor + 8.4, floor + 11.2, ground, detail, { ...o, rows: [[1.5, 2.5, 0.28], [5.6, 6.8, 0.3]], bay: 1.9, long: 'x', ends: ['gable', 'hip'] });
   wing(kit, [S0, E0, SOUTH, W0], floor + 7.9, floor + 11.2, ground, detail, { ...o, long: 'z', ends: ['open', 'open'], faces: 'rl', reach: 4 });
   // the walk along the church has its own back wall
-  kit.material = 'stoneOld'; const [a, b] = [E0, W0], f = facade(kit, HALF + 0.9, (a + b) / 2, -1, 0); f.panel(-(b - a) / 2, (b - a) / 2, foot, Y + 1.6, 0); kit.material = 'tile'; flat(kit, [HALF + 0.9, a, x0 - w, b], Y + 1.6);
+  const back = HALF + 0.9, mid = (E0 + W0) / 2, half = (W0 - E0) / 2;
+  kit.material = 'tile'; flat(kit, [back, E0, x0 - w, W0], Y + 1.6);
+  kit.material = 'stoneOld';
+  facade(kit, back, mid, -1, 0).panel(-half, half, foot, Y + 1.6, 0);
+  // The west wing starts 60 cm beyond the back wall. Close only this exposed end.
+  facade(kit, back, W0, 0, 1).panel(0, HALF + 1.5 - back, foot, Y + 1.6, 0);
+  if (high) {
+    // The raised walk lies below the church-side cap but above the chapter house eaves.
+    facade(kit, x0 - w, mid, 1, 0).panel(-half, half, walkRidge, Y + 1.6, 0);
+    facade(kit, S0, mid, 1, 0).panel(-half, half, floor + 7.9, walkRidge, 0);
+  }
 };
 /**
  * The second, smaller cloister to the south: of it only a run of 13 m of the north arcade and its corner were dug (the same survey, no. 9). Its other sides are by the

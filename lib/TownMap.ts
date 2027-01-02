@@ -20,8 +20,8 @@ import { groundOn, reliefOf, type LandTile, type Relief } from './town/relief.ts
 import { GRID } from './maps/format.ts';
 import { readRelief } from './maps/reader.ts';
 import type { TownView as Town } from './town/TownView.ts';
-import { unpack } from './town/unpack.ts';
 import type { deckOf } from './town/ways.ts';
+import type { lightsFor } from './town/lamps.ts';
 
 // The land with its town on it: the houses, walls and streets of one year (public/<snapshot>/town.json.gz) come up once the land is there,
 // for they stand on it.
@@ -59,7 +59,7 @@ export class TownMap extends PlaceMap {
   /** the ground between the houses is known */
   private charted = false;
   private firstView = false;
-  override get loadSteps() { return super.loadSteps + Number(!!this.data) + Number(this.charted); }
+  override get loadSteps() { return super.loadSteps + Number(!!this.data) + Number(this.charted) + (this.town?.loadSteps ?? 0); }
   override get building() {
     return super.building || !!(this.crew && ((!this.charted && this.data) || this.crew.hands.some(hand => hand.busy)));
   }
@@ -68,13 +68,23 @@ export class TownMap extends PlaceMap {
   private crew: Crew | null = null;
   private savedGround: Relief | null = null;
   private deckOf: typeof deckOf | null = null;
+  private liveLights?: typeof lightsFor;
   /** the roadways of the bridges, for whoever goes over them */
   private decks: ((x: number, z: number) => number | null)[] = [];
   private bridges: typeof this.decks = [];
   private readonly wantsTown: boolean;
   private readonly matrix = new THREE.Matrix4();
   private over = false;
-  private last = 0;
+  private last = -Infinity;
+  /** A progress poll and the scene pass can occur in the same animation frame. */
+  private advanceTown(budget: number) {
+    const town = this.town;
+    if (!town?.due) return;
+    const tick = Number(document.timeline.currentTime ?? performance.now());
+    if (this.last === tick) return;
+    this.last = tick;
+    if (town.step(budget)) this.rebuilt(town.fresh);
+  }
   private readonly was = new THREE.Matrix4();
 
   constructor(options: PlaceOptions & { town?: string; reliefUrl?: string }) {
@@ -101,7 +111,7 @@ export class TownMap extends PlaceMap {
       const still = this.was.equals(clip);
       this.was.copy(clip);
       if (!this.town.ready) return;
-      if (this.town.due && this.town.step(still ? RESTING : MOVING)) this.rebuilt(this.town.fresh);
+      this.advanceTown(still ? RESTING : MOVING);
       if (this.town.due || this.town.flowing(clip)) this.triggerRepaint();
     };
     this.on('webglcontextlost', () => this.town?.lost());
@@ -123,18 +133,23 @@ export class TownMap extends PlaceMap {
         if (!response.ok) throw new Error(`town: ${response.status}`);
         const packed = new Uint8Array(await response.arrayBuffer());
         if (this.over) throw new Error('town: not wanted any more');
+        this.backup = () => {
+          if (!this.crew || this.crew.failed != null) this.crew = new Crew(packed, 1);
+          return this.crew;
+        };
+        const unpackLocally = async () => {
+          this.leaving.signal.throwIfAborted();
+          return (await import('./town/unpack.ts')).unpack(packed);
+        };
         // (the workers start and read it while the land still comes in)
         if (this.reader) {
-          const [data, ground] = await Promise.all([unpack(packed), this.reader.ground]);
+          const [data, ground] = await Promise.all([this.reader.snapshot(packed).catch(unpackLocally), this.reader.ground]);
           this.savedGround = ground;
-          if (!this.over) {
-            if (ground) this.backup = () => this.crew ??= new Crew(packed, 1);
-            else this.crew = new Crew(packed);
-          }
+          if (!this.over && !ground) this.crew = new Crew(packed);
           return data;
         }
         this.crew = new Crew(packed);
-        return unpack(packed);
+        return this.crew.snapshot().catch(unpackLocally);
       };
       const drawing = import('./town/TownView.ts').then(m => m.TownView);
       const [data, drawn, ways] = await Promise.all([file(), drawing, import('./town/ways.ts')]);
@@ -148,12 +163,18 @@ export class TownMap extends PlaceMap {
         this.signs.push({ ...its, top: old.level + 3 });
         this.volumes.push({ ...its, base: old.level - old.height, top: old.level, wide: 60, front: 199.7 });
       }
+      const [solids, lamps] = await Promise.all([
+        Solids.prepare(data, this.leaving.signal),
+        this.savedGround && this.reader?.layout ? undefined : import('./town/lamps.ts'),
+      ]);
+      if (this.over) return;
+      this.solids = solids;
+      this.liveLights = lamps?.lightsFor;
       this.Town = drawn;
       this.deckOf = ways.deckOf;
       this.data = data;
       this.ages = aged(data) ? countAges(data) : null;
       if (data.houseEvidence?.length === data.houses.length) this.trustCounts = countTrust(data.houseEvidence);
-      this.solids = new Solids(data);
       this.triggerRepaint();
       const chart = (await this.reader?.chart) ?? await (this.crew?.yards() ?? Promise.reject(new Error('no workers'))).catch(async () => (await import('./town/yards.ts')).yardsOf(data)).catch((why) => { console.warn('[town] its yards:', why); return null; });
       if (this.over) return;
@@ -268,8 +289,13 @@ export class TownMap extends PlaceMap {
     return { at, base, top: base + 2, wide: 0 };
   }
 
-  /** The land first (nine tenths of it all, a third of that already with the first of its tiles), then the town that stands on it. */
+  /** Polling a displayed map must never run more upload work or dirty its shadows. */
+  override get usable() {
+    return super.usable && (!this.wantsTown || !!this.town?.ready && this.charted && (this.firstView || this.quiet));
+  }
+  /** The land first, then the town that stands on it. */
   override placeShare() {
+    if (this.usable) return 1;
     const land = super.placeShare(), inside = this as unknown as Inside;
     if (!this.wantsTown || this.over) return land;
     if (this.townError) return Math.min(land, 0.99);
@@ -280,7 +306,9 @@ export class TownMap extends PlaceMap {
         const at = toLngLat(x, z), land = this.world.drawnGroundAt(at[0], at[1]) ?? 0;
         return use === 'foundation' ? Math.min(land, this.waterLevelAt(at) ?? Infinity) : land;
       };
-      this.town = new this.Town(this.data, inside.uniforms, heights, { solids: this.solids, level: this.level, crew: this.crew, relief,
+      const lights = this.savedGround && this.reader?.layout
+        ? this.reader.layout.lights : this.liveLights!(this.data, heights, this.solids);
+      this.town = new this.Town(this.data, inside.uniforms, heights, { lights, level: this.level, crew: this.crew, relief,
         reader: this.savedGround ? this.reader : undefined, backup: this.backup,
         failed: error => { this.townError = error; this.triggerRepaint(); },
         prepare: (it) => this.prepareObject(it), upload: (meshes) => this.uploadMeshes(meshes), wake: () => this.triggerRepaint() });
@@ -305,11 +333,8 @@ export class TownMap extends PlaceMap {
       inside.scene.add(this.town.group);
       if (relief) void this.plants.hideBehind(relief, this.data.houses);
     }
-    const now = performance.now();
-    if (this.town && (!this.town.ready || this.savedGround && this.town.due) && now - this.last > 4) {
-      this.town.step(this.quiet ? (this.savedGround ? 8 : BESIDE) : LOADING);
-      this.last = performance.now();
-      if (this.town.ready) inside.shadowTouched();
+    if (this.town && (!this.town.ready || this.savedGround && this.town.due)) {
+      this.advanceTown(this.quiet ? (this.savedGround ? 8 : BESIDE) : LOADING);
       this.triggerRepaint();
     }
     return this.town?.ready && this.charted && (this.firstView || this.quiet)
@@ -321,10 +346,15 @@ export class TownMap extends PlaceMap {
   /** All that is to be seen from here is on the card, what is near the eye and its shadows too. */
   get whole() { return this.shaded && (!this.wantsTown || !!this.town?.ready && !this.town.busy); }
 
-  override remove(stays = false) {
+  override stopLoading() {
     this.over = true;
-    this.town?.dispose();
+    this.town?.stopLoading();
     this.crew?.end();
+    super.stopLoading();
+  }
+  override remove(stays = false) {
+    this.stopLoading();
+    this.town?.dispose();
     super.remove(stays);
   }
 }

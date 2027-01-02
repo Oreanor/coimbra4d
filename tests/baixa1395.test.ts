@@ -10,12 +10,12 @@ import { MeshKit } from '../lib/town/build.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { feira1395 } from '../lib/town/monuments/praca1395.ts';
-import { openings } from '../lib/town/houses.ts';
+import { doorways, openings } from '../lib/town/houses.ts';
 import { toLngLat } from '../lib/town/coordinates.ts';
 import { Solids } from '../lib/town/solids.ts';
 import { plotsOf } from '../lib/town/plots.ts';
 import { stairProfile, streetFloor } from '../lib/town/streetGrade.ts';
-import { streetBand } from '../scripts/town/entrances1500.mjs';
+import { approach, streetBand } from '../scripts/town/entrances1500.mjs';
 import { jewryWalls1395 } from '../scripts/town/baixa1395.mjs';
 import { footprint, sharedArea } from '../scripts/town/plotCheck1500.mjs';
 
@@ -25,6 +25,18 @@ function street(id: string) {
   assert.ok(way, id);
   return way;
 }
+
+test('the Visconde da Luz threshold follows the 1395 entrance across the slope', async () => {
+  const h = town.houses.find(o => o.seed === 268374679);
+  assert.ok(h);
+  const ground = await groundOf('public/y1395/dem/14', 1100), drawn = drawnGround(ground);
+  const doors = doorways(new MeshKit(), h, 1395, ground).filter(d => d.front && d.steps);
+  assert.equal(doors.length, 1);
+  const d = doors[0];
+  assert.equal(h.floor, Math.round((drawn(d.x, d.z) + .12) * 100) / 100);
+  for (const u of [-.4, 0, .4]) assert.ok(d.y > drawn(d.x - d.out[1] * u, d.z + d.out[0] * u));
+  assert.ok(approach(town, ground)(h, h, 'rua-visconde-da-luz-1210', 0).trace?.full);
+});
 
 function meanWidth(s: Street) {
   const path = courseOf(s), room = roomOf(s);

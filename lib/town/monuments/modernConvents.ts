@@ -289,7 +289,21 @@ export const vitoriaChapel: Builder = (kit, it, ground, detail) => {
   const [w, d, h] = it.size, H = w / 2, T = detail === 2, eaves = h * 0.68, long = d * 0.62, c = H * 0.74, low = eaves * 0.74, f = facade(kit, 0, 0, 0, 1);
   wing(kit, { box: [-H, -long, H, -0.3], eaves, rise: h * 0.2, along: 'z', roof: 'gable', skin: WHITE, faces: { f: [], l: [window(eaves * 0.5, 1.4, 0.6, { bars: [2, 2] })], r: [], b: [] }, step: 4, quoins: 0.5 }, ground, detail);
   wing(kit, { box: [-c, -d, c, -long], eaves: low, rise: h * 0.15, along: 'z', skin: WHITE, faces: { l: [], r: [], b: [] }, hide: 'f' }, ground, detail);
-  kit.material = 'white'; f.panel(-H, H, Math.min(ground(-H, 0), ground(H, 0), 0) - 1, eaves, 0); shaped(f, 0, [[H, eaves], [H, eaves + 0.5], [H * 0.72, eaves + 0.7], [H * 0.56, eaves + h * 0.17], [H * 0.3, eaves + h * 0.27], [0, eaves + h * 0.3]], -0.5, 0, true);
+  const foot = Math.min(ground(-H, 0), ground(H, 0), 0) - 1;
+  kit.material = 'white'; f.panel(-H, H, foot, eaves, 0);
+  // Return the front to the nave. At close range wing() already draws the ends of
+  // the 6 cm quoins and the projecting cornice, so stop at those stones.
+  kit.material = WHITE.trim;
+  for (const s of [-1, 1]) {
+    const side = facade(kit, s * H, 0, s, 0);
+    const join = (depth: number, bottom: number, top: number) => side.panel(Math.min(0, s * depth), Math.max(0, s * depth), bottom, top, 0);
+    if (detail === 0) {
+      join(0.3 - 0.06, foot, eaves - 0.42);
+      join(0.3 - 0.45 * 0.55, eaves - 0.42, eaves);
+    } else join(0.3, foot, eaves);
+  }
+  kit.material = 'white';
+  shaped(f, 0, [[H, eaves], [H, eaves + 0.5], [H * 0.72, eaves + 0.7], [H * 0.56, eaves + h * 0.17], [H * 0.3, eaves + h * 0.27], [0, eaves + h * 0.3]], -0.5, 0, true);
   if (T) return;
   kit.material = 'stone'; for (const s of [-1, 1]) f.block(s * H - (s > 0 ? 0.55 : 0), s * H + (s > 0 ? 0 : 0.55), 0, eaves, 0, 0.12); f.block(-H - 0.1, H + 0.1, eaves - 0.15, eaves + 0.25, 0, 0.3);
   portal(f, { half: 0.75, top: 2.5, beam: 3, gable: 'peak', columns: 0, out: 0.25 }, 'stone', detail);

@@ -1,4 +1,6 @@
 import type { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
+import type { Lamp } from '../town/lampFixtures.ts';
+import type { Plot } from '../town/plots.ts';
 
 // The packs belong to one rendering grid. A file can contain neighbouring squares,
 // but each square has its own dependency key in the compiler's local cache.
@@ -12,6 +14,8 @@ export type MapIndex = {
   pieces?: Record<string, string[]>;
   /** Total typed array bytes per block, before upload. */
   blockBytes?: Record<string, number>;
+  /** Prepared with the very same ground, collision tests and plot order as a live town. */
+  layout?: { plots: Plot[]; lights: Lamp[] };
   relief: string;
   yards: string;
 };

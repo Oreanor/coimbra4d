@@ -57,7 +57,10 @@ export async function saveTicket(request: Request) {
     if (id !== null && (!old || !await take(id))) return new Response(null,{status:old ? 423 : 409});
     const current = id === null ? null : await readTicket(id);
     if (JSON.stringify(current) !== JSON.stringify(body.before)) return new Response(null,{status:409});
-    const row:Ticket = {...current, id:id ?? 1+Math.max(0,...(await readTickets()).map(t=>t.id)),
+    // Reuse a single snapshot only while holding the relation lock.
+    let snapshot: Ticket[] | undefined;
+    const all = async () => related ? (snapshot ??= await readTickets()) : readTickets();
+    const row:Ticket = {...current, id:id ?? 1+Math.max(0,...(await all()).map(t=>t.id)),
       priority:body.priority ?? current?.priority ?? 'medium',
       title:body.title.trim(), type:body.type, state:body.state,
       // A reviewer signs the comment with own chat name, the ticket stays with its executor: under review, and when a closed one is checked again.
@@ -72,7 +75,7 @@ export async function saveTicket(request: Request) {
     if (row.state === 3 && row.houses) return refuse('Тикет обхода домов отменить нельзя.');
     if (row.state === 3 && was !== 3 && (!row.note || row.note === current?.note)) return refuse('Укажи в итоге причину отмены.');
     if (related) {
-      const rows = new Map((await readTickets()).map(t=>[t.id,t]));
+      const rows = new Map((await all()).map(t=>[t.id,t]));
       const parent = row.parent ? rows.get(row.parent) : undefined;
       // True for a ticket at any depth below this one.
       const inside = (t?:Ticket) => {
@@ -94,7 +97,7 @@ export async function saveTicket(request: Request) {
       const author=body.owner.trim() || current?.owner || 'Планировщик';
       row.comments=[...(row.comments||[]),{author,date:now,text:comment}];
     }
-    if (row.first && (await readTickets()).some(t=>t.houses && !t.first)) return new Response(null,{status:409});
+    if (row.first && (await all()).some(t=>t.houses && !t.first)) return new Response(null,{status:409});
     if (body.phase && !row.first) {
       if (!['materials','model','check','tools'].includes(body.phase) || (row.houses && body.phase==='tools'))
         return new Response(null,{status:400});
@@ -109,7 +112,7 @@ export async function saveTicket(request: Request) {
       }
     }
     if (closing && row.first) {
-      const rows = await readTickets();
+      const rows = await all();
       const others = rows.filter(t=>t.houses && t.id !== row.id);
       if (others.every(t=>t.first)) {
         // Closed organisers of the streets open again together with them.

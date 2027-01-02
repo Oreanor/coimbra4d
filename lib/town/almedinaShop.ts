@@ -7,9 +7,13 @@ import { arm, placed, plate, run, spray, vineHead, type Face, type P2 } from './
 // pilasters with carved heads and garlands. Laid flat from two photographs of 2025 whose cameras were solved together; the lengths agree within 0.05 m, the depths
 // within about 0.15 m. `u` from the middle of the wall, `y` over the ground floor of the house (33.42). Measures: ticket 221, dossiers/today/arco-de-almedina/README.md.
 
+/** Ticket 1426: a photograph whose camera fits the laser at the foot and at the eaves (1.5 points left over) puts the whole front lower and a little taller than it was first read: 2.11 to 1.50, 5.33 to 4.89 over the floor. The numbers below are the first reading, `TRUE` gives what is drawn. */
+export const TRUE = (y: number) => 1.036 * y - 0.632, READ = (y: number) => (y + 0.632) / 1.036;
 /** The two lights of the front, left empty by the house: from, to, foot over the floor, head. */
 export const SHOP = { low: { u: 3.525, half: 2.465, top: 2.11 }, high: { u: 3.615, half: 2.345, foot: 3.25, top: 5.33 }, balcony: [0.5, 6.55], deck: 2.5, rail: 3.26 } as const;
 const UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
+/** The top of the low wall under the glass: 31.5 m over the sea. */
+const PARAPET = -1.24;
 const AXES = [0.87, 6.21] as const, UPPER = [1.04, 6.19] as const, BAR = 'limeGarnet', STONE = 'carvedAncaPale', DEEP = 'limeGrey';
 
 /** How far the balcony stands out: nearly straight at the ends, a step, then a long swell to its middle. */
@@ -19,8 +23,8 @@ function reach(u: number) {
 }
 const LINE = [0.5, 1, 1.012, 1.3, 1.6, 1.85, 2.1, 2.35, 2.6, 2.9, 3.2, 3.525], PLAN = [...LINE, ...LINE.slice(0, -1).reverse().map((u) => 7.05 - u)];
 
-export function almedinaShop(f0: Face, floor: number, street: (u: number) => number, detail: Detail) {
-  const f = placed(f0, 0, floor), { kit } = f, near = detail === 0, keep = kit.material, nil = f.at(0, 0, 0), way = (u: number, y: number, d: number) => f.at(u, y, d).sub(nil);
+export function almedinaShop(f0: Face, floor: number, over: (u: number) => number, detail: Detail) {
+  const f: Face = { ...f0, at: (u, y, d) => f0.at(u, floor + TRUE(y), d) }, street = (u: number) => READ(over(u)), { kit } = f, near = detail === 0, keep = kit.material, nil = f.at(0, 0, 0), way = (u: number, y: number, d: number) => f.at(u, y, d).sub(nil);
   const box = (a: number, b: number, y0: number, y1: number, d0: number, d1: number) => {
     const p = (u: number, y: number, d: number) => f.at(u, y, d); kit.quad(p(a, y0, d1), p(b, y0, d1), p(b, y1, d1), p(a, y1, d1), f.out);
     if (d1 - d0 > (near ? 0.02 : 0.06)) { kit.quad(p(a, y1, d0), p(b, y1, d0), p(b, y1, d1), p(a, y1, d1), UP); kit.quad(p(a, y0, d0), p(b, y0, d0), p(b, y0, d1), p(a, y0, d1), DOWN); for (const [u, s] of [[a, -1], [b, 1]]) kit.quad(p(u, y0, d0), p(u, y0, d1), p(u, y1, d1), p(u, y1, d0), way(s, 0, 0)); }
@@ -38,9 +42,9 @@ export function almedinaShop(f0: Face, floor: number, street: (u: number) => num
   level(high.top - 0.025, l, r, 0.05); level(4.79, l, r, 0.055); box(l, r, SHOP.deck, high.foot, G, 0.035);
   // the doors on either side of the display: two leaves with a board at the foot; the low white wall under the glass of the middle
   for (const [a, b] of [[L + 0.06, 2.325], [4.595, R - 0.06]]) { const g = foot((a + b) / 2); box(a, b, bed, g + 0.42, G, 0.035); if (detail < 2) { upright((a + b) / 2, g, 0.87, 0.085); for (const u of [a + 0.03, b - 0.03]) upright(u, g, 0.87, 0.055); } }
-  kit.material = 'white'; box(2.395, 4.525, bed, foot(3.46) + 0.6, G, 0.05);
+  kit.material = 'white'; box(2.395, 4.525, bed, PARAPET, G, 0.05); kit.material = STONE; { const top = Math.max(street(L), street(R)) + 0.07; box(0.66, 6.42, bed, top, 0, 0.16); }
   if (detail === 2) { kit.material = BAR; level(1.5, L, R, 0.06); for (const y of [4.52, 3.98]) level(y, 2.36, 4.74, 0.06); } else {
-    kit.material = BAR; level(foot(3.46) + 0.62, 2.395, 4.525, 0.05); level(1.25, L, R); level(1.78, L, R);
+    kit.material = BAR; level(PARAPET + 0.02, 2.395, 4.525, 0.05); level(1.25, L, R); level(1.78, L, R);
     const bays = [[[1.71, 1.38, 2.03]], [[3.08, 2.71, 3.44], [3.83, 3.44, 4.21]], [[5.28, 4.93, 5.64]]];
     for (const u of [1.38, 2.03, 2.71, 3.44, 4.21, 4.93, 5.64]) upright(u, 0.9, low.top);
     for (const [c, a, b] of bays.flat()) { upright(c, 0.9, 1.25); upright(c, 1.78, low.top); if (near) diamond(c, a, b, 1.25, 1.78); }

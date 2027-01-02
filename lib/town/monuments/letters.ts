@@ -301,6 +301,15 @@ function wings(kit: MeshKit, detail: Detail, { wall, blank }: Walls, { point, ro
   roof(ne, east, rear);
   roof([27.4, -47.6, y], [27.4, -12.7, y], [22.08, -12.7, 16.5], joint);
   roof(east, [27.4, -47.6, y], joint);
+  // The adjacent slopes start at the same ridge but run to eaves 1.6 m apart.
+  // Close the step down to the shorter slope, then only above the return of the parapet.
+  const [rx, rz, ry] = east, inner = 25.8, outer = 27.4;
+  const fall = (ry - y) / (outer - rx), high = ry - (inner - rx) * fall;
+  const coping = detail === 2 ? 14.07 : 14.55, outward = v3(0, 0, -1);
+  kit.material = skin.wall;
+  kit.tri(point(east), v3(inner, high, rz), v3(inner, y, rz), outward);
+  kit.tri(v3(inner, high, rz), v3(outer - (coping - y) / fall, coping, rz), v3(inner, coping, rz), outward);
+  kit.material = 'tile';
   roof([16.75, -12.7, y], [22.08, -12.7, 16.5], joint, [16.75, -43.65, y]);
   roof(east, joint, [16.75, -43.65, y], rear);
   // The grey slopes toward the inner court end in a raised band, not at the outer eaves.

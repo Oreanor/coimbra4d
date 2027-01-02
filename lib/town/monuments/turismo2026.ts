@@ -100,11 +100,18 @@ export const turismo2026: Builder = (kit, it, ground, detail) => {
   cityArms(e.f, 2.44, 4.56, detail);
 
   // the roofs; a band of pale stone under a weathered coping round both
-  deck(kit, [A, x, z, D], 4.72, 'gravel'); pinkDeck(kit, high, TOP - .15, detail);
+  const terrace = 4.72, low: P[] = [A, x, z, D];
+  deck(kit, low, terrace, 'gravel'); pinkDeck(kit, high, TOP - .15, detail);
+  // Inner faces under the coping. The fourth side is the tall wall with the window.
+  kit.material = WALL;
+  for (const [a, b] of [[x, A], [A, D], [D, z]]) {
+    const inside = faceFrom(kit, a, b);
+    inside.f.panel(a === x ? -.1 : 0, inside.l + (b === z ? .1 : 0), terrace, LOW - .13, .2);
+  }
   const rim = (line: readonly P[], y: number, skip: (i: number) => boolean) => line.forEach((p, i) => {
     if (skip(i)) return; const w = faceFrom(kit, p, line[(i + 1) % line.length]), a = skip((i + line.length - 1) % line.length) ? 0 : -.2, b = w.l + (skip((i + 1) % line.length) ? 0 : .2);
     kit.material = WORN; thick(w.f, a, b, y - .13, y, -.3, .2); kit.material = STONE; if (y > LOW && !fine) w.f.panel(0, w.l, BAND, y - .13, 0); else if (y > LOW) thick(w.f, Math.max(a, -.08), Math.min(b, w.l + .08), BAND, y - .13, -.28, .08); });
-  rim(high, TOP, (i) => i === 1); rim([A, x, z, D], LOW, (i) => i === 1);
+  rim(high, TOP, (i) => i === 1); rim(low, LOW, (i) => i === 1);
 };
 
 /** tourismBed: the bed of earth between the low end and the street that climbs behind it (2026). On the avenue a pink panel between two posts of rough stone carries on the line of the front; round its corner a plain wall of rough grey stone follows the street; the back wall rises with the street up to the corner of the house. One flat slab of stone on top.

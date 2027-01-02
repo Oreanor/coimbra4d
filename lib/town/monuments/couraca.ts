@@ -28,6 +28,11 @@ const estrelaBay: Builder = (kit, it, ground, detail) => {
   if (detail < 2) { kit.material = 'stoneOld'; for (let i = 0; i < 4; i++) kit.quad(v3(low[i][0], ledge, low[i][1]), v3(low[i + 1][0], ledge, low[i + 1][1]), v3(up[i + 1][0], ledge + 0.12, up[i + 1][1]), v3(up[i][0], ledge + 0.12, up[i][1]), UP); }
   // a low roof running back into the college's own
   const e = plan(0.4), tip = v3(0, h, -n - 0.4), end = v3(0, h, -d);
+  // The oblique junction leaves part of the fifth wall and the gable exposed.
+  const back = edge(kit, up[4], up[0], c).f;
+  kit.material = 'rough'; back.panel(-W - 0.45, W + 0.45, foot, ledge, 0);
+  kit.material = 'plaster'; back.panel(-W, W, ledge, eaves, 0);
+  kit.tri(v3(e[4][0], eaves, -d), v3(e[0][0], eaves, -d), end, v3(0, 0, -1));
   kit.material = 'tile';
   for (const [i, j] of [[1, 2], [2, 3]]) kit.tri(v3(e[i][0], eaves, e[i][1]), v3(e[j][0], eaves, e[j][1]), tip, v3(e[i][0] + e[j][0], 4, 4));
   for (const [i, s] of [[1, -1], [3, 1]]) kit.quad(v3(e[i][0], eaves, e[i][1]), v3(e[i][0], eaves, -d), end, tip, v3(s, 2, 0));

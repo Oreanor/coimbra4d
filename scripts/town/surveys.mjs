@@ -1,7 +1,7 @@
 // The houses measured one by one for 2026 in sites/coimbra-timeline/data-in: eaves, roofs and facades over the sea, each tied to the outline it was measured on.
 import { readFileSync } from 'node:fs';
 
-const FILES = ['luz-court', 'couraca-da-estrela', 'corpo-rise', 'olimpio-matematica', 'matematica-apostolos', 'sota-esteireiros', 'azeiteiras', 'sargento-romal-poco', 'becos'];
+const FILES = ['luz-court', 'couraca-da-estrela', 'corpo-rise', 'olimpio-matematica', 'matematica-apostolos', 'sota-esteireiros', 'azeiteiras', 'sargento-romal-poco', 'becos', 'santo-antonio', 'santo-antonio-577', 'santa-comba-595'];
 const read = name => JSON.parse(readFileSync(new URL(`../../sites/coimbra-timeline/data-in/${name}-2026.json`, import.meta.url), 'utf8'));
 let all = null, plans = null;
 export const surveys = () => all ??= FILES.flatMap(read);

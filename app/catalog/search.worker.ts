@@ -1,19 +1,23 @@
 import { asset } from '../../src/config/basePath.ts';
-import { catalogueIndex, type Search } from './search.ts';
+import { catalogueIndex, type RequestPage } from './search.ts';
 
-let pending: Search | undefined;
+let pending: RequestPage | undefined;
 let search: ReturnType<typeof catalogueIndex> | undefined;
 
-self.onmessage = ({ data }: MessageEvent<Search>) => {
-  if (search) postMessage(search(data));
+function respond(data: RequestPage) {
+  if (search) postMessage({ ...search(data), revision: data.revision, offset: data.offset ?? 0 });
   else pending = data;
-};
+}
+self.onmessage = ({ data }: MessageEvent<RequestPage>) => respond(data);
 
 async function load() {
   const response = await fetch(asset('/catalog.json'));
   if (!response.ok) throw new Error(`Catalogue HTTP ${response.status}`);
   search = catalogueIndex(await response.json());
-  if (pending) postMessage(search(pending));
+  if (pending) {
+    respond(pending);
+    pending = undefined;
+  }
 }
 
 void load().catch((error) => {

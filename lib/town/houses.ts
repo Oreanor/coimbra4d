@@ -31,6 +31,7 @@ import { sotaOpenings, sotaPlot } from './sotaStreet.ts';
 import { storeFront, storeTrim } from './claraStores.ts';
 import { firstPasso, houseByFirstPasso, isFirstPasso } from './firstPasso.ts';
 import { esperancaFrame, esperancaLook, esperancaShed } from './esperancaFronts.ts';
+import { esperancaCanopy, isEsperancaCanopy } from './esperanca579.ts';
 import { isIsabelRuin, isabelRuin } from './isabelRuins.ts';
 import { isabelThresholds } from './isabelThresholds.ts';
 import { cutNorte, drawNorte } from './monuments/seNorteMesh.ts';
@@ -70,8 +71,11 @@ import { CORREIOS_COURT, CORREIOS_NEXT } from './correiosLevels.ts';
 import { drawInesCanopy, inesCanopy, inesCover, inesFront, inesPlot } from './ines.ts';
 import { simaoCourt, simaoPlot, simaoStacks } from './simao.ts';
 import { loucaHall, loucaPlot, loucaShopRoof, loucaSquare, loucaLantern } from './louca.ts';
-import { nogueiraCourt, nogueiraRim, nogueiraRoof } from './nogueira.ts';
+import { nogueiraCourt, nogueiraProps, nogueiraRim, nogueiraRoof } from './nogueira.ts';
 import { almedinaLook, almedinaTrim } from './arcoAlmedina.ts';
+import { byTheSquare, landByTheSquare } from './almedinaSquare.ts';
+import { almedinaFronts, isAlmedinaFront } from './almedinaFronts.ts';
+import { isYellow, yellowFront, yellowPlot } from './almedinaStair.ts';
 import { quebraLantern, quebraLook } from './quebraCostas.ts';
 import { velhaCorner } from './velhaCorner.ts';
 import { cabidoLook, cabidoOculi } from './cabido.ts';
@@ -91,6 +95,8 @@ import { fanadoSurvey, fanadoWing, fanadoRoof } from './fanado.ts';
 import { marcosSurvey, marcosWing } from './marcos.ts';
 import { estrelaBlock } from './estrelaBlock.ts';
 import { norte, norteCourt } from './norte.ts';
+import { bellYard, isBellRange } from './bellYard.ts';
+import { cancaoStage, isCancaoStage } from './cancaoStage.ts';
 import { matematicaDress, matematicaReturn } from './travessaMatematica.ts';
 import { trindadeLook, trindadeRail, trindadeTrim } from './trindadeLane.ts';
 import { cristovao, cristovaoStreet } from './cristovao.ts';
@@ -128,6 +134,10 @@ import { rosas568, rosas568House } from './rosas568.ts';
 import { dias517, dias517House } from './dias517.ts';
 import { raposo525, raposo525House } from './raposo525.ts';
 import { azevedo601, azevedo601House } from './azevedo601.ts';
+import { branquinho599, branquinho599House } from './branquinho599.ts';
+import { balbino576, balbino576House } from './balbino576.ts';
+import { santaComba567, santaComba567House } from './santaComba567.ts';
+import { marcoPreto1367, marcoPreto1367House } from './marcoPreto1367.ts';
 import { herculano560, herculano560House } from './herculano560.ts';
 import { urbano574, urbano574House } from './urbano574.ts';
 import { henriques621, henriques621House } from './henriques621.ts';
@@ -226,8 +236,12 @@ import { antero555, antero555House } from './antero555.ts';
 import { queiros596, queiros596House } from './queiros596.ts';
 import { trindade609, trindade609House } from './trindade609.ts';
 import { campos607, campos607House } from './campos607.ts';
+import { bairro597, bairro597House } from './bairro597.ts';
+import { fe586, fe586House } from './fe586.ts';
+import { lagar575, lagar575House } from './lagar575.ts';
 import { azevedo649, azevedo649House } from './azevedo649.ts';
 import { antero617, antero617House } from './antero617.ts';
+import { antero602, antero602House } from './antero602.ts';
 import { monteiro669, monteiro669House } from './monteiro669.ts';
 import { narigao671, narigao671House } from './narigao671.ts';
 import { manga1058, manga1058House } from './manga1058.ts';
@@ -320,6 +334,9 @@ import { candleShare } from './palette.ts';
 import { aventalRows, withAvental } from './avental.ts';
 import { magalhaesFront, roundedSteps } from './magalhaesFronts.ts';
 import { canoFront } from './canoFronts.ts';
+import { santoAntonio556 } from './santoAntonio556.ts';
+import { santoAntonio577 } from './santoAntonio577.ts';
+import { comba595Seeds, santaComba595 } from './santaComba595.ts';
 import { isShelter, shelter, voltaFront } from './voltaFronts.ts';
 import { pintoPairBays, pintoPairFront } from './pintoPairFronts.ts';
 import { magalhaes532Front } from './magalhaes532Fronts.ts';
@@ -4966,6 +4983,7 @@ function clearOver(look: Look, floor: number): Look {
 }
 
 function plan(h: House, year: number, ground?: Ground) {
+  ground = byTheSquare(h.seed, year, ground);
   const at = settledFloor(h); if (at === undefined) return planAt(h, year, ground);
   // its storeys and openings are those of the floor they were settled at; the top storey takes up the few centimetres between
   const result = planAt({ ...h, floor: at }, year, ground), { floors } = result.look;
@@ -5015,6 +5033,9 @@ function planAt(h: House, year: number, ground?: Ground) {
   if(year===2026)result.look=magalhaesFront(h,result.look);
   result.look=lipOfTwo(h,madalenaWall(h,result.look,year),year);
   if(year===2026)result.look=canoFront(h,result.look);
+  if(year===2026)result.look=santoAntonio556(h,result.look,ground);
+  if(year===2026)result.look=santoAntonio577(h,result.look,ground);
+  if(year===2026 && comba595Seeds.has(h.seed))result.look=santaComba595(h,result.look);
   if(year===2026)result.look=voltaFront(h,result.look);
   if(year===2026)result.look=pintoPairFront(h,result.look);
   if(year===2026)result.look=magalhaes532Front(h,result.look);
@@ -5249,7 +5270,7 @@ function housePlan(h: House, year: number, ground?: Ground) {
   }
   if (h.land && !look.terrace && (style === 'modest' || style === 'iron' || style === 'villa' || style === 'block')) look.lower = true;
   if (h.belowStreet) look.belowStreet = true;
-  if (h.land) { look.land = landBy(h); look.door = doorOf(h, year, h.outline ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : h.w); look.room = h.room; if (entryAt(h.front, year, h.w) != null) look.seenDoors = h.front?.pavementDoors ? 'pavement' : true; look.levelHeads = h.front?.levelHeads; }
+  if (h.land) { look.land = landByTheSquare(h.seed, year, h.floor, landBy(h), ground); look.door = doorOf(h, year, h.outline ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : h.w); look.room = h.room; if (entryAt(h.front, year, h.w) != null) look.seenDoors = h.front?.pavementDoors ? 'pavement' : true; look.levelHeads = h.front?.levelHeads; }
   if (h.fitEntry && ground) {
     look.fitEntry=true;
     look.land=(x,z)=>ground(x,z)-h.floor;
@@ -5290,8 +5311,12 @@ function housePlan(h: House, year: number, ground?: Ground) {
   if (year === 2026) look = bacalhauFront(h,look);
   if (year === 2026) look = coelho1289(h,coutada565(h,loureiro623(h,adolfo619(h,castilho606(h,nicolau569(h,afonso584(h,valadim583(h,junqueiro533(h,venancio545(h,lopes531(h,jesus591(h,jesus591New(h,padreMelo580(h,figueira572(h,almeida562Yards(h,almeida562Far(h,almeida562East(h,almeida562(h,nova564(h,carrington526(h,vieira523(h,ruao514(h,manga1058(h,particular507(h,justa508(h,carmo505(h,almeida618(h,almeida604(h,almeida566(h,almeida549(h,figueiraFoz538(h,bandeira544(h,bandeira540(h,saragoca537(h,saragoca510(h,mendes518(h,machado529(h,forno534(h,constantino535(h,pais520(h,manuel512(h,castro479(h,flores483(h,ilha(h,look)))))))))))))))))))))))))))))))))))))))))))));
   if (year === 2026) look = narigao671(h,monteiro669(h,antero617(h,azevedo649(h,campos607(h,trindade609(h,queiros596(h,antero555(h,rosaFalcao530(h,montarroio506(h,look))))))))));
+  if (year === 2026) look = antero602(h,look);
   if (year === 2026) look = herculano561(h,infante550(h,aveiro546(h,rosas568(h,beira548(h,milagre547(h,morDias519(h,carrington524(h,feitoria1442(h,look)))))))));
   if (year === 2026) look = lane552(h,look);
+  if (year === 2026) look = bairro597(h,look,ground);
+  if (year === 2026) look = fe586(h,look,ground);
+  if (year === 2026) look = lagar575(h,look,ground);
   if (year >= 1913) look = neoarabe1107(h,look);
   if (year === 2026) look = sesnando1248(h,look);
   if (year === 2026) look = marnoco662(h,camilo651(h,machado613(h,campos559(h,look))));
@@ -5299,6 +5324,10 @@ function housePlan(h: House, year: number, ground?: Ground) {
   if (year === 2026) look = dias517(h,look);
   if (year === 2026) look = raposo525(h,look);
   if (year === 2026) look = azevedo601(h,look);
+  if (year === 2026) look = branquinho599(h,look);
+  if (year === 2026) look = balbino576(h,look);
+  if (year === 2026) look = santaComba567(h,look);
+  if (year === 2026) look = marcoPreto1367(h,look);
   if (year === 2026) look = vasconcelos1237(h,look);
   if (year === 2026) look = herculano560(h,look);
   if (year === 2026) look = urbano574(h,look);
@@ -5529,6 +5558,7 @@ export function surveyedPlot(h: House, year: number): House {
   const then = surveyedPlotAt({ ...h, floor: at }, year); return then.floor === plot.floor ? then : plot;
 }
 function surveyedPlotAt(h: House, year: number): House {
+  if (year===2026) h=yellowPlot(h);
   if (year===2026) h=stadiumPlot(h);
   if (year===2026) h=moreiraPlot(terracePlot(h));
   if (year===2026 && h.front?.profile) h=esteireirosPlot(h);
@@ -5591,7 +5621,11 @@ function surveyedPlotAt(h: House, year: number): House {
   h=fangasFront(h,year);
   if (year===2026) h=cristovaoPlot(h);
   if (year===2026) h=galaPlot(h);
+  if (year===2026) h=bairro597House(h);
+  if (year===2026) h=fe586House(h);
+  if (year===2026) h=lagar575House(h);
   if (year===2026) h=narigao671House(monteiro669House(antero617House(azevedo649House(campos607House(trindade609House(queiros596House(antero555House(nicolau569House(loureiro623House(adolfo619House(castilho606House(afonso584House(valadim583House(junqueiro533House(river528House(rosaFalcao530House(lopes531House(jesus591House(jesus591NewHouse(padreMelo580House(figueira572House(almeida562YardsHouse(almeida562FarHouse(almeida562EastHouse(almeida562House(nova564House(carrington526House(vieira523Attics(vieira523House(ruao514House(manga1058House(particular507House(justa508House(carmo505House(carmoPlot(h))))))))))))))))))))))))))))))))))));
+  if (year === 2026) h = antero602House(h);
   if (year===2026) h=calcadaRow1960Plot(sousaPlot(roofed1237(vascoLow(vascoPlot(coelhoPlot(castro504Plot(castroPlot(h))))))));
   if (year===2026) h=floresPlot(h);
   if (year===2026) h=magalhaesPlot(h);
@@ -5604,6 +5638,10 @@ function surveyedPlotAt(h: House, year: number): House {
   if (year===2026) h=dias517House(h);
   if (year===2026) h=raposo525House(h);
   if (year===2026) h=azevedo601House(h);
+  if (year===2026) h=branquinho599House(h);
+  if (year===2026) h=balbino576House(h);
+  if (year===2026) h=santaComba567House(h);
+  if (year===2026) h=marcoPreto1367House(h);
   if (year===2026) h=herculano560House(h);
   if (year===2026) h=urbano574House(h);
   if (year===2026) h=henriques621House(h);
@@ -5842,6 +5880,7 @@ function atEntry(h: House, year: number, ground?: Ground): House {
 export function doorways(kit: MeshKit, h: House, year: number, ground?: Ground) {
   year=drawnIn(h,year);
   if (year===2026 && h.seed===matosoShed) return [];
+  if (isCancaoStage(h,year)) return [];
   if (year===2026 && h.seed===matosoWing) {
     return [{x:432.38,z:130.67,y:75.3,pane:'door' as const,front:true,out:[-1,0] as P,steps:undefined}];
   }
@@ -6128,7 +6167,7 @@ export function openings(kit: MeshKit, h: House, year: number, ground?: Ground) 
   if (year===2026 && inesCanopy(h)) return [];
   if (year===2026 && isEstrelaSlab(h)) return [];
   if (isForno534Open(h,year)) return [];
-  if (isPetrolCanopy(h,year) || isMilagreCanopy(h,year)) return [];
+  if (isPetrolCanopy(h,year) || isMilagreCanopy(h,year) || isCancaoStage(h,year)) return [];
   if (isWaterTower(h,year)) return [];
   if (isBastosPina(h,year) || isRaulLino(h,year) || isCasaDaNau(h,year) || isFabricaMiranda(h,year) || isFabricaIdeal(h,year) || isCasaLimas(h,year) || isVilaMarini(h,year) || isManutencaoOld(h,year) || isCorreiosMores(h,year)) return [];
   if (year===2026 && bacalhauCourt(h)) return [];
@@ -6585,6 +6624,7 @@ export function buildHouse(kit: MeshKit, h: House, year: number, detail: Detail,
   if (year===2026 && isFirstPasso(h)) return firstPasso(kit,h,detail);
   if (year===2026 && h.seed===65444966 && h.front?.profile?.eaves===83.84 && h.outline?.length===4)
     return esperancaFrame(kit,h);
+  if (isEsperancaCanopy(h,year)) return esperancaCanopy(kit,h,detail);
   if (year===2026 && h.seed===1909523686 && h.front?.profile?.eaves===84.22) esperancaShed(kit);
   if (year===2026 && isIsabelRuin(h)) return isabelRuin(kit,h);
   if (year===2026 && isCoutadaRuin(h)) return coutadaRuin(kit,h);
@@ -6597,6 +6637,8 @@ export function buildHouse(kit: MeshKit, h: House, year: number, detail: Detail,
   if (isHotelCanopy(h,year)) return hotelCanopy(kit,h,detail);
   if (isPetrolCanopy(h,year)) return petrolCanopy(kit,h,detail,ground);
   if (isMilagreCanopy(h,year)) return milagreCanopy(kit,h,detail,ground);
+  if (isCancaoStage(h,year)) return cancaoStage(kit,detail);
+  if (isBellRange(h,year)) bellYard(kit,detail,ground);
   if (isWaterTower(h,year)) return waterTower(kit,h,detail,ground);
   if (isBastosPina(h,year)) return bastosPina(kit,h,year,detail,ground);
   if (isRaulLino(h,year)) return raulLino(kit,h,year,detail,ground);
@@ -6619,6 +6661,7 @@ export function buildHouse(kit: MeshKit, h: House, year: number, detail: Detail,
   drawNorte(kit,ground);
 }
 function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, ground?: Ground) {
+  ground = byTheSquare(h.seed, year, ground);
   h = atEntry(h,year,ground);
   if (year===2026) stadiumTrim(kit,h,detail);
   if (year===2026) martasTrim(kit,martasPlot(h),detail);
@@ -6657,6 +6700,8 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
   if (year===2026 && h.seed===1063455334 && h.front?.terrace && h.front.profile?.eaves===23.99)
     roofPanels(kit,[{kind:'skylight',corner:[-425.99,-299.61],across:[-.76,.84],up:[.9,.82],hipBars:true}],()=>23.99,detail);
   if (year === 2026 && (h.seed === 1006061788 || h.seed === 2144336017 || h.seed === 1496646616)) almedinaTrim(kit,h,look,detail);
+  if (isAlmedinaFront(h,year)) almedinaFronts(kit,h,detail);
+  if (isYellow(h,year)) yellowFront(kit,h,detail);
   if (year === 2026 && h.seed === 1120210054) quebraLantern(kit,h);
   if (year === 2026 && h.seed === 1002736875) velhaCorner(kit,h);
   if (year === 2026 && detail < 2 && h.seed===597480991) santaJustaTrim(kit,h);
@@ -6766,6 +6811,7 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
     else draw();
   } else if (look.retained) {
     if (year===2026 && h.seed===897452404) simaoCourt(kit,h,detail);
+    if (year===2026 && h.seed===1802486806 && look.retained==='level') nogueiraProps(kit,ring,h.floor,h.foot,look.floors,detail);
     for (const side of sidesOf(kit,ring,h.turn,h.joined,h.open)) {
       if (standingWall(h,look,side)) retainedWall(kit,h,look,side,detail);
     }

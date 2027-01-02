@@ -8,6 +8,7 @@ import { ThreeMap, type ThreeMapOptions } from '../src/world3d/map/ThreeMap.ts';
 
 import type { MapReader } from './maps/reader.ts';
 import type { GraphicsLook } from '../src/game/graphicsQuality.ts';
+import { wrapDegrees } from '../src/game/cameraTransition.ts';
 import type { SkyView } from '../src/world3d/map/sky.ts';
 import { computeLighting, type Lighting, type TimeMode } from '../src/world3d/map/lighting.ts';
 import { setGroundDetailOrigin, type BaseUniforms } from '../src/world3d/map/materials.ts';
@@ -17,6 +18,7 @@ import { skyUniforms } from '../src/world3d/map/shaders/skyLight.ts';
 import type { LngLat } from '../src/world3d/mercator.ts';
 
 import { FarLand, OPEN_AIR, OPEN_SIGHT } from './FarLand.ts';
+import type { Pose } from './Flight.ts';
 import { PlantField, StillShade } from './PlantField.ts';
 import { CloudSky } from './CloudSky.ts';
 import { dryGrass, materialsIn, setPlain } from './dryGrass.ts';
@@ -106,6 +108,7 @@ export class PlaceMap extends ThreeMap {
   protected readonly yards = new YardLook();
   private readonly place: PlaceOptions['place'];
   private readonly shade: StillShade;
+  private landing?: Pose;
   private pace: Pace;
   protected readonly level: Level;
   /** the camera as it was for the picture on the screen: what is hung over it (project) moves with it, not ahead of it */
@@ -155,13 +158,32 @@ export class PlaceMap extends ThreeMap {
     this.shade = new StillShade(inside.uniforms, level, (clip, closeness, camera) => { this.lit(clip, camera); return this.plants.cast(clip, closeness); });
     inside.shadowTouched = () => this.shade.touched();
     const sunny = inside.uniforms.uSun;
+    // The flight ends at the eye, not at the landmark or the point the camera looks at.
+    // Project once per destination, and again if ThreeMap moves the scene origin.
+    const arrival = { center: new THREE.Vector3(), height: 0 };
+    let projected: Pose | undefined, basis = inside.origin;
+    const landingForShadows = () => {
+      const to = this.landing;
+      if (!to || this.isAside || inside.timeRoll) return;
+      if (projected !== to || basis !== inside.origin) {
+        const ground = this.groundAt(to.at, null);
+        if (ground == null) return;
+        basis = inside.origin;
+        const scale = 1 / mercatorPerMeter(basis.lat);
+        arrival.center.set((mercatorX01(to.at[0]) - basis.x01) * scale, ground, (mercatorY01(to.at[1]) - basis.y01) * scale);
+        arrival.height = to.altitude - ground;
+        projected = to;
+      }
+      return arrival;
+    };
     let land = 0;
     inside.updateShadow = (above) => {
       if (!this.allIn) return; // (or they would be drawn anew for every tile that comes in)
       const eye = inside.uniforms.uCameraPos.value, { cameraMercator: at } = this.camera;
       land = this.groundAt([lngFrom01(at.x), latFrom01(at.y)], null) ?? land;
       // from very high up they are too small to see
-      this.shade.update(this.renderer, inside.scene, eye, land, sunny.value, this.shadowSun().share * (1 - THREE.MathUtils.smoothstep(above, 900, 1500)));
+      const strength = this.shadowSun().share * (1 - THREE.MathUtils.smoothstep(above, 900, 1500));
+      this.shade.update(this.renderer, inside.scene, eye, land, sunny.value, strength, performance.now(), strength >= 0.01 ? landingForShadows() : undefined);
     };
     this.meadow = new Meadow(inside.uniforms, level, (lng, lat) => this.groundAt([lng, lat], null), this.yards);
     inside.scene.add(this.meadow.group);
@@ -259,7 +281,15 @@ export class PlaceMap extends ThreeMap {
       sky({ ...frame, reach }, light);
       if (inside.sky.stars.visible) stars(inside.shownTime(frame.at[1], frame.at[0]), frame.at);
       blueOverhead(skyUniforms.uSkyZenith.value, light);
-      if (this.isAside && !this.leads) this.clouds.seenFrom(frame.eye); else this.clouds.update(frame.renderer, frame.eye, reach, light, this.pace.calm);
+      if (this.isAside && !this.leads) this.clouds.seenFrom(frame.eye);
+      else {
+        // Only the map lighting the shared sky prepares the selected hour during the roll.
+        if (inside.timeRoll && !this.hourLight && this.from !== this.hour) {
+          const [lng, lat] = this.camera.state.center;
+          this.hourLight = computeLighting(momentOf(this.hour, place.at[0], place.year), lat, lng);
+        }
+        this.clouds.update(frame.renderer, frame.eye, reach, light, this.pace.calm, inside.timeRoll ? this.hourLight : undefined, this.camera.state.bearing);
+      }
       this.heaven.visible = this.clouds.ready;
       // (the engine draws less often while nothing moves)
       if (this.clouds.busy) this.triggerRepaint();
@@ -282,6 +312,7 @@ export class PlaceMap extends ThreeMap {
       return behind() || !this.pace.due(tick());
     };
     this.on('render', () => {
+      if (this.allIn && !this.crewGone) this.letCrewGo();
       this.pictures++;
       this.pace.drawn(tick());
       this.shown.copy(camera.viewProj); this.shownSize = camera.worldSize;
@@ -305,6 +336,7 @@ export class PlaceMap extends ThreeMap {
   /** From now on it draws only when it is asked to, and never on the page. */
   setAside() {
     const inside = this as unknown as Inside;
+    this.landing = undefined;
     if (inside.frame > 0) cancelAnimationFrame(inside.frame);
     this.isAside = true; this.out = 'nowhere';
     inside.frame = -1; // (it holds its next picture to be asked for already)
@@ -353,30 +385,37 @@ export class PlaceMap extends ThreeMap {
   /** All the shaders its pictures may ask for, of what is out of view as well, and those they end with when they go into `to` and not on the page; true when they are made. */
   shadersInto(to: THREE.WebGLRenderTarget) {
     const { renderer } = this;
-    const { postFx, scene, sceneCamera } = this as unknown as Inside, material = this.level === 'high' ? postFx.final : postFx.finalSmooth, bound = renderer.getRenderTarget();
+    const { postFx, scene, sceneCamera } = this as unknown as Inside, material = this.level === 'high' ? postFx.final : postFx.finalSmooth;
     // The renderer is shared. Only wait for the programs used by these passes,
     // not every program of every year still held by the renderer.
     type Program = { isReady(): boolean };
-    const programs = new Set<Program>(), properties = renderer.properties, before = postFx.quad.material;
+    const programs = new Set<Program>();
+    let properties = renderer.properties;
     const include = (materials: Set<THREE.Material>) => {
       for (const mat of materials) {
         const { currentProgram } = properties.get(mat) as { currentProgram?: Program };
         if (currentProgram) programs.add(currentProgram);
       }
     };
-    try {
-      renderer.setRenderTarget(postFx.target);
-      include(renderer.compile(scene, sceneCamera));
-      include(this.meadow.compile(renderer));
-      postFx.quad.material = material;
-      renderer.setRenderTarget(to);
-      include(renderer.compile(postFx.scene, postFx.camera));
-    } finally {
-      postFx.quad.material = before;
-      renderer.setRenderTarget(bound);
-    }
+    const compile = () => {
+      const before = postFx.quad.material, bound = renderer.getRenderTarget();
+      properties = renderer.properties;
+      programs.clear();
+      try {
+        renderer.setRenderTarget(postFx.target);
+        include(renderer.compile(scene, sceneCamera));
+        include(this.meadow.compile(renderer));
+        postFx.quad.material = material;
+        renderer.setRenderTarget(to);
+        include(renderer.compile(postFx.scene, postFx.camera));
+      } finally {
+        postFx.quad.material = before;
+        renderer.setRenderTarget(bound);
+      }
+    };
+    compile();
     return () => {
-      if (properties !== renderer.properties) return true;
+      if (properties !== renderer.properties) compile();
       for (const program of programs) if (program.isReady()) programs.delete(program);
       return !programs.size;
     };
@@ -422,8 +461,14 @@ export class PlaceMap extends ThreeMap {
    * The camera's new place, and the picture from it at once, if its turn has come: asked for only here, it was drawn with the next
    * tick of the screen, which found the one before still waiting. So every other tick was lost, and the names over the places ran ahead of the land.
    */
-  override jumpTo(options: Parameters<ThreeMap['jumpTo']>[0]) {
-    super.jumpTo(options);
+  override jumpTo(options: Parameters<ThreeMap['jumpTo']>[0], landing?: Pose) {
+    this.landing = landing;
+    // Keep animation, pending uploads and Pace ticking when the pose is unchanged.
+    // The camera controller sends a complete pose on every animation frame.
+    const state = this.camera.state, center = options.center;
+    if (!Array.isArray(center) || center[0] !== state.center[0] || center[1] !== state.center[1] ||
+        options.zoom !== state.zoom || options.pitch !== state.pitch || options.elevation !== state.elevation ||
+        options.bearing == null || wrapDegrees(options.bearing) !== state.bearing) super.jumpTo(options);
     if (!this.pace || this.removedNow || this.isAside) return this;
     const inside = this as unknown as Inside, { center: [lng, lat], zoom, pitch, bearing } = this.camera.state, behind = inside.gpuBehind(); // (this asks the card what it has done)
     if (this.opened && this.pace.tick(tick(), inside.ahead.sent.length, [lng, lat, zoom, pitch, bearing])) inside.renderScale = this.pace.scale;
@@ -467,10 +512,12 @@ export class PlaceMap extends ThreeMap {
   }
   private shadedAt = Infinity;
   private opened = false;
+  get usable() { return this.opened; }
   /** The shadows are those of where the eye is now. */
   protected get shaded() { return this.shade.settled; }
   /** How much of it all is in, 0..1: the near tiles (the small things by the eye come as it goes), the land beyond, and at the end the shadows. */
   placeShare() {
+    if (this.opened) { this.letCrewGo(); return 1; }
     const inside = this as unknown as Inside, tiles = this.world.loadShare(this.place.at, this.place.reach, 0, (mesh) => inside.meshWarming(mesh));
     const ready = [this.far, this.plants, this.clouds, this.meadow].filter((it) => it.ready).length;
     this.allIn ||= tiles >= 1 && ready === 4;
@@ -504,10 +551,12 @@ export class PlaceMap extends ThreeMap {
   private hour = 12;
   private from = 12;
   private since = -Infinity;
+  private hourLight?: Lighting;
   /** The hour by the sun, 0 … 24; the light goes over to it in a moment, the short way round the day. */
   setHour(hour: number, atOnce = false) {
     this.from = atOnce ? hour : this.hourNow();
     this.hour = hour;
+    this.hourLight = undefined;
     this.since = performance.now();
     this.clouds.foresee(computeLighting(momentOf((hour + 1) % 24, this.place.at[0], this.place.year), this.place.at[1], this.place.at[0]));
     (this as unknown as Inside).timeRoll = {}; // (the engine then works the light out every frame)
@@ -523,12 +572,19 @@ export class PlaceMap extends ThreeMap {
   thin(few: number) {
     return this.world.releaseTiles(few);
   }
+  stopLoading() {
+    if (this.leaving.signal.aborted) return;
+    this.leaving.abort();
+    this.far.stopLoading();
+    this.plants.stopLoading();
+    this.world.stopLoading();
+    this.reader?.close();
+  }
   /** Keep the renderer when another map goes on drawing on its canvas. */
   override remove(stays = false) {
     if (this.removedNow) return;
     this.removedNow = true;
-    this.leaving.abort();
-    this.reader?.close();
+    this.stopLoading();
     Pace.usual = this.pace.moving;
     if (!--PlaceMap.alive) delete (skyUniforms.uHaze.value as { set?: unknown }).set;
     this.shade.dispose((this as unknown as Inside).scene);

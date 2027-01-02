@@ -4,10 +4,17 @@ import { join, type Stored } from './join.ts';
 import type { Built } from '../town/plots.ts';
 import { MeshoptDecoder } from 'meshoptimizer/meshopt_decoder.module.js';
 
-type Job = { id: number; file: ArrayBuffer; more: [string, ArrayBuffer][] };
+type Job = { id: number; file: ArrayBuffer; more: [string, ArrayBuffer][] } | { id: number; town: Uint8Array };
 
-self.onmessage = async ({ data: { id, file, more } }: MessageEvent<Job>) => {
+self.onmessage = async ({ data }: MessageEvent<Job>) => {
+  const { id } = data;
   try {
+    if ('town' in data) {
+      const { unpack } = await import('../town/unpack.ts');
+      self.postMessage({ id, value: await unpack(data.town) });
+      return;
+    }
+    const { file, more } = data;
     // The browser has unpacked the files by itself (next.config.ts).
     await MeshoptDecoder.ready;
     const transfer: ArrayBuffer[] = [];

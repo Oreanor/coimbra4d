@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { CLOUD_PICTURE } from '../cloudPicture.ts';
 import { atEase, atOnce } from '../breath.ts';
 import type { BaseUniforms } from '../../src/world3d/map/materials.ts';
 import { COMMON } from '../../src/world3d/map/shaders/common.ts';
@@ -212,6 +213,7 @@ function* charting(parts: WaterFaces[]): Generator<void, Chart | null> {
 
 /** the clouds' own numbers (lib/CloudSky.ts): how its picture is laid out and what is written in it */
 const CLOUDS = /* glsl */ `
+  ${CLOUD_PICTURE}
   uniform sampler2D uCloudNow;
   uniform sampler2D uCloudBefore;
   uniform float uCloudFresh;
@@ -223,8 +225,7 @@ const CLOUDS = /* glsl */ `
     vec3 dir = skyward(ray), back = skyAt(dir);
     if (uCloudOn < 0.5) return back;
     vec2 at = vec2(atan(dir.z, dir.x) / 6.28318531 + 0.5, clamp(sqrt(max(asin(clamp(dir.y, 0.0, 1.0)), 0.0) / 1.5707963), 0.0005, 0.9995));
-    vec4 c = textureLod(uCloudNow, at, 0.0);
-    if (uCloudFresh < 1.0) c = mix(textureLod(uCloudBefore, at, 0.0), c, uCloudFresh);
+    vec4 c = cloudPicture(uCloudNow, uCloudBefore, at, uCloudFresh);
     vec3 cloud = uCloudLit * (c.r * c.r * 8.0) + uCloudShade * (c.g * c.g);
     return back * (1.0 - c.a) + mix(cloud, back * c.a, 1.0 - exp(-c.b * c.b * 2.14));
   }
@@ -585,6 +586,7 @@ export function dressWater(water: THREE.ShaderMaterial, _uniforms: BaseUniforms,
   none.needsUpdate = true;
   const own = {
     uRipples: { value: picture(made ??= rippleData(), RIPPLES, RIPPLES, true, by(level, 2, 6, 12)) }, uChart: { value: none }, uChartAt: { value: at },
+    uCloudSector: { value: new THREE.Vector3() },
     uCloudNow: { value: none as THREE.Texture }, uCloudBefore: { value: none as THREE.Texture }, uCloudFresh: { value: 1 }, uCloudLit: { value: new THREE.Color() }, uCloudShade: { value: new THREE.Color() }, uCloudOn: { value: 0 },
   };
   Object.assign(water.uniforms, own);
@@ -689,6 +691,7 @@ export function dressWater(water: THREE.ShaderMaterial, _uniforms: BaseUniforms,
     if (object.parent !== scene && !charted.has(geometry)) meet(scene);
     if (!clouds) return;
     own.uCloudNow.value = clouds.uNow.value ?? none; own.uCloudBefore.value = clouds.uBefore.value ?? none; own.uCloudFresh.value = clouds.uFresh.value;
+    own.uCloudSector.value.copy(clouds.uCloudSector.value);
     own.uCloudLit.value.copy(clouds.uLit.value); own.uCloudShade.value.copy(clouds.uShade.value); own.uCloudOn.value = clouds.uNow.value ? 1 : 0;
   };
   return {

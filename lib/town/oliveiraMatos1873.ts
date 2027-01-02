@@ -19,6 +19,28 @@ const ROWS: readonly (readonly Hole[])[] = [
 
 export const casaArteNova = (h: House, look: Look): Look => {
   const ring = h.outline;
+  // The separate building behind the gate (13885, ticket 1368) has one inferred
+  // row along its full length. The two roof steps must not repeat the entrance.
+  if (h.seed === 1685997565 && ring && h.front?.profile?.parts?.length === 3 && !h.front.ground) {
+    const [a, b] = ring, length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return { ...look, holes(s, i, l) {
+      if (s.edge !== 0) return look.holes(s, i, l);
+      const mid = s.f.at(0, 0, 0), centre = Math.hypot(mid.x - a[0], mid.z - a[1]);
+      // The former continuous elevation ended after eight openings on the rising ground.
+      return look.holes(s, i, length).slice(0, 8).flatMap(o => {
+        const u = o.u + length / 2 - centre, limit = l / 2 - o.half - .18;
+        if (u < -l / 2 || u >= l / 2) return [];
+        const centreU = Math.max(-limit, Math.min(limit, u));
+        if (i || o.pane !== 'door' || !look.land) return [{ ...o, u: centreU }];
+        // The baked land is relative to the floor, rounded to decimetres.
+        // Keep the single inferred doorway clear of both jambs on the rising path.
+        const land = look.land;
+        const over = (offset: number) => { const p = s.f.at(centreU + offset, 0, .5); return land(p.x, p.z); };
+        const y0 = Math.max(o.y0, Math.max(over(-o.half), over(o.half)) + .09);
+        return [{ ...o, u: centreU, y0, y1: y0 + (o.y1 - o.y0), raisedEntry: true }];
+      });
+    } };
+  }
   if (h.seed !== SEED || !ring || !h.front || h.floors !== 2) return look;
   const walls = [0, 1].map(k => {
     const a = ring[k], b = ring[k + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(a[1] - b[1]) / l, (b[0] - a[0]) / l];

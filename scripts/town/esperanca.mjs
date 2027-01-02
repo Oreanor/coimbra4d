@@ -1,3 +1,5 @@
+import { street579 } from './esperanca579.mjs';
+
 // Largo da Senhora da Esperanca. CMC 2021/24, DGT July 2024 and 2025 RGB.
 const shapes={
   292: [2,[[-1051.5,798.8],[-1008.2,817],[-1002.7,803.8],[-1045.6,785.1]]],
@@ -21,6 +23,7 @@ const light=(x,z,w=.75,l=.8)=>({kind:'skylight',corner:[x-w/2,z-l/2],across:[w,0
 
 
 export function esperancaRoofs(plots) {
+  street579(plots);
   function fit(id,floors,eaves,ridge,slopes,items={}) {
     const o=plots[id], [edge,expected]=shapes[id];
     if (!o || o.front || o.seen || o.cleared || o.edge!=null || JSON.stringify(o.ring)!==JSON.stringify(expected)) return;

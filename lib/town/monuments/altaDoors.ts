@@ -1,3 +1,5 @@
+import { complexPoint, within, VOLUMES } from './medievalVolumes.ts';
+import { SE_SILL } from './seVelhaWalk.ts';
 import { hasChoir } from './seStairs.ts';
 import { drawStairs } from './seStairsMesh.ts';
 import { facade, turned } from './medievalKit.ts';
@@ -59,6 +61,47 @@ function withCourtDoorsInner(draw: Builder): Builder {
       // At the old cathedral the open porch has jambs of its own: the lining begins behind the leaves.
       const porch = isPorch(room.box);
       const b = m.kind === 'canonsCloister' && axis === 'z' ? Math.min(0, end) : porch ? sill : end;
+      // The collision route continues into the walk. Its last landing is
+      // drawn with the cloister so its lining ends on the oblique wall.
+      if(m.id==='se-velha' && room===routes.at(-1))continue;
+      if(m.id==='se-velha-cloister' && axis==='cut'){
+        const landing=access('se-velha',year).at(-1)!;
+        const {box:[start,left,,right],level:floor,ceiling:top}=landing;
+        // standing() draws the wall in the surveyed frame, but pierce()
+        // cuts it in the rounded placement of the monument (3.4 cm apart).
+        const {front,face}=VOLUMES.seVelhaCloister;
+        const origin=complexPoint('seVelhaCloister',m,0,0,0);
+        const angle=face*Math.PI/180;
+        const wall=-14.7+(front[0]-origin.x)*Math.cos(angle)+(front[1]-origin.z)*Math.sin(angle);
+        const a=complexPoint('seVelhaCloister',m,wall,0,t);
+        const c=complexPoint('seVelhaCloister',m,wall,0,b);
+        const slope=(c.x-a.x)/(c.z-a.z);
+        const edge=(z:number,y:number)=>v3(a.x+(z-a.z)*slope,y,z);
+        const joint=within('seVelhaCloister',kit,m,ground).kit;
+        const low=floor+VOLUMES.seVelha.floor!-SE_SILL, high=top+VOLUMES.seVelha.floor!-SE_SILL;
+        // The old cut stops just short of the last jamb.
+        const endZ=Math.min(right,c.z);
+        joint.material='stoneOld';
+        for(const [z,sign] of [[left,1],[endZ,-1]]){
+          const from=sign===1?left:right;
+          joint.quad(v3(start,low,from),edge(z,low),edge(z,high),v3(start,high,from),v3(0,0,sign));
+        }
+        for(const [y,normal] of [[low,up],[high,down]] as const){
+          joint.material=y===low?'paving':'stoneOld';
+          joint.quad(v3(start,y,left),edge(left,y),edge(endZ,y),v3(start,y,right),normal);
+        }
+        // Restore only the margin of the rectangular cut around the opening.
+        joint.material='plaster';
+        const patch=(u:number,v:number,y:number)=>{
+          const head=ceiling+(m.floor??VOLUMES.seVelhaCloister.floor)-SE_SILL;
+          if(v>u)joint.quad(edge(u,y),edge(v,y),edge(v,head),edge(u,head),v3(1,0,0));
+        };
+        patch(a.z,left,low);
+        patch(left,endZ,high);
+        patch(endZ,c.z,low);
+        kit.material='paving';
+        kit.quad(v3(wall,level,t),v3(r,level,t),v3(r,level,b),v3(wall,level,b),up);
+      }
       if(axis==='cut')continue;
       // Only remove the low breast wall between the existing shafts.
       // No tunnel walls or lintel across the open arcade.

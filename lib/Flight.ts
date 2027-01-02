@@ -146,6 +146,8 @@ export class Flight {
 
   private along(t: number, still = this.still) { return ease((t - still) / (1 - 2 * still)); }
   private levelAt(t: number) { return t < 0.5 ? mix(this.from.altitude, this.high, ease(t / 0.5)) : mix(this.high, this.to.altitude, ease((t - 0.5) / 0.5)); }
+  /** Only on the way down: a short flight may start close to its end but climb far above it. */
+  get landing() { return this.spent >= this.seconds / 2 ? this.to : undefined; }
   /** Over what place one is when `k` of the way is done: straight at it, and round it to its front only when near. */
   private over(k: number): LngLat {
     const off = mix(this.off0, this.off1, k), side = (this.side0 + this.turn * k * k) * RAD;

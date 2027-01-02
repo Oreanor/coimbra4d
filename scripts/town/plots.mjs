@@ -9,6 +9,7 @@
 // known of: every house of that year keeps its place here, with its looks, as long as its street and its quarter are there already and nothing else stands on it, and
 // only what is left free gets plots of its own. Before 1100 there were houses of another sort, round courts. A few reuse earlier plots.
 import { asSurveyed, isSame, sameFront } from './sameFronts.mjs';
+import { STEPS, TROD } from '../../lib/town/closes1185.ts';
 import { doorOf } from '../../lib/town/houses.ts';
 import { deckOf } from '../../lib/town/ways.ts';
 import { ROUND } from '../../lib/reach.ts';
@@ -359,6 +360,15 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     // The early Calçada arch spans a street already reserved above.
     // The piers abut the houses. Do not clear the neighbouring lots.
     if (m.id === 'portagem-door') continue;
+    // Reserve the stairs and the path, including the landings. The display
+    // rectangle also covers four reviewed plots on Sobre Ribas (1081).
+    if (m.id === 'garden-1185-ribas-steps') {
+      for (const [line, half] of [[[STEPS.from, STEPS.to], STEPS.wide / 2 + 0.12], [TROD, 0.75 + 0.12]]) {
+        grid.stroke([line[0]], half, BUILDING);
+        grid.stroke(line, half, BUILDING);
+      }
+      continue;
+    }
     if (m.look?.snug && m.outline) { grid.fill(m.outline, BUILDING); continue; } // (look.snug: wedged in between its neighbours, whose walls it leans on: nothing more than its own plot is kept free)
     const a = m.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), [w, d] = m.size, at = (u, v) => [m.at[0] + oz * u - ox * v, m.at[1] - ox * u - oz * v], e = Number(m.look?.yard ?? 1.2), free = Number(m.look?.clear ?? 2.5); // (look.yard: how far none may stand on its other sides; look.clear: how far no house may stand before its front, m)
     grid.fill([at(-w / 2 - e, -free), at(w / 2 + e, -free), at(w / 2 + e, d + e), at(-w / 2 - e, d + e)], BUILDING);
@@ -591,6 +601,11 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     const marcos = year === 2026 && outlineSeed(o.m) === 687345073 && o.floors === 1 &&
       JSON.stringify(o.ring) === '[[-149.9,-129.3],[-151.7,-132.5],[-155.8,-129.7],[-154,-126.5]]' &&
       cells === on[FREE] + on[LOW] + on[STREET] && streets.some(s => s.id === 'beco-de-sao-marcos');
+    // Nogueira 13881 (1369). All 15 cells of the surviving street wall fall
+    // inside the nominal 7 m street band, clear of the actual road axis.
+    const nogueira = year === 2026 && o.front?.retained === 'level' && outlineSeed(o.m) === 1802486806 &&
+      JSON.stringify(o.ring) === '[[-475.2,-264.1],[-483.4,-253.1],[-483,-252.8],[-474.8,-263.8]]' &&
+      cells === on[FREE] + on[LOW] + on[STREET] && streets.some(s => s.id === 'rua-da-nogueira');
     // Rua das Flores 21-23 (7876), 3.7 m wide: it shares both long walls exactly, only the grid lays them over each other.
     const flores = year >= 1873 && outlineSeed(o.m) === 78996869;
     // The low house at the end of the Marianos (2279): the hospital is kept free as a rectangle, wider there than its walls.
@@ -598,7 +613,7 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     // Rua de Dom João (2671, ticket 692): the street goes through the ground floor of this house.
     // The café of Praça da República (2344) stands on the paving laid round it (`praca-da-republica-garden-end`).
     const over = year === 2026 && [1689169890, 1749045585].includes(outlineSeed(o.m));
-    if (!cells || named > cells * (mariano ? 0.35 : 0.25) || (!santaJusta && !marcos && !over && cells - on[FREE] - on[LOW] > cells * (sure ? 0.6 : 0.4)) || wall > cells * (year < 1873 && !known ? 0 : 0.25)) continue;
+    if (!cells || named > cells * (mariano ? 0.35 : 0.25) || (!santaJusta && !marcos && !nogueira && !over && cells - on[FREE] - on[LOW] > cells * (sure ? 0.6 : 0.4)) || wall > cells * (year < 1873 && !known ? 0 : 0.25)) continue;
     if (marcos && !o.front) o = { ...o, edge: 3, front: { from: 2026, wall: 'white', ground: 'd', roof: 'flat',
       sides: Object.fromEntries([1, 2, 3].map(i => [i, { ground: '-', rows: [] }])),
       profile: { eaves: 70.99, ridge: 70.99, fullDepth: true } } };

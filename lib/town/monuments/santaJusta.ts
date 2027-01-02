@@ -162,6 +162,7 @@ function crest(kit: MeshKit, f: Facade, detail: Detail) {
   plate(rear, line, 0, 0, [0, y + 1.2], false);
   if (detail < 2) {
     f.block(-1.5, 1.5, y + 2.98, y + 3.2, -0.62, 0.16);
+    rear.panel(-1.5, 1.5, y + 2.98, y + 3.2, 0.12);
     for (const [g, d] of [[f, 0], [rear, 0]] as const) plate(g, [[-1.3, y + 3.2], [-0.95, y + 3.55], [-0.4, y + 3.85], [0.4, y + 3.85], [0.95, y + 3.55], [1.3, y + 3.2]], -0.25, d, [0, y + 3.45], g === f);
     const oval = (a: number, b: number, n: number): Pt[] => Array.from({ length: n }, (_, k) => { const t = -k / n * Math.PI * 2; return [a * Math.cos(t), y + 1.6 + b * Math.sin(t)]; });
     const n = detail ? 8 : 20;

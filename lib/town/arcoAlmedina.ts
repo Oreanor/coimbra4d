@@ -2,7 +2,9 @@ import type { House } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { facade, type Detail } from '../../src/world3d/landmarks/parts.ts';
-import { almedinaShop, SHOP } from './almedinaShop.ts';
+import { almedinaShop, SHOP, TRUE } from './almedinaShop.ts';
+import { ENTRY } from './almedinaFronts.ts';
+import { yellowBlank } from './almedinaStair.ts';
 
 // Edge numbers refer only to the six surveyed outlines in trace/arco-almedina.
 // The heights are the highest neighbouring roof at the opening, including
@@ -59,9 +61,15 @@ export function almedinaLook(h:House,look:Look):Look {
     }
     const row=look.holes(side,i,l);
     if (k==null) return row;
+    if (yellowBlank(h,k)) return []; // (drawn by almedinaStair.ts)
     if (h.seed===916084493 && k===0 && i===3 && l>2.1)
       return [-.47,.47].map((u):Hole=>({u,half:.28,y0:.89,y1:1.88,
         pane:'casement',frame:'white',grid:[3,3],sill:true}));
+    // Beside the tower the paving climbs over the floor of the corner shop.
+    if (h.seed===916084493 && !i && limits[k]==null && look.land) return row.map(o=>{
+      const high=Math.max(...[-1,0,1].map(t=>{const p=side.f.at(o.u+t*o.half,0,.15);return look.land!(p.x,p.z);}));
+      return high>o.y0+.08 && high<1 ? {...o,y0:high+.03,raisedEntry:true} : o;
+    });
     const base=h.floor+style.floors.slice(0,i).reduce((a,b)=>a+b,0);
     if (h.seed===2031687838 && k===8) return row.filter(o=>base+o.y0>49.13);
     if (h.seed===2031687838 && k===10)
@@ -77,24 +85,30 @@ export function almedinaLook(h:House,look:Look):Look {
     if (h.seed===2031687838 && k===4 && i<2)
       return row.map(o=>({...o,u:o.u< -2 ? -4.27 : o.u<0 ? -2.63 : Math.max(o.u,1.56)}));
     // Nos. 21–25, west face immediately beside the tower (CMC pp. 11–12).
-    // Right of the middle the openings are measured on two photographs of 2025
-    // (ticket 221); farther left the inventory gives their number only.
+    // Measured anew on a photograph of 2025 and a round panorama of 2019
+    // (ticket 1426): the paving lies lower than the relief, and so do they.
+    // The two balcony doors of the first floor are drawn by almedinaFronts.ts.
     if (h.seed===1496646616 && k===9) {
       const y=(v:number)=>v-style.floors.slice(0,i).reduce((a,b)=>a+b,0);
-      if (!i) return [{u:-1.35,half:1.55},SHOP.low].map(({u,half}):Hole=>{
-        const p=side.f.at(u,0,.5), street=look.land?.(p.x,p.z) ?? 0;
-        return {u,half,y0:street+.04,y1:SHOP.low.top,pane:'shop',frame:'stone',
-          fanlight:true,surveyedEntry:true,raisedEntry:true};
-      });
-      const old=row.filter(o=>o.u+o.half< -4.4);
+      if (!i) {
+        const p=side.f.at(SHOP.low.u,0,.5), street=look.land?.(p.x,p.z) ?? 0;
+        const {niche,window}=ENTRY, low=(v:number)=>v-h.floor;
+        return [{u:niche.u,half:niche.half,y0:low(niche.foot),y1:low(niche.head),pane:'dark',
+            recess:.9,own:true,surveyedEntry:true,raisedEntry:true},
+          {u:window.u,half:window.half,y0:low(window.foot),y1:low(window.head),pane:'plain',
+            own:true,lowSill:true,frame:'dark',grid:[2,1]},
+          {u:SHOP.low.u,half:SHOP.low.half,y0:street+.04,y1:TRUE(SHOP.low.top),pane:'shop',
+            frame:'stone',fanlight:true,surveyedEntry:true,raisedEntry:true}];
+      }
       const sash=(u:number,half:number,y0:number,y1:number):Hole=>({u,half,y0:y(y0),y1:y(y1),
         pane:'sash',frame:'stone',grid:[3,4],sill:true});
-      const door=(u:number,y1:number):Hole=>({u,half:.5,y0:.04,y1:y(y1),
+      const door=(u:number,y1:number):Hole=>({u,half:.53,y0:.33,y1:y(y1),
         pane:'casement',frame:'stone',grid:[2,3],balcony:'iron'});
-      if (i===1) return [...old,door(-2.1,5.5),{u:SHOP.high.u,half:SHOP.high.half,
-        y0:y(3.25),y1:y(SHOP.high.top),pane:'casement',colour:'limeGarnet',grid:[8,4]}];
-      if (i===2) return [...old,sash(-3.55,.5,7,8.25),sash(-1.4,.5,7,8.25),sash(4.8,.53,7.28,8.55)];
-      return [...old,door(-3.5,11.3),door(-1.1,11.3),sash(4.8,.5,10.5,11.55)];
+      // The upper light begins under this floor: the shop front draws the strip below.
+      if (i===1) return [{u:SHOP.high.u,half:SHOP.high.half,y0:.04,y1:y(TRUE(SHOP.high.top)),
+        pane:'casement',colour:'limeGarnet',grid:[8,4]}];
+      if (i===2) return [sash(-4.6,.45,6.78,8.13),sash(-1.81,.46,6.78,8.13),sash(4.65,.48,6.83,8.18)];
+      return [door(-4.65,11.63),door(-1.68,11.63),sash(4.67,.5,10.23,11.58)];
     }
     if (office && k===0 && i) {
       // Recessed rectangular glazing on the passage side. Arco Pequeno
@@ -123,8 +137,8 @@ export function almedinaTrim(kit:MeshKit,h:House,look:Look,detail:Detail=0) {
     if (detail) return;
     // The round light between the storeys.
     const saved=kit.material,n=16;
-    const at=(i:number,r:number,d:number)=>f.at(1.6+r*Math.cos(i*Math.PI*2/n),
-      h.floor+7.55+r*Math.sin(i*Math.PI*2/n),d);
+    const at=(i:number,r:number,d:number)=>f.at(1.43+r*Math.cos(i*Math.PI*2/n),
+      h.floor+7.46+r*Math.sin(i*Math.PI*2/n),d);
     for(let i=0;i<n;i++) {
       kit.material='stone';
       kit.quad(at(i,.15,.05),at(i,.24,.05),at(i+1,.24,.05),at(i+1,.15,.05),f.out);
@@ -158,6 +172,7 @@ export function almedinaTrim(kit:MeshKit,h:House,look:Look,detail:Detail=0) {
   const saved=kit.material,up=v3(0,1,0);
   kit.material='white';
   for (const [i,[x,z]] of h.outline.entries()) {
+    if (i===1) continue; // (towards the square the attic has its own roof edge: almedinaFronts.ts)
     const [u,v]=h.outline[(i+1)%h.outline.length];
     kit.beam(v3(x,44.93,z),v3(u,44.93,v),.15,.42,up,[true,true]);
   }

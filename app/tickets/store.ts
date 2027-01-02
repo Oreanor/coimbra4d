@@ -28,8 +28,16 @@ export async function readTicket(id:number):Promise<Ticket|null> {
 export async function readTickets():Promise<Ticket[]> {
   const names = await readdir(/* turbopackIgnore: true */ root(),{recursive:true});
   const ids = names.map(path => /^\d{4,}[\\/](\d{4,})\.json$/.exec(path)?.[1]).filter(id => id !== undefined);
-  const rows = await Promise.all(ids.map(id => readTicket(Number(id))));
-  return rows.filter(row => row !== null).sort((a,b) => a.id-b.id);
+  const rows: Ticket[] = [];
+  let next = 0;
+  // Bound open files even for a board with thousands of entries.
+  await Promise.all(Array.from({ length: Math.min(32, ids.length) }, async () => {
+    while (next < ids.length) {
+      const row = await readTicket(Number(ids[next++]));
+      if (row) rows.push(row);
+    }
+  }));
+  return rows.sort((a,b) => a.id-b.id);
 }
 
 export async function writeTicket(row:Ticket) {

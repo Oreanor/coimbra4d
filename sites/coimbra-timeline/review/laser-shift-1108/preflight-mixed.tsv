@@ -1,0 +1,138 @@
+year	seed	key	where	n	stay_m	move_m	mark_decision	why
+2026	1119162969	1s5o8pz	profile.parts	762	0.294	0.278	true	по лазеру
+2026	1119162969	u3m8w8	profile.parts	809	0.145	0.247	false	по участку или снимку
+2026	1119162969	1pt70a5	profile.parts	525	0.206	0.284	false	по участку или снимку
+2026	1119162969	1704px6	profile.parts					плоская
+2026	1119162969	1hwipyg	profile.parts					плоская
+2026	1119162969	1vkfzyy	profile.parts	53	0.235	0.277	false	по участку или снимку
+2026	229899330	z28jud	profile.parts	394	0.107	0.134	false	по участку или снимку
+2026	229899330	1i4gg3b	profile.parts	446	0.11	0.094	true	по лазеру
+2026	229899330	1qu1l8n	profile.parts	49	0.101	0.131	false	по участку или снимку
+2026	229899330	ip6tk6	profile.parts					плоская
+2026	962798796	z7jwlx	lidar.parts	153	0.083	0.073	true	по лазеру
+2026	962798796	1fhswp3	lidar.parts	177	0.094	0.098	false	по участку или снимку
+2026	962798796	1reutjp	lidar.parts	199	0.1	0.1	false	по участку или снимку
+2026	962798796	2ect20	lidar.parts	234	0.121	0.106	true	по лазеру
+2026	960570836	t3rchb	profile.parts					плоская
+2026	960570836	14a6ize	profile.parts					плоская
+2026	960570836	kb8w4s	profile.parts	136	0.219	0.332	false	по участку или снимку
+2026	960570836	1lveiob	profile.parts	189	0.624	0.333	true	по лазеру
+2026	16605824	lj91l8	lidar.parts	239	0.169	0.101	true	по лазеру
+2026	16605824	1bgjdy6	lidar.parts	120	0.148	0.109	true	по лазеру
+2026	16605824	g22wmj	lidar.parts	17	0.076	0.15	false	по участку или снимку
+2026	446348946	a7a5gx	profile.parts	96	0.195	0.203	false	по участку или снимку
+2026	446348946	1x408hv	profile.parts	0	0	0	true	мало точек
+2026	446348946	1509x9n	profile.parts	60	0.344	0.321	true	по лазеру
+2026	446348946	1xxmppi	profile.parts					плоская
+2026	1445630680	x5goez	profile.parts	282	0.291	0.091	true	по лазеру
+2026	1445630680	arap8m	profile.parts	33	0.113	0.13	false	по участку или снимку
+2026	1370393091	6v3vf4	lidar.parts	36	0.277	0.294	false	по участку или снимку
+2026	1370393091	4wc8k0	lidar.parts	223	0.338	0.108	true	по лазеру
+2026	1325127164	19oyq9r	lidar.parts	102	0.285	0.279	true	по лазеру
+2026	1325127164	1ecmn54	lidar.parts	172	0.226	0.293	false	по участку или снимку
+2026	1421027821	1c7iaxj	lidar.parts	249	0.371	0.226	true	по лазеру
+2026	1421027821	qdfk1u	lidar.parts	8	0.032	0.061	false	по участку или снимку
+2026	1844490144	19j7chl	profile.parts	136	0.166	0.114	true	по лазеру
+2026	1844490144	13vehse	profile.parts	105	0.218	0.228	false	по участку или снимку
+2026	220769942	knvche	lidar.parts	57	0.172	0.313	false	по участку или снимку
+2026	220769942	1kzphb5	lidar.parts	180	0.296	0.249	true	по лазеру
+2026	580632819	1b8hj4m	profile.parts	19	0.158	0.322	false	по участку или снимку
+2026	580632819	62kxb9	profile.parts	48	0.263	0.19	true	по лазеру
+2026	580632819	g90a2w	profile.parts	16	0.677	0.478	true	по лазеру
+2026	580632819	gm20uf	profile.parts					плоская
+2026	580632819	1vccmuw	profile.parts	47	0.159	0.142	true	по лазеру
+2026	580632819	1ln8geq	profile.parts					плоская
+2026	2068787191	1hlj1i0	profile.parts	83	0.206	0.133	true	по лазеру
+2026	2068787191	1v1eutz	profile.parts	8	0.105	0.078	true	по лазеру
+2026	2068787191	7y2ihx	profile.parts	19	0.259	0.135	true	по лазеру
+2026	2068787191	a1h23g	profile.parts	31	0.22	0.108	true	по лазеру
+2026	2068787191	1gh0ent	profile.parts	23	0.137	0.152	false	по участку или снимку
+2026	834385867	lohy1p	profile.parts	30	0.425	0.665	true	не сходится с лазером
+2026	834385867	1smq9oh	profile.parts	131	0.336	0.357	false	по участку или снимку
+2026	834385867	4vvqaj	profile.parts	39	0.372	0.365	true	по лазеру
+2026	1996668460	vimuiy	profile.parts	97	0.151	0.14	true	по лазеру
+2026	1996668460	18ydgct	profile.parts	70	0.137	0.138	false	по участку или снимку
+2026	1996668460	xn4go9	profile.parts	15	0.149	0.205	false	по участку или снимку
+2026	1714378098	1kcgppl	profile.parts	75	0.397	0.143	true	по лазеру
+2026	1714378098	k163ej	profile.parts	42	0.088	0.06	true	по лазеру
+2026	1714378098	1j7us4w	profile.parts	29	0.329	0.132	true	по лазеру
+2026	1714378098	1m91dp1	profile.parts	21	0.18	0.261	false	по участку или снимку
+2026	1887300327	vzvvba	profile.parts	130	0.103	0.069	true	по лазеру
+2026	1887300327	1tj8ljf	profile.parts	23	0.328	0.328	false	по участку или снимку
+2026	1054876350	e05tby	profile.parts	124	0.283	0.368	false	по участку или снимку
+2026	1054876350	renf2g	profile.parts	25	0.22	0.177	true	по лазеру
+2026	1054876350	1rvfw48	profile.parts					плоская
+2026	121539049	11nu8lt	profile.parts	16	0.329	0.148	true	по лазеру
+2026	121539049	1oq8iqn	profile.parts	129	0.428	0.49	false	по участку или снимку
+2026	121539049	11s496g	profile.parts	4	0.054	0.107	true	мало точек
+2026	1093771494	1aavikc	lidar.parts	35	0.155	0.197	false	по участку или снимку
+2026	1093771494	1ob0eqc	lidar.parts	39	0.208	0.154	true	по лазеру
+2026	1093771494	pahfik	lidar.parts					плоская
+2026	1692629121	dl6m4s	profile.parts					плоская
+2026	1692629121	16vc31c	profile.parts	53	0.051	0.047	true	по лазеру
+2026	1692629121	1mvgsds	profile.parts	53	0.047	0.055	false	по участку или снимку
+2026	434112590	15ev99q	profile.parts	130	0.235	0.218	true	по лазеру
+2026	434112590	11a34i3	profile.parts	16	0.556	0.566	false	по участку или снимку
+2026	434112590	1a7vphu	profile.parts	5	0.391	0.384	true	мало точек
+2026	186414531	1jz96l1	lidar.parts	96	0.338	0.437	false	по участку или снимку
+2026	186414531	514eiz	lidar.parts	34	0.237	0.221	true	по лазеру
+2026	1280390583	lssu0p	lidar.parts	33	0.561	0.58	false	по участку или снимку
+2026	1280390583	19iz8b8	lidar.parts	18	0.276	0.165	true	по лазеру
+2026	1280390583	1tlxz6i	lidar.parts	76	0.323	0.276	true	по лазеру
+2026	1504731740	1yzbaqo	lidar.parts	109	0.212	0.211	true	по лазеру
+2026	1504731740	d1s4w4	lidar.parts	10	0.121	0.191	false	по участку или снимку
+2026	1504731740	wlm6yo	lidar.parts					плоская
+2026	826733570	uj054l	profile.parts	69	0.313	0.232	true	по лазеру
+2026	826733570	1x6ezpp	profile.parts	33	0.094	0.096	false	по участку или снимку
+2026	1520729658	lwevr2	profile.parts	69	0.377	0.31	true	по лазеру
+2026	1520729658	1k778fg	profile.parts	15	0.366	0.384	false	по участку или снимку
+2026	1520729658	1gnm899	profile.parts					плоская
+2026	1679807748	1gi3f8s	profile.parts	17	0.071	0.069	true	по лазеру
+2026	1679807748	5b3am8	profile.parts	14	0.268	0.126	true	по лазеру
+2026	1679807748	1m24sk3	profile.parts	62	0.124	0.132	false	по участку или снимку
+2026	117949085	5gzdbi	profile.parts					плоская
+2026	117949085	14xd15y	profile.parts	1	0.38	0.115	true	мало точек
+2026	117949085	7wjyw0	profile.parts					плоская
+2026	117949085	9cfyuf	profile.parts	17	0.528	0.353	true	по лазеру
+2026	117949085	j3mi03	profile.parts	43	0.533	0.563	false	по участку или снимку
+2026	883140265	7sghi1	lidar.parts	84	0.322	0.173	true	по лазеру
+2026	883140265	19z4u0l	lidar.parts	9	0.287	0.15	true	по лазеру
+2026	1223601305	1qwweey	profile.parts	42	0.406	0.436	false	по участку или снимку
+2026	1223601305	18xyi03	profile.parts	37	0.114	0.065	true	по лазеру
+2026	1432058410	hkem	lidar.parts	24	0.253	0.156	true	по лазеру
+2026	1432058410	1cjpxqv	lidar.parts	45	0.276	0.293	false	по участку или снимку
+2026	1868270423	83f5yi	lidar.parts	44	0.256	0.24	true	по лазеру
+2026	1868270423	19de6r6	lidar.parts	11	0.057	0.127	false	по участку или снимку
+2026	1868270423	149mcen	lidar.parts	13	0.339	0.372	false	по участку или снимку
+2026	1976163486	155ztnw	profile.parts	60	0.295	0.187	true	по лазеру
+2026	1976163486	1frd948	profile.parts	15	0.272	0.285	false	по участку или снимку
+2026	100258571	dzirmm	profile.parts	15	0.222	0.224	false	по участку или снимку
+2026	100258571	16117vu	profile.parts					плоская
+2026	100258571	1y322az	profile.parts	21	0.17	0.148	true	по лазеру
+2026	282019574	h4d9o0	profile.parts	23	0.389	0.258	true	по лазеру
+2026	282019574	41ms1t	profile.parts	10	0.085	0.086	false	по участку или снимку
+2026	282019574	54pttp	profile.parts	32	0.178	0.186	false	по участку или снимку
+2026	1732127455	asnquj	measured	58	0.106	0.115	false	по участку или снимку
+2026	522720333	80pyzx	profile.parts	24	0.222	0.187	true	по лазеру
+2026	522720333	w9x7nw	profile.parts	37	0.122	0.15	false	по участку или снимку
+2026	1460446257	1lhkviu	lidar.parts	29	0.372	0.427	false	по участку или снимку
+2026	1460446257	4wqfs3	lidar.parts	19	0.128	0.061	true	по лазеру
+2026	603028815	12mlccv	lidar.parts	9	0.057	0.09	false	по участку или снимку
+2026	603028815	17zjado	lidar.parts	2	0.521	0.542	true	мало точек
+2026	603028815	bv512t	lidar.parts	0	0	0	true	мало точек
+2026	603028815	192hhsi	lidar.parts	30	0.205	0.107	true	по лазеру
+2026	1503164104	ony8qu	lidar.parts	21	0.302	0.128	true	по лазеру
+2026	1503164104	fa89mg	lidar.parts	25	0.16	0.171	false	по участку или снимку
+2026	1431237713	3yzlaa	profile.parts	23	0.087	0.049	true	по лазеру
+2026	1431237713	1ko6tod	profile.parts	15	0.154	0.162	false	по участку или снимку
+2026	1587551072	4pyuof	lidar.compound	27	0.05	0.059	false	по участку или снимку
+2026	1587551072	tuzu1p	measured	27	0.049	0.041	true	по лазеру
+2026	1746274510	6bbhpd	lidar.parts	4	0.037	0.174	false	мало точек
+2026	1746274510	1pdnvty	lidar.parts	1	0.096	0.014	true	мало точек
+1934	117949085	5gzdbi	profile.parts					плоская
+1934	117949085	14xd15y	profile.parts	1	0.38	0.115	true	мало точек
+1934	117949085	7wjyw0	profile.parts					плоская
+1934	117949085	9cfyuf	profile.parts	17	0.528	0.353	true	по лазеру
+1934	117949085	j3mi03	profile.parts	43	0.533	0.563	false	по участку или снимку
+1934	1732127455	asnquj	measured	71	0.149	0.148	true	по лазеру
+1873	1732127455	asnquj	measured	71	0.149	0.148	true	по лазеру

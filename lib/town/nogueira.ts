@@ -4,6 +4,39 @@ import { elevation, roofFaces, roofHeight, wallProfile } from './roofPlanes.ts';
 import { deck, faceOf } from './monuments/estrela.ts';
 import { v3 } from '../../src/world3d/landmarks/meshKit.ts';
 
+// 13881, June 2026, from Rua Pedro Olaio. The two frames stand behind the
+// masonry piers. The beam sizes and the run into the site are estimates.
+export function nogueiraProps(kit:MeshKit,ring:readonly P[],base:number,foot:number,levels:readonly number[],detail:Detail) {
+  if (detail===2 || ring.length!==4 || levels.length!==3 ||
+      ring[0][0]!==-475.2 || ring[0][1]!==-264.1 || ring[1][0]!==-483.4 || ring[1][1]!==-253.1) return;
+  const {f,half}=faceOf(kit,ring[0],ring[1]);
+  // The four blocked arches still have their projecting keys.
+  if (detail===0) {
+    kit.material='stone';
+    const bay=(half-.2)/2;
+    for (const k of [-1.5,-.5,.5,1.5]) {
+      const u=k*bay;
+      const key=(y:number,r:number)=>[f.at(u-r,y,0),f.at(u+r,y,0),f.at(u+r,y,.14),f.at(u-r,y,.14)];
+      kit.loft(key(base+2.98,.11),key(base+3.26,.17),[true,true]);
+    }
+  }
+  const low=base+levels[0]-.62, mid=base+levels[0]+levels[1]-.22, high=mid+levels[2];
+  const normal=f.at(1,0,0).sub(f.at(0,0,0));
+  kit.material='rust';
+  // The lowest tie runs below the two pairs of projecting balcony brackets.
+  f.block(-half+.16,half-.16,low-.09,low+.09,0,.15);
+  for(const y of [low,mid,high])
+    kit.beam(f.at(-half+.16,y,-.59),f.at(half-.16,y,-.59),.19,.18,f.out,[true,true]);
+  const back=4.75;
+  for(const u of [-(half-.2)/2,(half-.2)/2]) {
+    kit.beam(f.at(u,foot-.5,-.75),f.at(u,high,-.75),.18,.18,normal,[true,true]);
+    kit.beam(f.at(u,foot-.5,-back),f.at(u,mid,-back),.18,.18,normal,[true,true]);
+    for(const y of [low,mid]) kit.beam(f.at(u,y,-back),f.at(u,y,-.75),.18,.17,normal,[true,true]);
+    for(const [a,b] of [[low,mid],[mid,high]])
+      kit.beam(f.at(u,a,-back),f.at(u,b,-.75),.18,.18,normal,[true,true]);
+  }
+}
+
 // 107, Rua da Nogueira. The ring follows the observed two-storey shops;
 // only the outer corner along Carmo and Pedro Olaio carries the upper rows.
 export function nogueiraCourt(path:readonly number[],outline:P[]) {

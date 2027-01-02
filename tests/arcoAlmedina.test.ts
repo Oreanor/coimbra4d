@@ -4,6 +4,10 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { buildHouse, openings } from '../lib/town/houses.ts';
+import { squareLevel } from '../lib/town/almedinaSquare.ts';
+import { almedinaFronts, ENTRY, FRONTS, isAlmedinaFront, OFFICE } from '../lib/town/almedinaFronts.ts';
+import { GABLE, isYellow, STAIR, stairFloors, YELLOW, YELLOW_LIGHTS, yellowFront, yellowPlot } from '../lib/town/almedinaStair.ts';
+import { PALETTE } from '../lib/town/palette.ts';
 import type { House } from '../lib/town/city.ts';
 import { groundOf } from '../scripts/town/ground.mjs';
 import { withVolumes } from '../scripts/town/volumes.mjs';
@@ -56,7 +60,73 @@ test('Tower wall returns clear frames and railings below their crowns', () => {
   const rail=face(2031687838,4).floors[1];
   assert.equal(rail.length,4);
   assert.ok(rail.every(w=>w.balcony && (w.u+w.half+.32 < -1.77 || w.u-w.half-.32 > .63)));
-  assert.equal(face(1496646616,9).floors[0].filter(w=>w.pane==='shop' && w.half>1.5).length,2);
+});
+
+test('The wall on the little square has its niche, its window and the shop, each over the paving (ticket 1426)', () => {
+  const h=house(1496646616), rows=face(1496646616,9).floors, low=rows[0];
+  assert.deepEqual(low.map(w=>w.pane),['dark','plain','shop']);
+  assert.ok(Math.abs(low[0].u-ENTRY.niche.u)<.01 && Math.abs(low[1].u-ENTRY.window.u)<.01);
+  // from the middle of the wall: the paving 0.5 m before it, 30.7 to 30.95 by the laser
+  for (const w of low) {
+    const street=squareLevel(-259.3+.066*(w.u+6.86)-.5,7.1+.998*(w.u+6.86));
+    assert.ok(street>30.65 && street<31 && h.floor+w.y0>street && h.floor+w.y0<street+.4, `${w.u} ${street} ${h.floor+w.y0}`);
+  }
+  assert.ok(low.every((w,i)=>!i || w.u-w.half>low[i-1].u+low[i-1].half+.2));
+  assert.deepEqual(rows.map(row=>row.length),[3,1,3,3]);
+  assert.ok(Math.abs(h.floor+low[2].y1-34.95)<.1,'the head of the lower light on the photograph of 2025');
+});
+
+test('The three blank walls on the square have their fronts, from the paving to under their roofs (tickets 1426 and 1427)', () => {
+  for (const seed of [FRONTS.book,FRONTS.pink,FRONTS.office]) {
+    const h=all.find(h=>h.seed===seed)!;
+    assert.ok(isAlmedinaFront(h,2026) && !isAlmedinaFront(h,1934));
+    for (const detail of [0,1,2] as const) {
+      const kit=new MeshKit(); almedinaFronts(kit,h,detail);
+      let count=0, low=Infinity, high=-Infinity;
+      for (const [matter,part] of kit.finish()) {
+        assert.ok(matter in PALETTE,matter);
+        const p=part.getAttribute('position');count+=p.count/3;
+        for(let i=0;i<p.count;i++) {
+          assert.ok(Number.isFinite(p.getX(i)+p.getY(i)+p.getZ(i)));
+          low=Math.min(low,p.getY(i));high=Math.max(high,p.getY(i));
+        }
+        part.dispose();
+      }
+      assert.ok(count>0 && count<[6000,1600,400][detail],`${seed} ${detail}: ${count}`);
+      if (!detail) assert.ok(low<30.6 && high>41,`${seed}: ${low} ${high}`);
+    }
+  }
+  // the cornice where the laser of 2024 has it, the stone rows under it and clear of each other
+  const [a,b]=OFFICE.rows;
+  assert.ok(Math.abs(OFFICE.cornice[1]-42.2)<.1 && b[3]<OFFICE.cornice[0]-.5 && a[3]<b[2]-.5 && OFFICE.portal[3]<a[2]-.3);
+});
+
+test('The stair by the tower climbs to the green door of the yellow house at the corner the map leaves out (ticket 1460)', () => {
+  const raw=house(YELLOW), h=yellowPlot(raw), o=h.outline!;
+  assert.ok(isYellow(h,2026) && !isYellow(raw,2026) && yellowPlot(h)===h);
+  assert.deepEqual(o.slice(2,5),raw.outline!.slice(2,5));
+  // the roof where the laser of 2024 has it: the gable, the eaves by the corner, the pitch behind
+  const {slopes,groups}=h.lidar!.compound!, over=(x:number,z:number)=>Math.max(...groups!.map(g=>Math.min(...g.map(i=>slopes[i][2]+slopes[i][0]*(x-o[0][0])+slopes[i][1]*(z-o[0][1])))));
+  for (const [x,z,y] of [[-267.8,22.75,41.6],[-265.9,22.45,40.63],[-267.5,26.45,42.36],[-267.5,24.45,41.51]]) assert.ok(Math.abs(over(x,z)-y)<.2,`${x} ${z}: ${over(x,z)}`);
+  // no openings of its own where the walls are drawn by hand
+  for (const k of [0,4,5,6]) assert.ok(face(YELLOW,k).floors.every(row=>!row.length));
+  // eleven even rises, from the slab to the sill of the door
+  const [treads,slab]=stairFloors(), up=(i:number)=>treads.slope!(-261.8-.921*(STAIR.first+STAIR.tread*(i+.5))-.39*.7,22.36+.39*(STAIR.first+STAIR.tread*(i+.5))-.921*.7);
+  assert.equal(slab.height,STAIR.slab);
+  for (let i=0;i<STAIR.rises;i++) assert.ok(Math.abs(up(i)-(i?up(i-1):STAIR.slab)-.2036)<.001,`${i}`);
+  assert.ok(Math.abs(up(STAIR.rises-1)-YELLOW_LIGHTS.door.y0)<1e-9);
+  for (const detail of [0,1,2] as const) {
+    const kit=new MeshKit(); yellowFront(kit,h,detail);
+    let count=0, high=-Infinity;
+    for (const [matter,part] of kit.finish()) {
+      assert.ok(matter in PALETTE,matter);
+      const p=part.getAttribute('position'); count+=p.count/3;
+      for (let i=0;i<p.count;i++) { assert.ok(Number.isFinite(p.getX(i)+p.getY(i)+p.getZ(i))); high=Math.max(high,p.getY(i)); }
+      part.dispose();
+    }
+    assert.ok(count>0 && count<[9000,2600,500][detail],`${detail}: ${count}`);
+    assert.ok(high<GABLE.top+.1,`${high}`);
+  }
 });
 
 test('Ferreira Borges 2442 keeps all four exposed windows above the revised roof of 2846', () => {

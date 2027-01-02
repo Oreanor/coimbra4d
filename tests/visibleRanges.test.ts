@@ -38,6 +38,23 @@ for (const bytes of [2, 4]) test(`ordered visible runs, ${bytes}-byte indices`, 
   assert.equal(geometry.drawRange.count, 0);
 });
 
+for (const bytes of [2, 4]) test(`one extra draw skips only the largest hidden gap, ${bytes}-byte indices`, () => {
+  const runs = new VisibleRanges(bytes, 9), geometry = new THREE.BufferGeometry();
+  for (const start of [3, 21, 90, 93, 120]) runs.add(start, start + 3);
+  runs.begin(geometry, false);
+  assert.equal(runs.splitLargest(geometry, 67), false);
+  assert.equal(geometry.drawRange.count, 120);
+  assert.equal(runs.splitLargest(geometry, 66), true);
+  assert.deepEqual(geometry.drawRange,{ start: 3, count: 21 });
+  const draws: number[][] = [];
+  runs.finishTail({
+    getContext: () => ({ TRIANGLES: 4, UNSIGNED_SHORT: 2, UNSIGNED_INT: 4,
+      drawElements: (...args: number[]) => draws.push(args) }),
+    info: { update: (count: number) => assert.equal(count, 33) },
+  } as unknown as THREE.WebGLRenderer);
+  assert.deepEqual(draws, [[4, 33, bytes, 90 * bytes]]);
+});
+
 test('land selection follows the floating origin, relief and the two-metre margin', () => {
   const land = new LandRanges({
     boxes: new Float32Array([10, 0, 0, 11, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 5, 6]),

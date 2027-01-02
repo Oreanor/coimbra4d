@@ -81,7 +81,9 @@ function upperFront(f: Facade, half: number, detail: Detail) {
   kit.material = 'teotonioCream'; f.panel(-half, half, 11.5, 18.45, .02);
   // the dark foot follows the street down
   kit.material = 'limeDark'; kit.quad(f.at(-half, 11.5, .03), f.at(half, 11.5, .03), f.at(half, 13.2, .03), f.at(-half, 15.5, .03), f.out);
-  kit.material = 'white'; ledge(f, -half, half, 18.45, 19.25, .3, detail);
+  // The cornice stands above the tiles along this whole edge, exposed on the roof side too.
+  kit.material = 'white'; f.block(-half, half, 18.45, 19.25, 0, .3);
+  kit.quad(f.at(-half, 18.45, 0), f.at(half, 18.45, 0), f.at(half, 19.25, 0), f.at(-half, 19.25, 0), f.out.clone().negate());
   for (const u of [.3, 6.5, 13.66, half * 2 - .3]) f.block(at(u) - .28, at(u) + .28, 11.5, 18.45, 0, .07);
   const light = (u: number, w: number, y: number, spring: number, rise: number, matter: string, frame: number) => {
     kit.material = 'white'; f.fill({ u: at(u), half: w + frame, y0: y - frame * .6, spring, rise: rise + frame }, .04, n);

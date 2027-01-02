@@ -22,8 +22,8 @@
 180325	42	17	Almedina	Almedina Casa dos Alpoins	B	B 1	casa-dos-alpoins	Almedina Casa dos Alpoins B 1 180325 42
 180326	21	17	Almedina	Almedina Casa dos Melos	E	E 1	casa-dos-melos | melos	Almedina Casa dos Melos E 1 180326 21
 180215	44	17	Almedina	Almedina Casa dos Sás	E	E 1	casa-dos-sas	Almedina Casa dos Sás E 1 180215 44
-180438	39	17	Almedina	Almedina Colégio da Rainha Santa Isabel	B	B 3		Almedina Colégio da Rainha Santa Isabel B 3 180438 39
-180439	34	17	Almedina	Almedina Colégio São Teotónio	B	B 3		Almedina Colégio São Teotónio B 3 180439 34
+180438	39	17	Almedina	Almedina Colégio da Rainha Santa Isabel	B	B 3	colegio-rainha-santa-isabel	Almedina Colégio da Rainha Santa Isabel B 3 180438 39
+180439	34	17	Almedina	Almedina Colégio São Teotónio	B	B 3	colegio-sao-teotonio	Almedina Colégio São Teotónio B 3 180439 34
 180336	46	17	Almedina	Almedina Coreto do Parque Dr. Manuel Braga	H	H 3	insua-dos-bentos | parque-manuel-braga	Almedina Coreto do Parque Dr. Manuel Braga H 3 180336 46
 180204	31	17	Almedina	Almedina Cruzeiro do Santo Cristo do Arnado	C	C 1	capela-do-arnado	Almedina Cruzeiro do Santo Cristo do Arnado C 1 180204 31
 180401	25	17	Almedina	Almedina Edificio do Governo Civil/Antigo Colégio de Santo António da Estrela	B	B 1	colegio-de-santo-antonio-da-estrela | colegio-dos-loios | estrela	Almedina Edificio do Governo Civil/Antigo Colégio de Santo António da Estrela B 1 180401 25
@@ -258,7 +258,7 @@
 180225	294	72	São Bartolomeu	São Bartolomeu Antigo Hospital Real	B	B 1	hospital-real | praca-velha | royal-hospital | sao-bartolomeu	São Bartolomeu Antigo Hospital Real B 1 180225 294
 180226	289	72	São Bartolomeu	São Bartolomeu Antigo Paço do Conde (recolhimento)	H	H 2	paco-do-conde | sao-bartolomeu	São Bartolomeu Antigo Paço do Conde (recolhimento) H 2 180226 289
 180004	286	72	São Bartolomeu	São Bartolomeu Arco pequeno de Almedina	A	A MN 1	arco-da-barbaca | sao-bartolomeu	São Bartolomeu Arco pequeno de Almedina A MN 1 180004 286
-180003	285	72	São Bartolomeu	Cerca de Coimbra (Arcos de Almedina)	A	A MN 1	cerca-de-coimbra	Cerca de Coimbra (Arcos de Almedina) A MN 1 180003 285
+180003	285	72	São Bartolomeu	Cerca de Coimbra (Arcos de Almedina)	A	A MN 1	cerca-de-coimbra | town-wall	Cerca de Coimbra (Arcos de Almedina) A MN 1 180003 285
 180416	291	72	São Bartolomeu	São Bartolomeu Banco de Portugal	H	H 2	banco-de-portugal | sao-bartolomeu	São Bartolomeu Banco de Portugal H 2 180416 291
 180190	293	72	São Bartolomeu	São Bartolomeu Capela de Nossa Senhora da Vitória	B	B 1	capela-do-corpo-de-deus | sao-bartolomeu	São Bartolomeu Capela de Nossa Senhora da Vitória B 1 180190 293
 180465	447	72	São Bartolomeu	São Bartolomeu Casa Medieval Rua Sargento-Mor n.º 4-6	E	E 1	casa-medieval | sao-bartolomeu	São Bartolomeu Casa Medieval Rua Sargento-Mor n.º 4-6 E 1 180465 447
@@ -330,7 +330,7 @@
 180081	369	92	Sé Nova	Sé Nova Colégio de São Jerónimo	B	B MN 1	colegio-de-sao-jeronimo | sao-jeronimo | se-nova	Sé Nova Colégio de São Jerónimo B MN 1 180081 369
 180399	365	92	Sé Nova	Necrópole Colégio São Jerónimo	B	B MN 1	sao-jeronimo	Necrópole Colégio São Jerónimo B MN 1 180399 365
 180354	366	92	Sé Nova	Sé Nova Conjunto de edificios da Associação Académica de Coimbra, Teatro Académico Gil Vicente e Cantinas da Universidade de Coimbra	H	H EVC 1	associacao-academica | se-nova | teatro-academico	Sé Nova Conjunto de edificios da Associação Académica de Coimbra, Teatro Académico Gil Vicente e Cantinas da Universidade de Coimbra H EVC 1 180354 366
-180223	377	92	Sé Nova	Sé Nova Convento de Santa Teresa	B	B 2	carmelo-de-santa-teresa | santa-teresa | se-nova	Sé Nova Convento de Santa Teresa B 2 180223 377
+180223	377	92	Sé Nova	Sé Nova Convento de Santa Teresa	B	B 2	carmelo-de-santa-teresa | convento-de-santa-teresa | santa-teresa | se-nova	Sé Nova Convento de Santa Teresa B 2 180223 377
 180454	352	92	Sé Nova	Sé Nova Cruzeiro das Maleitas	C	C 1	se-nova	Sé Nova Cruzeiro das Maleitas C 1 180454 352
 180353	364	92	Sé Nova	Sé Nova Escola Secundária José Falcão	H	H EVC 1	liceu-jose-falcao | se-nova	Sé Nova Escola Secundária José Falcão H EVC 1 180353 364
 180451	357	92	Sé Nova	Sé Nova Faculdade de Ciências e Tecnologia Instituto de Fisica e Quimica	H	H 1	faculdade-de-ciencias | se-nova	Sé Nova Faculdade de Ciências e Tecnologia Instituto de Fisica e Quimica H 1 180451 357

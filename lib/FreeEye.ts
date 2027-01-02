@@ -1,7 +1,7 @@
 import { CEILING, CITY_ORIGIN } from '../cities/active.ts';
 import type { View } from '../cities/places.ts';
 import { keptIn } from './reach.ts';
-import type { Flight } from './Flight.ts';
+import type { Flight, Pose } from './Flight.ts';
 import type { PlaceMap } from './PlaceMap.ts';
 import type { LngLat } from '../src/world3d/mercator.ts';
 
@@ -169,7 +169,7 @@ export class FreeEye {
   }
 
   /** Set the map's camera; the ground is looked up anew each time. */
-  show(map: Pick<PlaceMap, 'floorAt' | 'setNear'> & { jumpTo(view: ReturnType<typeof cameraFor>['view']): unknown; topAt?(at: LngLat): number | null }, rows: number) {
+  show(map: Pick<PlaceMap, 'floorAt' | 'setNear'> & { jumpTo(view: ReturnType<typeof cameraFor>['view'], landing?: Pose): unknown; topAt?(at: LngLat): number | null }, rows: number) {
     const ground = map.floorAt(this.at, this.altitude);
     if (ground != null) {
       // it keeps its level over hill and dale, as long as there is room over the ground
@@ -184,7 +184,7 @@ export class FreeEye {
     }
     const { near, view } = cameraFor(this.at, this.altitude ?? this.height, this.height, this.heading, this.tilt, rows);
     map.setNear(near);
-    map.jumpTo(view);
+    map.jumpTo(view, this.flight?.landing);
   }
 }
 

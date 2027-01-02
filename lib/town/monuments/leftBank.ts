@@ -39,7 +39,12 @@ export const friarsChurch: Builder = (kit, it, ground, detail) => {
   const north = facade(kit, ARMS[0], (c0 + c1) / 2, -1, 0); if (detail < 2) { const d = lancet(0, 1.3, 0, 2.8); kit.material = 'door'; north.fill(d, 0.05, 6); hood(north, d, 0.3, 0.14, detail, 'stone', true); flight(north, 0, 0.9, 0, ground, detail, { run: 0.28 }); }
   // three chapels, the middle one the deepest
   const look = { sides: 5, roof: 'tileOld', every: 1, pointed: true };
-  kit.material = OLD; apse(kit, AX, c0, 4.7, foot, 10.6, detail, { ...look, straight: 5.2, peak: 13.6, shafts: true, rows: [{ y0: 3.4, top: 9, w: 1 }] });
+  const peak = 13.6;
+  kit.material = OLD; apse(kit, AX, c0, N, foot, 10.6, detail, { ...look, straight: 5.2, peak, shafts: true, rows: [{ y0: 3.4, top: 9, w: 1 }] });
+  // Carry both slopes of the high chapel up to the transept roof. The lower chapels end below its eaves.
+  const meet = c0 + (c1 - c0) / 2 * (peak - NAVE.eaves) / (NAVE.ridge - 0.1 - NAVE.eaves);
+  kit.material = look.roof;
+  for (const s of [-1, 1]) kit.tri(v3(AX + s * (N + 0.42), 10.6 - 0.02, c0), v3(AX, peak, c0), v3(AX, peak, meet), v3(s, 1, 0));
   for (const s of [-1, 1]) { kit.material = OLD; apse(kit, AX + s * 7.3, c0, 2.6, foot, 7, detail, { ...look, straight: 2, peak: 9, rows: [{ y0: 2.8, top: 5.8, w: 0.7 }] }); }
   // the bell tower over the south arm and the round stair up to it
   const x = AX + A + 0.4, B: Box = [x, c1 - 5.1, x + 5, c1 - 0.1]; kit.material = OLD;
@@ -60,7 +65,18 @@ export const queensPalace: Builder = (kit, it, ground, detail) => {
   // the terrace between them, on arches, with a stair along its front
   const c = (T[0] + T[1]) / 2, h = (T[1] - T[0]) / 2, y = 3.9, f = facade(kit, c, -1.2, 0, 1); kit.material = OLD;
   pierced(f, -h, h, o.foot, y, [[-4.8, 0, 4.8].map((u) => lancet(u, 2.6, 0, 3))], detail, { back: 'dark', reveal: OLD, trim: 'stone', w: 0.2, depth: 0.8 });
-  kit.material = 'paving'; flat(kit, [T[0], back, T[1], -1.2], y); kit.material = OLD; if (detail < 2) { f.block(-h, h, y, y + 0.95, -0.35, 0); kit.material = 'stone'; f.block(-h, h, y + 0.95, y + 1.1, -0.42, 0.07); const g = facade(kit, c, back, 0, 1), q = lancet(-3, 1.4, y, y + 2.6); kit.material = 'door'; g.fill(q, 0.09, 6); hood(g, q, 0.25, 0.12, detail, 'stone', true); }
+  kit.material = 'paving'; flat(kit, [T[0], back, T[1], -1.2], y);
+  if (detail < 2) {
+    // Both the parapet and its coping are seen from the terrace as well as the river.
+    const inside = facade(kit, c, -1.2, 0, -1);
+    kit.material = OLD;
+    f.block(-h, h, y, y + 0.95, -0.35, 0);
+    inside.panel(-h, h, y, y + 0.95, 0.35);
+    kit.material = 'stone';
+    f.block(-h, h, y + 0.95, y + 1.1, -0.42, 0.07);
+    inside.panel(-h, h, y + 0.95, y + 1.1, 0.42);
+    const g = facade(kit, c, back, 0, 1), q = lancet(-3, 1.4, y, y + 2.6); kit.material = 'door'; g.fill(q, 0.09, 6); hood(g, q, 0.25, 0.12, detail, 'stone', true);
+  }
   // the way in, on the ground floor beside the terrace
   if (detail < 2) { const g = facade(kit, (-W + T[0]) / 2, 0, 0, 1), q = lancet(0, 1.7, 0, 3); kit.material = 'door'; g.fill(q, 0.1, 6); hood(g, q, 0.35, 0.15, detail, 'stone', true); flight(g, 0, 1.2, 0, ground, detail); }
   // the passage to the hospice across the lane
@@ -85,6 +101,20 @@ export const queensHospice: Builder = (kit, it, ground, detail) => {
   for (const s of [-1, 1]) wing(kit, s < 0 ? [-W, -d + D, -W + D, -D] : [W - D, -d + D, W, -D], e, r, ground, detail, { ...o, long: 'z', ends: ['open', 'open'], faces: 'rl', reach: D / 2 });
   // the chapel: one nave with props and a straight end
   const z1 = 4, z0 = -d + 0.6, f = facade(kit, 0, z1, 0, 1), long = z1 - z0, eaves = 7.4, ridge = 10.4;
+  // The rear wings project past the chapel. Return their walls up to the pitch.
+  for (const x of [-C, C]) {
+    const out = v3(-Math.sign(x), 0, 0), slope = (r - e) / (D / 2);
+    kit.material = o.wall;
+    kit.quad(v3(x, foot, -d), v3(x, foot, z0), v3(x, e + (z0 + d) * slope, z0), v3(x, e, -d), out);
+    if (detail < 2) {
+      // Match the tile edge and timber soffit of tiled() at the exposed end only.
+      const over = 0.4, thick = 0.14, low = e - over * slope, edge = -d - over;
+      kit.material = o.tile;
+      kit.quad(v3(x, low, edge), v3(x, e, -d), v3(x, e - thick, -d), v3(x, low - thick, edge), out);
+      kit.material = 'timber';
+      kit.tri(v3(x, low - thick, edge), v3(x, e - thick, -d), v3(x, low - thick + 0.02, -d), out);
+    }
+  }
   kit.material = OLD; pierced(f, -C, C, foot, eaves, [[lancet(0, 1.8, 0, 3.4)]], detail, { back: 'door', reveal: OLD, trim: 'stone', w: 0.35, depth: 0.5 }); rose(f, 0, 6.2, 0.9, detail);
   for (const s of [-1, 1]) { const g = facade(kit, s * C, (z0 + z1) / 2, s, 0), h = long / 2, at = [-0.36, -0.12, 0.12, 0.36].map((k) => k * long); kit.material = OLD; pierced(g, -h, h, foot, eaves, [at.map((u) => lancet(u, 0.7, 4.9, 6.8))], detail, { back: 'dark', trim: 'stone', w: 0.14 }); props(g, [-h + 0.5, -long * 0.24, 0, long * 0.24, h - 0.5], 0.8, 0.8, foot, 6, detail); }
   const b = facade(kit, 0, z0, 0, -1); kit.material = OLD; pierced(b, -C, C, foot, eaves, [[lancet(0, 1.2, 3.4, 6.8)]], detail, { back: 'dark', trim: 'stone', w: 0.2 });

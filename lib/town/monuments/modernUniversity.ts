@@ -531,7 +531,8 @@ export const saoMiguel: Builder = (own, _it, land, detail, year) => within(own, 
     } else { g.panel(a, b, deep, top, 0); kit.material = 'glass'; for (const o of holes) g.fill({ ...o, rise: far ? 0 : o.rise }, 0.1, 3); }
   };
   glazed(f, 57, 75.5, 12.2, tall);
-  { const w = facade(kit, -42.6, -66.3, -1, 0); kit.material = 'white'; w.panel(-9.2, 9.2, deep, 12.2, 0); }
+  // The west wall meets the return of the crossing at z = -57.
+  { const w = facade(kit, -42.6, 0, -1, 0); kit.material = 'white'; w.panel(-75.5, -57, deep, 12.2, 0); }
   // Its roof keeps the ridge of the wing north of it.
   kit.material = 'tile'; steepRoof(kit, -43.05, -75.7, -30.55, -56.8, 12.22, 18.22, 'z', [0, 2.6]);
   // its end to the north, which the palace covers since 1698

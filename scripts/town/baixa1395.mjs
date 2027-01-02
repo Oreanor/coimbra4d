@@ -5,6 +5,8 @@ import { hospiceLot } from './calcada.mjs';
 import { fitted } from './widths.mjs';
 import { drawnGround } from './ground.mjs';
 import { sampleWalls } from './medievalWalls.mjs';
+import { MeshKit } from '../../lib/town/build.ts';
+import { doorways } from '../../lib/town/houses.ts';
 
 // Alarcão 2009, pp. 214–215, figs. 2–3. One churchyard around the
 // south-east end, not the later subdivision. The west edge is conjectural.
@@ -90,6 +92,14 @@ export function marketPlots1395(plots, ground) {
   return [...plots.filter(h => keepPlot1395(h) && !underRow.has(h.seed)), ...rowOnPosts].map(h=>{
     if (rowOnPosts.some(r => r.seed === h.seed)) return seat(h);
     switch (h.seed) {
+      case 268374679: {
+        // Visconde da Luz (1081). The 1500 floor no longer carries back
+        // to this slope. Use the actual door on the 1395 terrain.
+        const doors = doorways(new MeshKit(), h, 1395, ground).filter(d => d.front && d.steps);
+        if (doors.length !== 1) throw new Error('1395/268374679: review the entrance');
+        const floor = cm(drawn(doors[0].x, doors[0].z) + .12);
+        return sampleWalls({ ...h, floor, foot: Math.min(h.foot, floor) }, drawn);
+      }
       case 428547559:
         // The small hypothetical shop faced the gate across the stair.
         // Retain a house on the south return, with a second entrance uphill.

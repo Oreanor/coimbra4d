@@ -204,18 +204,21 @@ function wings(kit: MeshKit, ground: Ground, detail: Detail) {
 }
 
 /** The refectory and the kitchen, askew behind the north wing, with the great chimney. */
-function refectory(own: MeshKit, land: Ground, detail: Detail) {
+function refectory(own: MeshKit, land: Ground, detail: Detail, year: number) {
   const a = 15.5 * Math.PI / 180;
   within(own, { u: 0, v: 0, nx: Math.sin(a), nz: Math.cos(a), size: [0, 0, 0] }, land, (kit, ground) => {
     // from here x runs along the block, z is its own front
     const c = Math.cos(a), s = Math.sin(a), ox = -19.7 * c - 21.4 * s, oz = 19.7 * s - 21.4 * c, W = ox - 13.6, K = ox - 11.9, E = ox - 1.3, M = oz - 7.1, B = oz - 17.8, low = Math.min(under(ground, [W, B, E, M]), under(ground, [K, M, E, oz]));
     const west = facade(kit, W, (B + M) / 2, -1, 0), half = (M - B) / 2, front = facade(kit, (W + E) / 2, M, 0, 1);
-    wall(west, -half, half, low, 12.6, [at([-2.4, 2.4], 1.1, 9.4, 11.4)], detail, [], false); wall(front, (W - E) / 2, (E - W) / 2, low, 12.6, [], detail, [], false);
-    const ridge = oz - 13.3, y = 16.5, back = 14.6, p = (x: number, h: number, z: number) => v3(x, h, z);
-    kit.material = 'white'; kit.quad(p(W, 12.5, M), p(W, 12.5, B), p(W, back, B), p(W, y - 0.05, ridge), v3(-1, 0, 0)); kit.quad(p(W, low, B), p(E, low, B), p(E, back, B), p(W, back, B), v3(0, 0, -1));
-    kit.material = 'tile'; kit.quad(p(W - 0.2, 12.45, M + 0.35), p(E, 12.45, M + 0.35), p(E, y, ridge), p(W - 0.2, y, ridge), v3(0, 1, 0.5)); kit.quad(p(W - 0.2, back - 0.1, B - 0.3), p(E, back - 0.1, B - 0.3), p(E, y, ridge), p(W - 0.2, y, ridge), v3(0, 1, -0.4));
+    // (the yard of the old bell tower lies against this end, 12.2 up: in 2026 its two lower windows are under it)
+    wall(west, -half, half, low, 12.6, year >= 2026 ? [] : [at([-2.4, 2.4], 1.1, 9.4, 11.4)], detail, [], false); wall(front, (W - E) / 2, (E - W) / 2, low, 14.15, [], detail, [], false);
+    // both slopes by the laser of 2024: 1 in 2.35, the ridge at 93.7 m, the eaves at 91.7 and 91.5 m (the one over the kitchen had come down to 89.7)
+    const ridge = oz - 12.75, y = 16.5, back = 14.5, fore = 14.2, p = (x: number, h: number, z: number) => v3(x, h, z);
+    kit.material = 'white'; kit.fan([p(W, 12.5, M), p(W, 12.5, B), p(W, back, B), p(W, y - 0.05, ridge), p(W, fore, M)], v3(-1, 0, 0)); kit.quad(p(W, low, B), p(E, low, B), p(E, back, B), p(W, back, B), v3(0, 0, -1));
+    kit.material = 'tile'; kit.quad(p(W - 0.2, fore - 0.15, M + 0.35), p(E, fore - 0.15, M + 0.35), p(E, y, ridge), p(W - 0.2, y, ridge), v3(0, 1, 0.5)); kit.quad(p(W - 0.2, back - 0.1, B - 0.3), p(E, back - 0.1, B - 0.3), p(E, y, ridge), p(W - 0.2, y, ridge), v3(0, 1, -0.4));
     // its end over the roof of the north wing
-    kit.material = 'white'; kit.quad(p(E, low, M), p(E, low, B), p(E, 12.5, B), p(E, 12.5, M), v3(1, 0, 0)); kit.quad(p(E, 12.5, M), p(E, 12.5, B), p(E, back, B), p(E, y - 0.05, ridge), v3(1, 0, 0));
+    kit.material = 'white'; kit.quad(p(E, low, M), p(E, low, B), p(E, 12.5, B), p(E, 12.5, M), v3(1, 0, 0)); kit.fan([p(E, 12.5, M), p(E, 12.5, B), p(E, back, B), p(E, y - 0.05, ridge), p(E, fore, M)], v3(1, 0, 0));
+    if (year >= 2026) yardGable(kit, W, B, M, ridge, [back, y - 0.05, fore], detail);
     // the kitchen, lower, in front of it
     const k = facade(kit, K, oz - 3.55, -1, 0), g = facade(kit, (K + E + 1.8) / 2, oz, 0, 1), w = (E + 1.8 - K) / 2;
     wall(k, -3.55, 3.55, low, 12.2, [], detail, [], false); wall(g, -w, w, low, 12.2, [at([-1.6, 1.4], 0.9, 8, 9.2)], detail);
@@ -226,6 +229,31 @@ function refectory(own: MeshKit, land: Ground, detail: Detail) {
     slab(low, 15.1, 2.35, oz - 4.2, oz - 1.5); slab(15.1, 18.35, 2.2, oz - 2.95, oz - 1.6);
     if (detail < 2) { kit.material = 'stone'; slab(18.35, 18.5, 2.32, oz - 3.07, oz - 1.48); slab(18.5, 18.7, 2.2, oz - 2.95, oz - 1.6); }
   });
+}
+
+/** The end of the refectory on the yard of the old bell tower: an oval window with bars, a green door in a low porch under a slab, a stone band under the verge.
+ * Street View, June 2020, _E6bDVetYokuC559f_beLg, from two headings, which agree to 0.1 m; scaled to the height of the gable in the laser survey (ticket 1428). */
+function yardGable(kit: MeshKit, x: number, B: number, M: number, ridge: number, [back, top, fore]: readonly number[], detail: Detail) {
+  const p = (d: number, h: number, u: number) => v3(x - d, h, B + u), OUT = v3(-1, 0, 0), yard = 12.15, c = 5.5, h = 14;
+  if (detail === 2) { // from afar the two dark places
+    kit.material = 'glass'; kit.quad(p(.04, h - .36, c - .5), p(.04, h - .36, c + .5), p(.04, h + .36, c + .5), p(.04, h + .36, c - .5), OUT);
+    kit.material = 'doorGreen'; kit.quad(p(.04, yard, 8.1), p(.04, yard, 9.25), p(.04, yard + 1.8, 9.25), p(.04, yard + 1.8, 8.1), OUT); return;
+  }
+  kit.material = 'stone';
+  for (const [u0, h0, u1, h1] of [[0, back, ridge - B, top], [ridge - B, top, M - B, fore]]) { kit.quad(p(.09, h0 - .26, u0), p(.09, h1 - .26, u1), p(.09, h1, u1), p(.09, h0, u0), OUT); kit.quad(p(0, h0 - .26, u0), p(0, h1 - .26, u1), p(.09, h1 - .26, u1), p(.09, h0 - .26, u0), v3(0, -1, 0)); }
+  // the porch: two cheeks and a head about the door
+  const [d0, d1, a, b, out] = [8.1, 9.25, 7.55, 9.85, .35], block = (u0: number, u1: number, y0: number, y1: number, d: number) => kit.box(x - d / 2, B + (u0 + u1) / 2, y0, y1, d / 2, (u1 - u0) / 2);
+  kit.material = 'white'; block(a, d0, yard - .5, yard + 2.04, out); block(d1, b, yard - .5, yard + 2.04, out); block(d0, d1, yard + 1.8, yard + 2.04, out);
+  kit.material = 'stoneOld'; block(a - .2, b + .05, yard + 2.04, yard + 2.15, out + .15); block(d0, d1, yard - .5, yard + .04, out - .02);
+  kit.material = 'doorGreen'; kit.quad(p(.06, yard + .04, d0), p(.06, yard + .04, d1), p(.06, yard + 1.8, d1), p(.06, yard + 1.8, d0), OUT);
+  const n = detail ? 12 : 20, ring = (d: number, w: number, r: number) => Array.from({ length: n }, (_, i) => p(d, h + r * Math.sin(i / n * 2 * Math.PI), c + w * Math.cos(i / n * 2 * Math.PI)));
+  kit.material = 'stone'; const [wide, inner, deep] = [ring(.07, .9, .63), ring(.07, .66, .41), ring(.01, .66, .41)];
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n; kit.quad(wide[i], wide[j], inner[j], inner[i], OUT); kit.quad(inner[i], inner[j], deep[j], deep[i], p(.01, h, c).sub(inner[i])); }
+  kit.loft(ring(0, .9, .63), wide); kit.material = 'glass'; kit.fan(ring(.012, .66, .41), OUT);
+  kit.material = 'doorGreen'; block((d0 + d1) / 2 - .02, (d0 + d1) / 2 + .02, yard + .04, yard + 1.8, .09);
+  kit.material = 'iron'; const bar = (u0: number, u1: number, y0: number, y1: number) => kit.quad(p(.04, y0, u0), p(.04, y0, u1), p(.04, y1, u1), p(.04, y1, u0), OUT);
+  for (const k of [-.44, -.22, 0, .22, .44]) { const r = .41 * Math.sqrt(1 - (k / .66) ** 2); bar(c + k - .012, c + k + .012, h - r, h + r); }
+  for (const k of [-.2, 0, .2]) { const w = .66 * Math.sqrt(1 - (k / .41) ** 2); bar(c - w, c + w, h + k - .012, h + k + .012); }
 }
 
 /** The bank behind the yard, measured on the laser ground of 2024 in the axes of the college: x along it, then a depth or a height over its floor. */
@@ -300,5 +328,5 @@ function terrace(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
 }
 
 export const santaRita: Builder = (own, _it, land, detail, year) => within(own, { u: 0, v: 0, nx: -Math.sin(TURN), nz: Math.cos(TURN), size: [0, 0, 0] }, land, (kit, ground) => {
-  street(kit, ground, detail, year); northEnd(kit, ground, detail, year); wings(kit, ground, detail); refectory(kit, ground, detail); yard(kit, ground, detail, year); terrace(kit, ground, detail, year);
+  street(kit, ground, detail, year); northEnd(kit, ground, detail, year); wings(kit, ground, detail); refectory(kit, ground, detail, year); yard(kit, ground, detail, year); terrace(kit, ground, detail, year);
 });

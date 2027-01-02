@@ -1,6 +1,7 @@
 import { onFloor } from './sameFloor.ts';
 import type { House, P } from './city.ts';
 import type { Hole, Look } from './houses.ts';
+import { isBellRange } from './bellYard.ts';
 
 // See dossiers/today/{rua-borges-carneiro,rua-do-norte,travessa-da-rua-do-norte}.
 // The edge numbers, uphill thresholds and shared walls refer to this snapshot.
@@ -36,6 +37,8 @@ const recess:P[]=[[-42.86,20.267],[-43.29,15.58],[-38.48,15.15],[-38.07,19.858]]
 export function norteCourt(h:House):House {
   // LO-175361. The roof coordinates refer to the unrotated first vertex.
   const lot=lots.get(h.seed);
+  // The yard before its end and the lane along it lie as bellYard.ts lays them (laser of 2024), not as the coarse land has them.
+  if(isBellRange(h,2026) && onFloor(h,88.72)) return {...h,land:[[1.05,1.05,1.07,1.1],Array.from({length:34},(_,i)=>+(1.2+4.5*i/33).toFixed(2)),h.land?.[2] ?? 4.2,h.land?.[3] ?? .6]};
   if(h.seed===1751600970 && onFloor(h,74.43) && !h.front && h.lidar?.eaves===85.7 &&
       h.lidar.ridge===87.9 && !h.lidar.planes && !h.lidar.compound && !h.lidar.parts &&
       JSON.stringify(h.outline)==='[[-73.6,69.1],[-75.4,48.3],[-85,48],[-82.9,79.1],[-74.6,78]]')
@@ -99,13 +102,18 @@ function decks(ring:P[],look:Look) {
   const point=(p:P,q:P,t:number):P=>[p[0]+(q[0]-p[0])*t/span,p[1]+(q[1]-p[1])*t/span];
   return [93.33,93.78,94.23,94.67,95.12,95.57,96.02].map((cap,k)=>{
     const start=cuts[k],end=cuts[k+1],height=cap-88.72;
-    const style:Look={...look,roof:{...look.roof,form:'flat',over:0,tile:'tile'},
+    // The lower part stands under the yard at 89.8 m. Its end has a door and two windows with bars, and the wall on the lane is blank
+    // but for a door 20.5 m along (Street View, June 2020, ticket 1428).
+    const low=k===0 ? 1.08 : k===1 ? 2.28 : height-2.25, seen=k<2 ? {wall:'white',low:'white',band:'limeSand',wide:.18} : {};
+    const style:Look={...look,...seen,roof:{...look.roof,form:'flat',over:0,tile:'tile'},
       jetty:0,chimneys:0,dormer:false,parapet:false,belts:undefined,
-      floors:[height-2.25,2.25],
+      floors:[low,height-low],
       holes(s,i,l) {
-        // (the yard before this end lies at 89.8 m, over the sills of the lower row)
-        if (s.edge===0 && k===0) return i ? look.holes(s,i,l) : [];
+        if (s.edge===0 && k===0) return i ? [
+          {u:1.9-l/2,half:.48,y0:.16,y1:2.72,pane:'door',transom:false,surveyedEntry:true,colour:'timberDark'},
+          ...[4.15,6.35].map((u):Hole=>({u:u-l/2,half:.49,y0:1.44,y1:2.72,pane:'casement',grille:'bars'}))] : [];
         if (s.edge!==1) return [];
+        if (k<2) return k && i ? [{u:20.5-(start+end)/2,half:.55,y0:.02,y1:1.95,pane:'door',transom:false,surveyedEntry:true,colour:'timberDark'}] : [];
         return look.holes(s,i,span).map(o=>({...o,u:o.u+span/2-(start+end)/2+(k===6 ? .66 : 0)}))
           .filter(o=>Math.abs(o.u)+o.half+.14<l/2);
       }};

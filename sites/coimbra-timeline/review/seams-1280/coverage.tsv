@@ -1,0 +1,780 @@
+№	ID	модель	с	до (искл.)	обход	год	сигналы	соседи-памятники
+0	forum-platform	romanForum	50		main1	2026	0	bishops-gate-freed bishops-palace-1945 bishops-loggia museum-wing sao-joao alcacova-towers se-nova se-nova-terrace se-nova-sacristy medicine letters casa-dos-melos casa-dos-melos-east casa-dos-melos-labs sao-salvador
+1	forum	romanForum	50	500	extra2	100	14	forum-platform forum-yard decumanus-block house-rua-do-norte
+2	forum-yard	romanForumYard	50	500	extra3	100	0	forum-platform forum decumanus-block
+3	decumanus-block	romanBlock	50	500	extra1	100	0	forum-platform forum forum-yard house-rua-do-norte
+4	forum-late	lateForum	600	800	main5	650	0	forum-platform court-late portico-late
+5	court-late	lateCourt	600	800	main6	650	0	forum-platform forum-late portico-late
+6	portico-late	lateBlock	600	800	main7	650	0	forum-platform forum-late court-late
+7	theatre-late	lateTheatre	600	800	main8	650	0	arena-late
+8	arena-late	lateArena	600	800	main9	650	0	theatre-late
+9	domus-late	lateDomus	600	800	main10	650	0	
+10	baths-late	lateBaths	600	800	main11	650	0	
+11	store-late	lateStore	600	800	main12	650	0	
+12	roadside-late	lateTombs	600	800	main1	650	0	
+13	water-late	lateWater	600	800	main2	650	0	
+14	church-late	lateChurch	600	800	main3	650	0	
+15	forum-ruin	romanForum	800	1090	extra1	1000	0	forum-platform forum-store sao-joao-first alcacova emirs-house sao-salvador-first
+16	forum-store	taipaStore	800	1050	extra2	1000	0	forum-platform forum-ruin sao-joao-first alcacova emirs-house
+17	bishops-palace-old	bishopsHouse	1090	1592	main6	1570	0	forum-platform bishops-yard bishops-gate sao-joao-old sao-joao-cloister manuel-palace alcacova-towers sao-salvador sao-salvador-chapels
+18	bishops-yard	bishopsYard	1130	1592	main7	1570	0	forum-platform bishops-palace-old bishops-gate sao-joao-old sao-joao-cloister manuel-palace
+19	bishops-gate	horseshoeGate	1130	1592	main8	1570	0	forum-platform bishops-palace-old bishops-yard sao-joao-old manuel-palace
+20	bishops-gate-freed	horseshoeGate	1935		main9	2026	0	forum-platform bishops-palace-1945 museum-wing sao-joao se-nova se-nova-terrace se-nova-sacristy medicine letters
+21	bishops-palace-1592	bishopsPalace	1592	1704	main10	1660	3	forum-platform bishops-loggia bishops-palace-north bishops-palace-street-1600 sao-joao-old manuel-palace jesus-college se-nova-nave se-nova-sacristy se-nova-cloister casa-dos-melos-east sao-salvador sao-salvador-chapels
+22	bishops-palace	bishopsPalace	1704	1945	main11	1934	3	forum-platform bishops-loggia bishops-palace-north-1913 bishops-palace-street arco-do-bispo sao-joao jesus-college se-nova se-nova-sacristy se-nova-cloister casa-dos-melos-east sao-salvador sao-salvador-chancel
+23	bishops-palace-1945	bishopsPalace	1945		main12	2026	1	forum-platform bishops-gate-freed bishops-loggia museum-wing sao-joao jesus-college se-nova se-nova-terrace se-nova-sacristy se-nova-cloister medicine letters physics casa-dos-melos-east sao-salvador
+24	bishops-loggia	loggia	1592		main1	2026	2	forum-platform bishops-palace-1945 museum-wing sao-joao se-nova-terrace se-nova-sacristy medicine letters
+25	bishops-palace-north	bishopsNorth	1600	1913	main2	1873	0	forum-platform bishops-palace bishops-loggia bishops-palace-street arco-do-bispo sao-joao se-velha-sacristy jesus-college se-nova se-nova-sacristy casa-dos-melos casa-dos-melos-east sao-salvador sao-salvador-chancel
+26	bishops-palace-north-1913	bishopsNorth	1913	1955	main3	1934	0	forum-platform bishops-palace bishops-loggia bishops-palace-street arco-do-bispo sao-joao jesus-college se-nova se-nova-sacristy casa-dos-melos casa-dos-melos-east sao-salvador sao-salvador-chancel
+27	bishops-palace-north-1955	bishopsNorth	1955	2006	extra1	1960	0	forum-platform bishops-gate-freed bishops-palace-1945 bishops-loggia sao-joao jesus-college se-nova se-nova-terrace se-nova-garden-1956 se-nova-sacristy medicine letters casa-dos-melos casa-dos-melos-east sao-salvador sao-salvador-chancel
+28	bishops-palace-street-1600	bishopsCorner	1600	1704	main5	1660	0	forum-platform bishops-palace-1592 bishops-palace-north sao-joao-old jesus-college se-nova-nave se-nova-sacristy se-nova-cloister sao-salvador sao-salvador-chapels
+29	bishops-palace-street	bishopsCorner	1704	1948	main6	1934	0	forum-platform bishops-palace bishops-palace-north-1913 arco-do-bispo sao-joao jesus-college se-nova se-nova-sacristy se-nova-cloister sao-salvador sao-salvador-chancel
+30	arco-do-bispo	bishopsArch	1800	1948	main7	1934	0	forum-platform bishops-palace bishops-palace-north-1913 bishops-palace-street sao-joao jesus-college se-nova se-nova-sacristy se-nova-cloister sao-salvador sao-salvador-chancel
+31	museum-wing	museum	2012		main8	2026	0	forum-platform bishops-gate-freed bishops-palace-1945 bishops-loggia sao-joao alcacova-towers se-velha se-velha-cloister porta-especiosa se-velha-sacristy-end university-press jesus-college se-nova se-nova-terrace se-nova-sacristy se-nova-cloister medicine letters casa-dos-melos casa-dos-melos-east casa-dos-melos-labs sao-salvador
+32	sao-joao-first	parishChurch	950	1170	extra3	1000	0	forum-platform forum-ruin forum-store sao-salvador-first
+33	sao-joao-building	churchSite	1170	1206	main10	1185	0	forum-platform bishops-palace-old bishops-yard bishops-gate sao-joao-cloister alcacova royal-palace-first sao-salvador
+34	sao-joao-old	parishChurch	1206	1684	main11	1660	0	forum-platform bishops-palace-1592 bishops-loggia bishops-palace-north bishops-palace-street-1600 manuel-palace jesus-college se-nova-nave se-nova-sacristy se-nova-cloister sao-salvador sao-salvador-chapels
+35	sao-joao-cloister	canonsCloister	1090	1600	main12	1570	1	forum-platform bishops-palace-old bishops-yard sao-joao-old jesus-college sao-salvador sao-salvador-chapels
+36	sao-joao	parishChurch	1704		main1	2026	0	forum-platform bishops-gate-freed bishops-palace-1945 bishops-loggia museum-wing jesus-college se-nova se-nova-terrace se-nova-sacristy se-nova-cloister medicine letters physics sao-salvador
+37	roman-theatre	romanTheatre	90	450	extra2	100	0	roman-amphitheatre
+38	roman-amphitheatre	romanAmphitheatre	90	450	extra3	100	7	roman-theatre
+39	domus-court	aeminiumDomus	60	500	extra1	100	3	
+40	house-trindade	paintedDomus	50	500	extra2	100	0	
+41	house-se-velha	cellarDomus	50	500	extra3	100	0	
+42	house-opposite-trindade	romanHouse	50	500	extra1	100	0	
+43	house-talhas	romanHouse	50	500	extra2	100	0	house-fernandes-tomas
+44	house-fernandes-tomas	romanHouse	50	500	extra3	100	0	house-talhas
+45	house-rua-do-norte	romanHouse	50	500	extra1	100	0	forum-platform forum decumanus-block
+46	alcacova	alcacova	994	1513	main11	1500	1	forum-platform bishops-palace-old bishops-yard bishops-gate sao-joao-old royal-palace se-velha-cloister se-velha-cloister-upper estudos-velhos hospital-dos-mirleus sao-pedro sao-pedro-bells
+47	emirs-house	royalPalace	994	1131	extra3	1000	0	forum-platform forum-ruin forum-store alcacova
+48	royal-palace-first	royalPalace	1131	1330	main1	1185	0	forum-platform bishops-palace-old bishops-yard sao-joao-building alcacova sao-pedro sao-pedro-bells
+49	royal-palace	royalPalace	1330	1513	main2	1500	0	forum-platform bishops-palace-old bishops-yard sao-joao-old alcacova se-velha-cloister se-velha-cloister-upper estudos-velhos hospital-dos-mirleus sao-pedro sao-pedro-bells
+50	manuel-palace	royalPalace	1513	1698	main3	1660	9	forum-platform bishops-palace-1592 bishops-loggia bishops-palace-north sao-joao-old sao-pedro-college-first alcacova-towers sao-miguel old-tower porta-ferrea se-velha-cloister se-velha-cloister-upper loios loios-west sao-paulo sao-pedro sao-pedro-bells casa-dos-melos casa-dos-melos-east trindade trindade-church pedreira
+51	sao-pedro-college-first	doorway	1574	1698	main4	1660	0	manuel-palace alcacova-towers porta-ferrea sao-paulo
+52	sao-pedro-college	doorway	1698	1860	main5	1777	0	porta-ferrea university-ranges via-latina sao-paulo
+53	alcacova-towers	alcacova	1513		main6	2026	1	forum-platform museum-wing sao-miguel porta-ferrea university-ranges via-latina joanina university-tower se-velha se-velha-cloister se-velha-sacristy-end se-velha-bell-tower-foot university-press medicine letters general-library casa-dos-melos casa-dos-melos-east casa-dos-melos-labs rua-da-ilha-garden
+54	sao-miguel	saoMiguel	1522		main7	2026	1	alcacova-towers university-ranges via-latina joanina minerva-stair university-tower joao-iii general-library
+55	old-tower	universityTower	1561	1728	main8	1660	0	manuel-palace alcacova-towers sao-miguel
+56	porta-ferrea	portaFerrea	1634		main9	2026	0	alcacova-towers university-ranges via-latina medicine letters general-library physics
+57	university-ranges	university	1698		main10	2026	3	alcacova-towers sao-miguel porta-ferrea via-latina joanina minerva-stair university-tower joao-iii se-velha-cloister se-velha-bell-tower-foot medicine letters general-library physics casa-dos-melos casa-dos-melos-east casa-dos-melos-labs trindade trindade-church pedreira santa-rita rua-da-ilha-garden botanic-reservoir
+58	via-latina	viaLatina	1701		main11	2026	3	alcacova-towers sao-miguel porta-ferrea university-ranges joanina university-tower medicine letters general-library casa-dos-melos casa-dos-melos-east casa-dos-melos-labs
+59	joanina	joanina	1728		main12	2026	0	alcacova-towers sao-miguel university-ranges via-latina minerva-stair joao-iii medicine general-library trindade trindade-church pedreira
+60	minerva-stair	minervaStair	1725		main1	2026	0	sao-miguel university-ranges joanina pedreira
+61	university-tower	universityTower	1733		main2	2026	0	alcacova-towers sao-miguel university-ranges via-latina casa-dos-melos-labs
+62	court-observatory	observatory	1799	1951	main3	1934	0	sao-miguel university-ranges joanina minerva-stair trindade trindade-church pedreira
+63	joao-iii	statue	1950		main4	2026	0	sao-miguel university-ranges joanina medicine general-library trindade
+64	castle-keep	castleKeep	1150	1774	main5	1660	0	castle-yard castle-five castle-gatehouse castle-alcaide-house castle-south-block castle-senhor-houses castle-house-barreto castle-house-martins castle-house-napoles castle-house-telles castle-house-college castle-tank castle-stair-south castle-stair-west militares sao-jeronimo-church loios loios-east sao-bento sao-bento-church
+65	castle-yard	madeGround	1150	1773	main6	1660	0	castle-keep castle-five castle-gatehouse castle-alcaide-house castle-south-block castle-senhor-houses castle-house-barreto castle-house-martins castle-house-napoles castle-house-telles castle-house-college castle-tank castle-stair-south castle-stair-west militares artes sao-jeronimo sao-jeronimo-dormitory sao-jeronimo-church sao-bento sao-bento-church
+66	castle-keep-stump	castleKeepStump	1774	1944	main7	1934	0	castle-south-block observatory-begun observatory-roof castle-arch-block militares sao-jeronimo-wards-1920 loios loios-east sao-paulo-eremita sao-bento
+67	castle-keep-foot	castleKeepStump	1944	1947	нет среза			
+68	castle-five	castleTowerFive	1198	1774	main9	1660	0	castle-keep castle-yard castle-gatehouse castle-alcaide-house castle-south-block castle-senhor-houses castle-house-barreto castle-house-martins castle-tank castle-stair-south castle-stair-west militares sao-jeronimo-church sao-bento sao-bento-church
+69	castle-five-roof	castleRoof	1450	1650	main10	1570	0	castle-keep castle-yard castle-five castle-tower-women castle-gatehouse castle-alcaide-house castle-south-block castle-house-barreto castle-house-martins castle-tank castle-stair-south castle-stair-west
+70	castle-tower-women	castleTower	1376	1600	main11	1570	0	castle-keep castle-yard castle-five castle-five-roof castle-alcaide-house castle-south-block castle-house-barreto castle-house-napoles castle-house-telles castle-house-college castle-stair-south castle-stair-west
+71	castle-gatehouse	castleGatehouse	1300	1773	main12	1660	1	castle-keep castle-yard castle-five castle-alcaide-house castle-senhor-houses castle-house-barreto castle-house-martins castle-house-napoles castle-house-telles castle-tank artes sao-jeronimo sao-jeronimo-dormitory sao-jeronimo-church sao-bento
+72	castle-lodging	castleHouses	1150	1376	main1	1185	0	castle-keep castle-yard garden-1185-vines
+73	castle-alcaide-house	castleHouses	1376	1672	main2	1660	0	castle-keep castle-yard castle-five castle-gatehouse castle-south-block castle-senhor-houses castle-house-barreto castle-tank militares sao-jeronimo-church sao-bento sao-bento-church
+74	castle-south-block	castleSouthBlock	1300	1956	main3	1934	0	castle-keep-stump observatory-begun observatory-roof militares sao-bento
+75	castle-senhor-houses	castleHouses	1573	1773	main4	1660	0	castle-keep castle-yard castle-five castle-gatehouse castle-alcaide-house castle-house-barreto castle-house-martins castle-tank artes sao-jeronimo sao-jeronimo-dormitory sao-jeronimo-church
+76	castle-chapel	castleChapel	1700	1773	нет среза			
+77	castle-arch-low-pier	castleArchBlock	1773	1837	main6	1777	0	castle-keep-stump observatory-begun castle-arch-block sao-jeronimo-dormitory sao-jeronimo-church
+78	castle-house-barreto	castleHouses	1570	1773	main7	1660	0	castle-keep castle-yard castle-five castle-gatehouse castle-alcaide-house castle-senhor-houses castle-house-martins castle-house-napoles castle-house-telles castle-house-college castle-tank castle-stair-west artes sao-jeronimo sao-jeronimo-dormitory sao-jeronimo-church
+79	castle-house-martins	castleHouses	1570	1773	main8	1660	0	castle-keep castle-yard castle-five castle-gatehouse castle-senhor-houses castle-house-barreto castle-house-napoles castle-house-telles castle-house-college castle-tank castle-stair-west artes sao-jeronimo sao-jeronimo-dormitory sao-jeronimo-church
+80	castle-house-napoles	castleHouses	1570	1773	main9	1660	0	castle-keep castle-yard castle-gatehouse castle-house-barreto castle-house-martins castle-house-telles castle-house-college castle-stair-south castle-stair-west artes sao-jeronimo-church loios loios-east
+81	castle-house-telles	castleHouses	1570	1773	main10	1660	0	castle-keep castle-yard castle-gatehouse castle-house-barreto castle-house-martins castle-house-napoles castle-house-college castle-stair-south castle-stair-west militares artes sao-jeronimo-church loios loios-east
+82	castle-house-college	castleHouses	1570	1773	main11	1660	0	castle-keep castle-yard castle-house-barreto castle-house-martins castle-house-napoles castle-house-telles castle-stair-south castle-stair-west militares sao-jeronimo-church loios loios-east sao-bento
+83	castle-tank	castleTank	1570	1773	main12	1660	0	castle-keep castle-yard castle-five castle-gatehouse castle-alcaide-house castle-senhor-houses castle-house-barreto castle-house-martins sao-jeronimo-dormitory sao-jeronimo-church
+84	observatory-begun	observatoryBegun	1774	1944	main1	1934	0	castle-keep-stump castle-south-block observatory-roof castle-arch-block militares artes-1911 sao-jeronimo-1720 sao-jeronimo-dormitory-1920 sao-jeronimo-wards-1920 loios loios-east sao-paulo-eremita sao-bento
+85	observatory-roof	observatoryRoof	1870	1944	main2	1934	0	castle-keep-stump castle-south-block observatory-begun castle-arch-block militares artes-1911 sao-jeronimo-1720 sao-jeronimo-dormitory-1920 sao-jeronimo-wards-1920 loios loios-east sao-paulo-eremita sao-bento
+86	castle-stair-south	wallStair	1300	1773	main3	1660	0	castle-keep castle-yard castle-five castle-south-block castle-house-napoles castle-house-telles castle-house-college castle-stair-west militares sao-jeronimo-church loios sao-bento
+87	castle-stair-west	wallStair	1300	1773	main4	1660	0	castle-keep castle-yard castle-five castle-house-barreto castle-house-martins castle-house-napoles castle-house-telles castle-house-college castle-stair-south militares sao-jeronimo-church loios loios-east sao-bento
+88	observatory-heap	rubbleHeap	1774	1800	main5	1777	0	castle-keep-stump observatory-begun castle-arch-block militares sao-jeronimo-church loios loios-east
+89	castle-arch-block	castleArchBlock	1667	1947	main6	1934	0	castle-keep-stump observatory-begun observatory-roof artes-1911 sao-jeronimo-1720 sao-jeronimo-dormitory-1920 sao-jeronimo-wards-1920
+90	dom-dinis	statue	1950		main7	2026	0	mathematics mathematics-low sao-jeronimo-wards-1920 medicine physics sao-bento
+91	militares	college	1625	1961	main8	1934	6	castle-keep-stump castle-south-block observatory-begun observatory-roof loios sao-paulo-eremita sao-bento
+91	militares	college	1625	1961	extra2	1960	4	dom-dinis medicine sao-bento arches-terrace-wall
+92	mathematics	faculty	1969		main9	2026	0	dom-dinis mathematics-low sao-jeronimo-wards-1920 medicine physics post-boxes-arco-da-traicao sao-bento arches-terrace-wall arches-kerb-posts
+93	mathematics-low	faculty	1969		main10	2026	0	dom-dinis mathematics sao-jeronimo-wards-1920 medicine physics post-boxes-arco-da-traicao sao-bento sao-bento-wing arches-terrace-wall arches-kerb-posts
+94	mosque	mosque	850	1064	extra2	1000	8	
+95	almedina-court-house	courtHouse	850	1110	extra3	1000	0	patio-do-castilho-court-house
+96	patio-do-castilho-court-house	courtHouse	780	1080	extra1	1000	0	almedina-court-house
+97	santa-cristina	parishChurch	878	987	нет среза			
+98	se-velha	seVelha	1184		main3	2026	0	museum-wing alcacova-towers se-velha-cloister porta-especiosa se-velha-sacristy-end se-velha-bell-tower-foot university-press casa-dos-melos casa-dos-melos-labs rua-da-ilha-garden
+99	se-velha-cloister	seVelhaCloister	1218		main4	2026	0	museum-wing alcacova-towers university-ranges se-velha porta-especiosa se-velha-sacristy-end se-velha-bell-tower-foot university-press casa-dos-melos casa-dos-melos-labs santa-rita rua-da-ilha-garden
+100	se-velha-cloister-upper	seVelhaCloister	1400	1772	main5	1660	0	manuel-palace alcacova-towers se-velha se-velha-cloister porta-especiosa se-velha-sacristy se-velha-sacristy-end se-velha-terrace se-velha-spire se-velha-bell-tower casa-dos-melos
+101	se-velha-press	seVelhaCloister	1775	1907	main6	1873	0	alcacova-towers university-ranges se-velha se-velha-cloister porta-especiosa se-velha-sacristy se-velha-sacristy-end se-velha-terrace se-velha-wax-house se-velha-bell-tower-foot university-press casa-dos-melos santa-rita
+102	porta-especiosa	portaEspeciosa	1535		main7	2026	0	museum-wing se-velha se-velha-cloister se-velha-sacristy-end university-press
+103	se-velha-sacristy	seVelhaSacristy	1593	1912	main8	1873	0	forum-platform bishops-palace-north se-velha se-velha-cloister se-velha-press porta-especiosa se-velha-sacristy-end se-velha-terrace se-velha-wax-house university-press casa-dos-melos
+104	se-velha-sacristy-end	seVelhaSacristy	1593		main9	2026	0	museum-wing alcacova-towers se-velha se-velha-cloister porta-especiosa university-press casa-dos-melos casa-dos-melos-labs
+105	ermida-de-santa-comba-first	waysideChapel	1130	1612	main10	1570	0	
+106	ermida-de-santa-comba-1612	combaChapel	1612	1750	main11	1660	0	
+107	ermida-de-santa-comba	combaChapel	1750	1925	main12	1873	0	
+108	ermida-de-santa-comba-now	combaChapel	1925		main1	2026	0	
+109	capela-de-sao-sebastiao-olivais-before	sebastiaoChapel	1550	1960	main2	1934	0	
+110	capela-de-sao-sebastiao-olivais	sebastiaoChapel	1960		main3	2026	0	
+111	capela-de-sao-romao-house	romaoChapel	1750	1976	main4	1934	0	
+111	capela-de-sao-romao-house	romaoChapel	1750	1976	extra1	1960	0	
+112	capela-de-sao-romao	romaoChapel	1976		main5	2026	0	
+113	casas-dos-conegos	castleHouses	1172	1498	main6	1395	0	se-velha se-velha-cloister casa-do-vodo casas-de-goncalo-egee se-velha-spire se-velha-bell-tower
+114	casa-do-vodo	castleHouses	1180	1498	main7	1395	0	se-velha se-velha-cloister casas-dos-conegos casas-de-goncalo-egee se-velha-spire
+115	casas-de-goncalo-egee	castleHouses	1180	1498	main8	1395	0	se-velha se-velha-cloister casas-dos-conegos casa-do-vodo se-velha-spire
+116	se-velha-terrace	seVelhaTerrace	1498	1933	main9	1873	0	se-velha se-velha-cloister se-velha-press porta-especiosa se-velha-sacristy se-velha-sacristy-end se-velha-wax-house se-velha-bell-tower-foot university-press
+117	se-velha-wax-house	seVelhaWaxHouse	1700	1896	main10	1873	0	se-velha se-velha-cloister se-velha-press porta-especiosa se-velha-sacristy se-velha-sacristy-end se-velha-terrace se-velha-bell-tower-foot university-press
+118	se-velha-spire	seVelhaSpire	1275	1711	main11	1660	0	se-velha se-velha-cloister se-velha-cloister-upper porta-especiosa se-velha-sacristy se-velha-sacristy-end se-velha-terrace
+119	se-velha-bell-tower	seVelhaTower	1200	1775	main12	1660	0	alcacova-towers se-velha se-velha-cloister se-velha-cloister-upper se-velha-terrace
+120	se-velha-bell-tower-foot	seVelhaTower	1775		main1	2026	0	alcacova-towers university-ranges se-velha se-velha-cloister university-press casa-dos-melos-labs santa-rita rua-da-ilha-garden
+121	correios	postOffice	1939		main2	2026	0	santa-cruz-works santa-cruz-cloister manga enfermaria-de-santa-cruz market fonte-nova-steps montarroio-steps
+122	university-press	universityPress	1775		main3	2026	0	museum-wing alcacova-towers se-velha se-velha-cloister porta-especiosa se-velha-sacristy-end se-velha-bell-tower-foot casa-dos-melos-labs santa-rita rua-da-ilha-garden
+123	jesus-college	college	1570		main4	2026	3	bishops-palace-1945 museum-wing sao-joao se-nova se-nova-terrace se-nova-sacristy se-nova-cloister natural-history laboratorio-chimico artes-1911 medicine sao-salvador
+124	se-nova-nave	seNova	1640	1698	main5	1660	0	forum-platform bishops-palace-1592 bishops-palace-north bishops-palace-street-1600 sao-joao-old jesus-college se-nova-sacristy se-nova-cloister jesuits-east-old jesuits-refectory artes loios-north loios-west sao-salvador sao-salvador-chapels chafariz-da-feira
+125	se-nova	seNova	1698		main6	2026	1	forum-platform bishops-gate-freed bishops-palace-1945 museum-wing sao-joao jesus-college se-nova-terrace se-nova-sacristy se-nova-cloister natural-history laboratorio-chimico artes-1911 medicine letters physics sao-salvador
+126	se-nova-terrace	seNovaTerrace	1956		main7	2026	0	forum-platform bishops-gate-freed bishops-palace-1945 bishops-loggia museum-wing sao-joao jesus-college se-nova se-nova-sacristy se-nova-cloister artes-1911 medicine letters physics sao-salvador
+127	se-nova-garden-1956	seNovaGarden	1956	1970	extra2	1960	0	forum-platform bishops-gate-freed bishops-palace-1945 bishops-palace-north-1955 sao-joao jesus-college se-nova se-nova-terrace se-nova-sacristy se-nova-cloister medicine letters sao-salvador sao-salvador-chancel
+128	se-nova-sacristy	college	1640		main9	2026	2	forum-platform bishops-gate-freed bishops-palace-1945 bishops-loggia museum-wing sao-joao jesus-college se-nova se-nova-terrace se-nova-cloister natural-history artes-1911 medicine letters physics sao-salvador
+129	se-nova-cloister	college	1640		main10	2026	2	bishops-palace-1945 museum-wing sao-joao jesus-college se-nova se-nova-terrace se-nova-sacristy natural-history laboratorio-chimico artes-1911 medicine physics
+130	jesuits-east-old	college	1600	1773	main11	1660	0	jesus-college se-nova-nave se-nova-sacristy se-nova-cloister jesuits-refectory artes
+131	natural-history	college	1775		main12	2026	2	jesus-college se-nova se-nova-sacristy se-nova-cloister laboratorio-chimico artes-1911 medicine
+132	jesuits-refectory	college	1600	1772	main1	1660	1	jesus-college se-nova-nave se-nova-cloister jesuits-east-old artes
+133	laboratorio-chimico	laboratory	1777		main2	2026	7	jesus-college se-nova se-nova-cloister natural-history artes-1911
+134	artes-site	collegeSite	1568	1600	main3	1570	0	jesus-college
+135	artes	artesCollege	1600	1911	main4	1873	1	observatory-begun observatory-roof castle-arch-block jesus-college se-nova se-nova-sacristy se-nova-cloister natural-history laboratorio-chimico artes-chapel artes-yard artes-yard-low sao-jeronimo-1720 sao-jeronimo-dormitory sao-jeronimo-wards loios loios-north loios-west chafariz-da-feira largo-da-feira-stalls-1873
+136	artes-1911	artesCollege	1911		main5	2026	11	jesus-college se-nova se-nova-terrace se-nova-sacristy se-nova-cloister natural-history laboratorio-chimico sao-jeronimo-1720 sao-jeronimo-dormitory-1920 sao-jeronimo-wards-1920 medicine physics aac-jardim caldeiras
+137	artes-cistern	artesBlock	1750	1853	main6	1777	0	artes artes-yard artes-yard-low sao-jeronimo-dormitory
+138	artes-chapel	artesBlock	1853	1911	main7	1873	0	artes artes-yard artes-yard-low sao-jeronimo-dormitory
+139	artes-yard	madeGround	1750	1911	main8	1873	0	artes artes-chapel artes-yard-low sao-jeronimo-dormitory
+140	artes-yard-low	madeGround	1750	1911	main9	1873	0	artes artes-chapel artes-yard sao-jeronimo-dormitory
+141	sao-jeronimo-site	collegeSite	1565	1580	main10	1570	0	castle-yard castle-gatehouse castle-house-barreto castle-house-martins sao-jeronimo-site-range
+142	sao-jeronimo	jeronimoHouse	1580	1720	main11	1660	0	castle-yard castle-gatehouse castle-senhor-houses castle-house-barreto castle-house-martins artes sao-jeronimo-dormitory sao-jeronimo-church
+143	sao-jeronimo-1720	jeronimoHouse	1720		main12	2026	1	artes-1911 sao-jeronimo-dormitory-1920 sao-jeronimo-wards-1920 medicine physics aac-jardim
+144	sao-jeronimo-site-range	collegeSite	1565	1580	main1	1570	0	castle-yard castle-gatehouse castle-house-barreto castle-house-martins castle-tank sao-jeronimo-site
+145	sao-jeronimo-dormitory	jeronimoDormitory	1580	1920	main2	1873	0	observatory-begun observatory-roof castle-arch-block artes artes-chapel artes-yard artes-yard-low sao-jeronimo-1720 sao-jeronimo-wards
+146	sao-jeronimo-dormitory-1920	jeronimoDormitory	1920		main3	2026	1	artes-1911 sao-jeronimo-1720 sao-jeronimo-wards-1920 medicine physics aac-jardim quiosque-academico
+147	sao-jeronimo-church	jeronimoChurch	1580	1871	main4	1777	1	castle-keep-stump castle-arch-low-pier observatory-begun observatory-heap castle-arch-block artes sao-jeronimo-1720 sao-jeronimo-dormitory loios loios-east
+148	sao-jeronimo-wards	jeronimoChurch	1871	1920	main5	1873	0	castle-keep-stump observatory-begun observatory-roof castle-arch-block artes sao-jeronimo-1720 sao-jeronimo-dormitory loios loios-east sao-paulo-eremita
+149	sao-jeronimo-wards-1920	jeronimoChurch	1920		main6	2026	2	dom-dinis mathematics mathematics-low artes-1911 sao-jeronimo-1720 sao-jeronimo-dormitory-1920 medicine physics
+150	loios	loios	1638	1944	main7	1934	0	castle-keep-stump observatory-begun observatory-roof militares artes-1911 sao-jeronimo-wards-1920 loios-east loios-north loios-west sao-boaventura sao-pedro-1780 sao-paulo-eremita
+151	loios-east	loios	1638	1944	main8	1934	0	castle-keep-stump observatory-begun observatory-roof sao-jeronimo-wards-1920 loios sao-boaventura sao-paulo-eremita
+152	loios-north	loios	1638	1944	main9	1934	0	se-nova se-nova-cloister artes-1911 loios loios-west sao-boaventura sao-paulo-eremita chafariz-da-feira feira-end
+153	loios-west	loios	1638	1944	main10	1934	0	se-nova artes-1911 loios loios-north sao-boaventura sao-paulo-eremita feira-end
+154	sao-boaventura	college	1678	1949	main11	1934	0	university-ranges loios loios-east loios-north loios-west old-letters sao-pedro-1780 sao-paulo-eremita
+155	medicine	faculty	1956		main12	2026	8	forum-platform bishops-gate-freed bishops-palace-1945 bishops-loggia museum-wing sao-joao alcacova-towers porta-ferrea university-ranges via-latina joanina joao-iii dom-dinis mathematics mathematics-low jesus-college se-nova se-nova-terrace se-nova-sacristy se-nova-cloister natural-history artes-1911 sao-jeronimo-1720 sao-jeronimo-dormitory-1920 sao-jeronimo-wards-1920 letters general-library physics casa-dos-melos casa-dos-melos-east trindade trindade-church post-boxes-arco-da-traicao sao-bento aac-jardim arches-terrace-wall arches-kerb-posts quiosque-academico
+156	camoes	camoesColumn	1881	1948	main1	1934	0	porta-ferrea university-ranges old-letters
+157	camoes-avenue	camoesColumn	2005		main2	2026	0	
+158	letters	faculty	1951		main3	2026	4	forum-platform bishops-gate-freed bishops-palace-1945 bishops-loggia museum-wing sao-joao alcacova-towers porta-ferrea university-ranges via-latina se-nova se-nova-terrace se-nova-sacristy medicine general-library physics casa-dos-melos casa-dos-melos-east casa-dos-melos-labs trindade
+159	estudos-velhos	monastery	1309	1549	main4	1500	0	alcacova royal-palace hospital-dos-mirleus sao-pedro
+160	hospital-dos-mirleus	mirleusHospice	1200	1526	main5	1500	0	alcacova royal-palace estudos-velhos sao-pedro sao-pedro-bells
+161	sao-paulo	college	1563	1889	main6	1873	2	alcacova-towers porta-ferrea university-ranges via-latina sao-boaventura sao-pedro-1780 trindade
+162	old-letters	oldFaculty	1911	1951	main7	1934	1	alcacova-towers porta-ferrea university-ranges via-latina sao-boaventura camoes sao-pedro-1780 trindade
+163	general-library	faculty	1956		main8	2026	0	alcacova-towers sao-miguel porta-ferrea university-ranges via-latina joanina joao-iii medicine letters physics trindade trindade-church
+164	sao-pedro	parishChurch	1100	1780	main9	1777	0	university-ranges loios sao-boaventura sao-paulo sao-pedro-bells trindade
+165	sao-pedro-bells	bellTower	1100	1780	main10	1777	0	university-ranges loios sao-boaventura sao-paulo sao-pedro
+166	sao-pedro-1780	saoPedroChurch	1780	1944	main11	1934	1	university-ranges loios sao-boaventura old-letters sao-paulo-eremita trindade
+167	sao-paulo-eremita	college	1790	1949	main12	1934	0	castle-keep-stump observatory-begun observatory-roof militares sao-jeronimo-wards-1920 loios loios-east loios-north loios-west sao-boaventura sao-pedro-1780
+168	physics	faculty	1975		main1	2026	0	bishops-palace-1945 sao-joao porta-ferrea university-ranges dom-dinis mathematics mathematics-low se-nova se-nova-terrace se-nova-sacristy se-nova-cloister artes-1911 sao-jeronimo-1720 sao-jeronimo-dormitory-1920 sao-jeronimo-wards-1920 medicine letters general-library trindade post-boxes-arco-da-traicao sao-bento arches-terrace-wall arches-kerb-posts
+169	casa-dos-melos	college	1580		main2	2026	0	forum-platform museum-wing alcacova-towers university-ranges via-latina se-velha se-velha-cloister se-velha-sacristy-end medicine letters casa-dos-melos-east casa-dos-melos-labs
+170	casa-dos-melos-east	college	1580		main3	2026	1	forum-platform bishops-palace-1945 museum-wing alcacova-towers university-ranges via-latina medicine letters casa-dos-melos casa-dos-melos-labs
+171	casa-dos-melos-labs	school	1960		main4	2026	0	forum-platform museum-wing alcacova-towers university-ranges via-latina university-tower se-velha se-velha-cloister se-velha-sacristy-end se-velha-bell-tower-foot university-press letters casa-dos-melos casa-dos-melos-east rua-da-ilha-garden
+172	trindade-site	collegeSite	1562	1575	main5	1570	0	manuel-palace
+173	trindade	college	1575		main6	2026	0	university-ranges joanina joao-iii medicine letters general-library physics trindade-church botanic-reservoir
+174	trindade-church	collegeChurch	1580		main7	2026	0	university-ranges joanina medicine general-library trindade pedreira botanic-reservoir
+175	pedreira	college	1610		main8	2026	0	university-ranges joanina minerva-stair trindade-church
+176	santa-rita	college	1765		main9	2026	2	university-ranges se-velha-cloister se-velha-bell-tower-foot university-press theatre-sousa-bastos rua-da-ilha-garden
+177	sao-salvador-first	parishChurch	950	1165	extra1	1000	0	forum-platform forum-ruin sao-joao-first
+178	sao-salvador	parishChurch	1179		main11	2026	0	forum-platform bishops-palace-1945 museum-wing sao-joao jesus-college se-nova se-nova-terrace se-nova-sacristy
+179	sao-salvador-chapels	saoSalvadorChapels	1515	1743	main12	1660	0	forum-platform bishops-palace-1592 bishops-loggia bishops-palace-north bishops-palace-street-1600 sao-joao-old jesus-college se-nova-nave se-nova-sacristy se-nova-cloister sao-salvador
+180	sao-salvador-chancel	saoSalvadorChapels	1743	2026	main1	1934	0	forum-platform bishops-palace bishops-loggia bishops-palace-north-1913 bishops-palace-street arco-do-bispo sao-joao jesus-college se-nova se-nova-sacristy se-nova-cloister sao-salvador
+180	sao-salvador-chancel	saoSalvadorChapels	1743	2026	extra1	1960	0	forum-platform bishops-palace-1945 bishops-loggia bishops-palace-north-1955 sao-joao jesus-college se-nova se-nova-terrace se-nova-garden-1956 se-nova-sacristy se-nova-cloister medicine sao-salvador
+181	sao-cristovao	saoCristovao	1150	1740	main2	1660	0	
+182	sao-cristovao-1740	saoCristovao	1740	1859	main3	1777	0	santa-rita estrela estrela-church cruzes-arch
+183	theatre-dom-luis	school	1861	1913	main4	1873	2	santa-rita estrela estrela-church
+184	theatre-sousa-bastos	school	1914		main5	2026	0	santa-rita estrela-church portagem-garden-2018 rua-da-ilha-garden estrela-court-chapel
+185	sao-cucufate	parishChurch	950	1180	extra3	1000	0	
+186	sao-tiago	saoTiago	1183		main7	2026	0	royal-hospital
+187	misericordia	misericordia	1549	1908	main8	1873	0	sao-tiago royal-hospital chafariz-da-praca-novo olarias-1821
+188	alpendre-da-praca	alpendre1455	1455	1530	main9	1500	0	sao-tiago acougues-1398 marechal-east
+189	acougues-1398	marketShed	1398	1511	main10	1500	0	sao-tiago alpendre-da-praca pillory-square
+190	casa-dos-vinte-e-quatro	tabeliaesHall	1511	1700	main11	1660	0	sao-tiago misericordia royal-hospital chafariz-da-praca
+191	casa-dos-vinte-e-quatro-1700	tabeliaesHall	1700	1810	main12	1777	0	sao-tiago misericordia royal-hospital royal-hospital-rear chafariz-da-praca
+192	sao-bartolomeu-first	parishChurch	957	1175	extra1	1000	0	
+193	sao-bartolomeu-old	saoBartolomeuOld	1175	1755	main2	1660	1	royal-hospital casa-medieval-early
+194	sao-bartolomeu	saoBartolomeu	1777		main3	2026	1	royal-hospital royal-hospital-rear ferreira-borges-benches portagem-garden-2018 pillory-copy casa-medieval casa-medieval-tip
+195	lazaro-hospital-old	lazaroHospital	1210	1505	main4	1500	0	lazaro-lourenco
+196	lazaro-hospital-1505	lazaroHospital	1505	1700	main5	1660	0	lazaro-lourenco
+197	lazaro-hospital-1700	lazaroHospital	1700	1840	main6	1777	0	lazaro-lourenco
+198	lazaro-hospital-1840	lazaroHospital	1840	1885	main7	1873	0	
+199	lazaro-hospital	lazaroHospital	1885	2009	main8	1934	0	
+199	lazaro-hospital	lazaroHospital	1885	2009	extra2	1960	0	
+200	lazaro-lourenco	lazaroChapel	1500	1780	main9	1777	0	lazaro-hospital-1700
+201	arnado-cross-old	arnadoCross	1482	1540	main10	1500	0	
+202	arnado-cross	arnadoCross	1540	1652	main11	1570	0	garden-1570-field
+203	arnado-cross-shut	arnadoCross	1652	1723	main12	1660	0	garden-1660-bank-low
+204	arnado-chapel-1723	arnadoChapel	1723	1800	main1	1777	0	
+205	arnado-chapel	arnadoChapel	1800	1936	main2	1934	0	
+206	old-santa-justa	parishChurch	1120	1710	main3	1660	0	old-santa-justa-court carmo-first carmo-church espirito-santo sao-boaventura-sofia inquisition-north garden-1660-benches
+207	old-santa-justa-court	santaJustaCourt	1155	1710	main4	1660	0	old-santa-justa carmo-first carmo-church espirito-santo sao-boaventura-sofia inquisition-north garden-1660-benches
+208	terreiro-da-erva-house	ervaHouse	1850	2016	main5	1934	0	espirito-santo sao-boaventura-sofia inquisition-north
+208	terreiro-da-erva-house	ervaHouse	1850	2016	extra2	1960	0	espirito-santo sao-boaventura-sofia inquisition-north
+209	santa-justa	parishChurch	1724		main6	2026	1	santa-justa-house-walls
+210	santa-justa-house	santaJustaHouse	1893	2000	main7	1934	0	santa-justa
+210	santa-justa-house	santaJustaHouse	1893	2000	extra1	1960	0	santa-justa
+211	santa-justa-house-walls	santaJustaWalls	2000		main8	2026	8	santa-justa
+212	roman-baths	romanBaths	80	600	extra3	100	0	
+213	banhos	baths	900	1131	extra1	1000	0	synagogue
+214	santa-cruz-first	santaCruz	1150	1507	main11	1500	0	sao-joao-donas donas-convent santa-cruz-walls santa-cruz-cloister-first corpo-de-deus-first corpo-de-deus-court-first chafariz-de-sansao chafariz-de-sao-joao
+215	sao-joao-donas	parishChurch	1165	1530	main12	1500	0	santa-cruz-first donas-convent santa-cruz-walls santa-cruz-cloister-first chafariz-de-sansao chafariz-de-sao-joao
+216	donas-convent	donasConvent	1414	1530	main1	1500	0	santa-cruz-first sao-joao-donas santa-cruz-walls santa-cruz-cloister-first chafariz-de-sansao chafariz-de-sao-joao
+217	santa-cruz-bells-jewry	bellTower	1165	1593	main2	1570	0	corpo-de-deus-first
+218	santa-cruz	santaCruz	1522		main3	2026	2	santa-cruz-works santa-cruz-relics santa-cruz-arch santa-cruz-hollow santa-cruz-pool santa-cruz-cloister manga santa-cruz-barn sao-joao-santa-cruz town-hall colegio-novo corpo-de-deus corpo-de-deus-court edificio-ponte edificio-ponte-west inquisition-north inquisition-south
+219	santa-cruz-works	santaCruzWorks	1888		main4	2026	0	correios santa-cruz santa-cruz-relics santa-cruz-cloister manga enfermaria-de-santa-cruz santa-cruz-barn sao-joao-santa-cruz town-hall corpo-de-deus corpo-de-deus-court fonte-nova-steps montarroio-steps
+220	santa-cruz-relics	santaCruzRelics	1731		main5	2026	0	santa-cruz santa-cruz-works santa-cruz-cloister manga santa-cruz-barn sao-joao-santa-cruz town-hall corpo-de-deus corpo-de-deus-court
+221	santa-cruz-arch	santaCruzArch	1861		main6	2026	0	santa-cruz santa-cruz-hollow santa-cruz-pool santa-cruz-cloister sao-joao-santa-cruz town-hall
+222	santa-cruz-walls	santaCruzWalls	1136	1517	main7	1500	0	santa-cruz-first sao-joao-donas donas-convent santa-cruz-cloister-first santa-cruz-tower-castle corpo-de-deus-first corpo-de-deus-court-first chafariz-de-sansao chafariz-de-sao-joao
+223	santa-cruz-flags	santaCruzForecourt	1522	1858	main8	1777	0	santa-cruz santa-cruz-cloister santa-cruz-ranges manga-ranges sao-joao-santa-cruz-baroque chafariz-de-sansao olarias-1700
+224	santa-cruz-pit	santaCruzForecourt	1858	1993	main9	1934	0	santa-cruz santa-cruz-arch santa-cruz-cloister sao-joao-santa-cruz town-hall praca-8-de-maio-parted
+224	santa-cruz-pit	santaCruzForecourt	1858	1993	extra3	1960	0	santa-cruz santa-cruz-arch santa-cruz-cloister sao-joao-santa-cruz town-hall praca-8-de-maio-parted
+225	santa-cruz-hollow	santaCruzForecourt	1997		main10	2026	0	santa-cruz santa-cruz-arch santa-cruz-pool santa-cruz-cloister sao-joao-santa-cruz town-hall
+226	santa-cruz-pool	santaCruzForecourt	1997		main11	2026	0	santa-cruz santa-cruz-arch santa-cruz-hollow santa-cruz-cloister sao-joao-santa-cruz town-hall
+227	santa-cruz-cloister-first	santaCruzCloister	1160	1517	main12	1500	1	santa-cruz-first sao-joao-donas donas-convent santa-cruz-walls santa-cruz-tower-castle corpo-de-deus-first corpo-de-deus-court-first chafariz-de-sansao chafariz-de-sao-joao
+228	santa-cruz-cloister	santaCruzCloister	1522		main1	2026	0	correios santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-arch santa-cruz-hollow santa-cruz-pool manga santa-cruz-barn sao-joao-santa-cruz town-hall colegio-novo colegio-novo-point corpo-de-deus corpo-de-deus-court edificio-ponte edificio-ponte-west fonte-nova-steps montarroio-steps inquisition-north inquisition-court inquisition-south
+229	santa-cruz-tower-first	santaCruzTower	1160	1300	main2	1185	0	santa-cruz-walls santa-cruz-cloister-first garden-1185-almuinha-water garden-1185-almuinha-beds garden-1185-almuinha-houses garden-1185-banhos-row
+230	santa-cruz-tower-castle	santaCruzTower	1300	1530	main3	1500	0	santa-cruz-walls santa-cruz-cloister-first
+231	santa-cruz-tower-foot	santaCruzTower	1530	1935	main4	1934	0	santa-cruz-works santa-cruz-cloister santa-cruz-tower-west santa-cruz-tower manga manga-ranges enfermaria-de-santa-cruz santa-cruz-barn market-rows-1930
+232	santa-cruz-tower-west	santaCruzTower	1640	1935	main5	1934	0	santa-cruz-works santa-cruz-cloister santa-cruz-tower-foot santa-cruz-tower manga-ranges santa-cruz-barn market-rows-1930
+233	santa-cruz-bells-first	santaCruzTower	1530	1758	main6	1660	0	santa-cruz-cloister santa-cruz-tower-foot santa-cruz-tower-west manga manga-ranges manga-north enfermaria-de-santa-cruz-first santa-cruz-barn
+234	santa-cruz-tower	santaCruzTower	1758	1935	main7	1934	0	santa-cruz-works santa-cruz-cloister santa-cruz-tower-foot santa-cruz-tower-west manga manga-ranges enfermaria-de-santa-cruz santa-cruz-barn market-rows-1930
+235	manga	mangaGarden	1533		main8	2026	0	correios santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-cloister enfermaria-de-santa-cruz santa-cruz-barn town-hall montarroio-steps
+236	santa-cruz-ranges	santaCruzRanges	1530	1876	main9	1873	0	santa-cruz santa-cruz-relics santa-cruz-arch santa-cruz-pit santa-cruz-cloister manga manga-ranges manga-north santa-cruz-barn sao-joao-santa-cruz-shops chafariz-de-sansao-novo santa-cruz-stalls-1873 inquisition-north inquisition-court inquisition-south olarias-1821
+237	santa-cruz-guest-house	plainRange	1620	1859	main10	1777	0	santa-cruz santa-cruz-cloister santa-cruz-ranges manga-ranges manga-north santa-cruz-barn inquisition-north inquisition-court inquisition-yard inquisition-south
+238	manga-ranges	mangaRanges	1535	1935	main11	1934	0	santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-cloister santa-cruz-tower-foot santa-cruz-tower-west santa-cruz-tower manga enfermaria-de-santa-cruz santa-cruz-barn sao-joao-santa-cruz town-hall market-rows-1930 colegio-novo colegio-novo-point corpo-de-deus corpo-de-deus-court praca-8-de-maio-parted inquisition-south
+239	manga-north	mangaRanges	1535	1888	main12	1873	0	santa-cruz santa-cruz-relics santa-cruz-cloister santa-cruz-tower-foot santa-cruz-tower-west santa-cruz-tower manga santa-cruz-ranges manga-ranges enfermaria-de-santa-cruz arco-do-correio santa-cruz-barn market-old carmo-chapel
+240	enfermaria-de-santa-cruz-first	plainRange	1656	1736	main1	1660	0	santa-cruz-tower-foot santa-cruz-bells-first manga manga-ranges manga-north
+241	enfermaria-de-santa-cruz	plainRange	1736		main2	2026	0	correios santa-cruz-works manga market fonte-nova-steps montarroio-steps hospicio-wall
+242	arco-do-correio	archWay	1736	1888	main3	1873	0	santa-cruz-tower-foot santa-cruz-tower manga manga-ranges manga-north enfermaria-de-santa-cruz market-old
+243	santa-cruz-barn	college	1600		main4	2026	0	santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-cloister manga town-hall edificio-ponte edificio-ponte-west fonte-nova-steps montarroio-steps cerca-theatre espirito-santo inquisition-north inquisition-gable inquisition-court inquisition-south cerca-pool
+244	sao-joao-santa-cruz-first	saoJoaoCruz	1550	1730	main5	1660	0	santa-cruz santa-cruz-flags santa-cruz-cloister santa-cruz-ranges manga-ranges corpo-de-deus-first corpo-de-deus-court-first chafariz-de-sansao
+245	sao-joao-santa-cruz-baroque	saoJoaoCruz	1730	1865	main6	1777	0	santa-cruz santa-cruz-relics santa-cruz-flags santa-cruz-cloister santa-cruz-ranges manga-ranges corpo-de-deus-first corpo-de-deus-court-first chafariz-de-sansao olarias-1700
+246	sao-joao-santa-cruz-shops	saoJoaoCruz	1865	1923	main7	1873	0	santa-cruz santa-cruz-relics santa-cruz-arch santa-cruz-pit santa-cruz-cloister santa-cruz-ranges manga-ranges corpo-de-deus corpo-de-deus-court chafariz-de-sansao-novo santa-cruz-stalls-1873 olarias-1821
+247	sao-joao-santa-cruz	saoJoaoCruz	1923		main8	2026	1	santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-arch santa-cruz-hollow santa-cruz-pool santa-cruz-cloister town-hall corpo-de-deus corpo-de-deus-court
+248	town-hall	cityHall	1879		main9	2026	0	santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-arch santa-cruz-hollow santa-cruz-pool santa-cruz-cloister manga santa-cruz-barn sao-joao-santa-cruz edificio-ponte edificio-ponte-west inquisition-north inquisition-court inquisition-south
+249	market-old	market	1867	1930	main10	1873	0	santa-cruz-cloister santa-cruz-tower-foot santa-cruz-tower-west santa-cruz-tower manga manga-ranges manga-north enfermaria-de-santa-cruz arco-do-correio colegio-novo-point colegio-novo-arch hospicio-wall-first carmo-chapel cerca-de-santo-agostinho-walk
+250	market-rows-1930	market	1930	1940	main11	1934	1	santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-cloister santa-cruz-tower-foot santa-cruz-tower-west santa-cruz-tower manga manga-ranges enfermaria-de-santa-cruz santa-cruz-barn sao-joao-santa-cruz town-hall market-fish colegio-novo colegio-novo-point corpo-de-deus corpo-de-deus-court praca-8-de-maio-parted fonte-da-madalena hospicio-wall cerca-de-santo-agostinho-walk
+251	market-halls-1940	market	1940	2000	extra3	1960	6	correios santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-cloister manga enfermaria-de-santa-cruz santa-cruz-barn sao-joao-santa-cruz town-hall market-fish colegio-novo colegio-novo-point corpo-de-deus corpo-de-deus-court praca-8-de-maio-parted fonte-da-madalena hospicio-wall cerca-de-santo-agostinho-walk
+252	market-fish	market	1908		main1	2026	0	market fonte-da-madalena hospicio-wall capela-de-santo-agostinho-cerca
+253	market	market	2001		main2	2026	1	correios enfermaria-de-santa-cruz market-fish fonte-da-madalena hospicio-wall
+254	loggia-rua-nova	loggiaHouse	1600	1770	main3	1660	0	santa-cruz santa-cruz-cloister santa-cruz-ranges santa-cruz-barn inquisition-north inquisition-court inquisition-street inquisition-yard inquisition-south garden-1660-benches
+255	sub-ripas	subRipasLower	1514		main4	2026	0	sub-ripas-upper anto colegio-novo colegio-novo-south anto-yard
+256	sub-ripas-upper	subRipasUpper	1547		main5	2026	0	sub-ripas anto colegio-novo colegio-novo-south anto-yard
+257	anto	towerHouse	1850		main6	2026	0	sub-ripas sub-ripas-upper colegio-novo colegio-novo-south anto-yard
+258	anto-old	towerHouse	1514	1850	main7	1777	0	sub-ripas sub-ripas-upper colegio-novo colegio-novo-south
+259	colegio-novo	colegioNovo	1610		main8	2026	0	santa-cruz santa-cruz-cloister sub-ripas sub-ripas-upper anto colegio-novo-point colegio-novo-south corpo-de-deus corpo-de-deus-court anto-yard
+260	colegio-novo-point	colegioNovo	1610		main9	2026	0	santa-cruz-cloister colegio-novo colegio-novo-south corpo-de-deus corpo-de-deus-court anto-yard
+261	colegio-novo-south	colegioNovo	1610		main10	2026	0	sub-ripas sub-ripas-upper anto colegio-novo colegio-novo-point anto-yard
+262	colegio-novo-arch	colegioNovoArch	1604	1887	main11	1873	0	market-old colegio-novo colegio-novo-point
+263	synagogue	synagogue	1000	1367	main12	1185	0	santa-cruz-first santa-cruz-bells-jewry santa-cruz-walls santa-cruz-cloister-first garden-1185-almuinha-water garden-1185-almuinha-beds garden-1185-almuinha-houses garden-1185-banhos-row
+264	corpo-de-deus-first	corpoDeDeus	1367	1780	main1	1777	0	santa-cruz santa-cruz-relics santa-cruz-cloister manga-ranges sao-joao-santa-cruz-baroque colegio-novo colegio-novo-point corpo-de-deus-court-first
+265	corpo-de-deus	vitoriaChapel	1780		main2	2026	2	santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-cloister sao-joao-santa-cruz colegio-novo colegio-novo-point corpo-de-deus-court
+266	corpo-de-deus-court-first	corpoApron	1367	1780	main3	1777	0	santa-cruz santa-cruz-relics santa-cruz-cloister manga-ranges sao-joao-santa-cruz-baroque colegio-novo colegio-novo-point corpo-de-deus-first
+267	corpo-de-deus-court	terrace	1780		main4	2026	0	santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-cloister sao-joao-santa-cruz colegio-novo colegio-novo-point corpo-de-deus
+268	estrela	estrelaCollege	1725	1895	main5	1873	5	theatre-dom-luis estrela-bay estrela-church portagem-gaol-plot antoninho-estrela-chapel
+269	estrela-bay	estrelaBay	1725	1895	main6	1873	5	estrela estrela-church portagem-gaol-plot
+270	estrela-church	collegeChurch	1725		main7	2026	0	theatre-sousa-bastos portagem-garden-2018 estrela-palace estrela-porch estrela-terraces estrela-court-chapel
+271	estrela-chapel	estrelaChapel	1730	1786	main8	1777	0	estrela roman-arch-ruin
+272	royal-hospital	hospitalReal	1508		main9	2026	1	sao-tiago sao-bartolomeu royal-hospital-rear ferreira-borges-benches post-box-almedina pillory-copy arco-pequeno
+273	royal-hospital-rear	hospitalRear	1750		main10	2026	1	sao-bartolomeu royal-hospital
+274	chafariz-de-sansao	sansao	1400	1838	main11	1777	0	santa-cruz santa-cruz-flags santa-cruz-cloister santa-cruz-ranges santa-cruz-barn sao-joao-santa-cruz-baroque inquisition-south
+275	chafariz-de-sao-joao	saoJoaoBasin	1400	1571	main12	1570	0	santa-cruz santa-cruz-flags santa-cruz-cloister santa-cruz-ranges sao-joao-santa-cruz-first chafariz-de-sansao
+276	chafariz-de-sansao-novo	sansaoWall	1839	1876	main1	1873	0	santa-cruz santa-cruz-arch santa-cruz-pit santa-cruz-cloister santa-cruz-ranges manga-ranges santa-cruz-barn sao-joao-santa-cruz-shops santa-cruz-stalls-1873 inquisition-south
+277	chafariz-da-feira	feira	1573	1949	main2	1934	1	se-nova se-nova-sacristy se-nova-cloister artes-1911 loios-north feira-end
+278	feira-end	feiraEnd	1930	1949	main3	1934	0	se-nova se-nova-cloister artes-1911 loios-north loios-west chafariz-da-feira
+279	chafariz-da-praca	marketObelisk	1612	1859	main4	1777	0	sao-tiago misericordia casa-dos-vinte-e-quatro-1700 royal-hospital royal-hospital-rear
+280	chafariz-da-praca-first	saoJoaoBasin	1550	1612	main5	1570	0	sao-tiago misericordia casa-dos-vinte-e-quatro royal-hospital
+281	chafariz-da-praca-novo	marketSpout	1859	1914	main6	1873	0	sao-tiago misericordia royal-hospital
+282	banco-de-portugal	bermudesBank	1912		main7	2026	0	astoria aguiar portagem-garden-2018 casa-medieval santa-clara-bridge-town
+283	astoria	astoria	1926		main8	2026	0	banco-de-portugal portagem-garden-2018
+284	aguiar	aguiar	1913		main9	2026	0	banco-de-portugal portagem-garden-2018 santa-clara-bridge-town
+285	portagem-mosaic-1913	gardenPortagem	1913	1954	main10	1934	0	estrela-church banco-de-portugal aguiar portagem-bed-1913 navarro-quay-garden estrela-palace estrela-terraces estrela-court-chapel portagem-wedge-1934 iron-bridge-quay
+286	portagem-bed-1913	gardenPortagem	1913	1945	main11	1934	0	estrela-church banco-de-portugal aguiar portagem-mosaic-1913 navarro-quay-garden estrela-palace estrela-terraces estrela-court-chapel portagem-wedge-1934 iron-bridge-quay
+287	portagem-garden-1954	gardenPortagem1954	1954	1990	extra3	1960	0	estrela-church banco-de-portugal astoria aguiar portagem-islands-1954 navarro-quay-1954 portagem-posts-1954 quay-round-1955 casa-medieval casa-medieval-tip estrela-palace estrela-porch estrela-terraces estrela-court-chapel portagem-tourism navarro-yellow-house santa-clara-bridge-town
+288	portagem-islands-1954	gardenPortagem1954	1954	1990	extra1	1960	0	estrela-church banco-de-portugal astoria aguiar portagem-garden-1954 navarro-quay-1954 portagem-posts-1954 quay-round-1955 casa-medieval estrela-palace estrela-terraces estrela-court-chapel portagem-tourism navarro-yellow-house santa-clara-bridge-town
+289	navarro-quay-1954	gardenPortagem1954	1954	2010	extra2	1960	0	sao-bartolomeu royal-hospital royal-hospital-rear banco-de-portugal astoria aguiar portagem-garden-1954 portagem-islands-1954 portagem-posts-1954 ameias-island-1954 quay-cabin-1955 quay-round-1955 praca-do-comercio-islands station casa-medieval casa-medieval-tip estrela-palace estrela-terraces portagem-tourism santa-clara-bridge-town
+290	hotel-braganca-garden-1899	bragancaGarden	1899	1945	main3	1934	0	station navarro-quay-garden fabrica-triunfo
+291	praca-da-republica-booth	republicaBooth	2014		main4	2026	0	praca-da-republica-benches praca-da-republica-2026 republica-stop-north republica-stop-theatre tagv
+292	parque-braga-red-benches	plankBenches	2025		main5	2026	0	navarro-corner-house water-museum
+293	ferreira-borges-benches	slatBenches	2014		main6	2026	0	sao-bartolomeu royal-hospital
+294	praca-da-republica-benches	slabBenches	2021		main7	2026	0	praca-da-republica-booth praca-da-republica-2026 republica-stop-north republica-stop-theatre sereia-gate tagv tagv-ensaios aac-jardim
+295	post-box-almedina	postBoxes	2014		main8	2026	0	royal-hospital arco-pequeno
+296	post-boxes-arco-da-traicao	postBoxes	2018		main9	2026	0	mathematics mathematics-low medicine physics sao-bento arches-terrace-wall arches-kerb-posts
+297	praca-da-republica-2026	republicaToday	2026		main10	2026	0	praca-da-republica-booth praca-da-republica-benches republica-stop-north republica-stop-theatre sereia-gate tagv tagv-ensaios aac-bar aac-oliveira aac-jardim
+298	republica-stop-north	metrobusStop	2025		main11	2026	0	praca-da-republica-booth praca-da-republica-benches praca-da-republica-2026 republica-stop-theatre tagv
+299	republica-stop-theatre	metrobusStop	2026		main12	2026	0	praca-da-republica-booth praca-da-republica-benches praca-da-republica-2026 republica-stop-north tagv tagv-ensaios aac-bar aac-jardim
+300	avenida-navarro-2025	navarroToday	2025		main1	2026	0	alcacova-towers sao-miguel porta-ferrea university-ranges via-latina joanina minerva-stair university-tower joao-iii se-velha se-velha-cloister se-velha-bell-tower-foot university-press medicine letters general-library physics casa-dos-melos casa-dos-melos-labs trindade trindade-church pedreira santa-rita theatre-sousa-bastos estrela-church banco-de-portugal aguiar parque-braga-red-benches portagem-garden-2018 bandstand-park rua-da-ilha-garden botanic-reservoir estrela-palace estrela-porch estrela-terraces estrela-court-chapel portagem-tourism portagem-tourism-bed navarro-yellow-house navarro-corner-house water-museum water-museum-plant parque-verde-restaurants santa-clara-bridge-town santa-clara-bridge-west quay-pavilion
+301	santa-cruz-stalls-1873	cruzStalls	1868	1885	main2	1873	0	santa-cruz santa-cruz-arch santa-cruz-pit santa-cruz-cloister santa-cruz-ranges santa-cruz-barn sao-joao-santa-cruz-shops chafariz-de-sansao-novo inquisition-south olarias-1821
+302	largo-da-feira-stalls-1873	feiraSquare	1870	1880	main3	1873	0	bishops-palace bishops-palace-street arco-do-bispo sao-joao jesus-college se-nova se-nova-sacristy se-nova-cloister natural-history artes loios-north loios-west sao-boaventura chafariz-da-feira
+303	portagem-garden-2018	gardenPortagemToday	2018		main4	2026	0	theatre-sousa-bastos sao-bartolomeu estrela-church banco-de-portugal astoria aguiar casa-medieval casa-medieval-tip estrela-palace estrela-porch estrela-terraces estrela-court-chapel portagem-tourism portagem-tourism-bed navarro-yellow-house santa-clara-bridge-town quay-pavilion
+304	portagem-posts-1954	portagemPosts	1954	1975	extra2	1960	0	banco-de-portugal aguiar portagem-garden-1954 portagem-islands-1954 navarro-quay-1954 quay-round-1955 estrela-palace estrela-terraces portagem-tourism navarro-yellow-house santa-clara-bridge-town
+305	ameias-island-1954	ameiasIsland	1954	1964	extra3	1960	0	navarro-quay-1954 station
+306	quay-cabin-1955	quayCabin	1955	1975	extra1	1960	0	navarro-quay-1954
+307	quay-round-1955	quayRound	1955	1975	extra2	1960	0	banco-de-portugal portagem-garden-1954 portagem-islands-1954 navarro-quay-1954 portagem-posts-1954 santa-clara-bridge-town
+308	praca-da-republica-island	republicaIsland	1925	2021	main9	1934	0	sereia-gate jardim-sa-da-bandeira-lawns
+308	praca-da-republica-island	republicaIsland	1925	2021	extra3	1960	1	sereia-gate tagv tagv-ensaios aac-oliveira aac-obra-1960 jardim-sa-da-bandeira-lawns
+309	praca-do-comercio-islands	gardenComercio	1930	1965	main10	1934	0	sao-tiago sao-bartolomeu sub-ripas royal-hospital royal-hospital-rear navarro-quay-garden arco-pequeno-merlons
+309	praca-do-comercio-islands	gardenComercio	1930	1965	extra1	1960	0	sao-tiago sao-bartolomeu sub-ripas royal-hospital royal-hospital-rear navarro-quay-1954 arco-pequeno-merlons
+310	praca-8-de-maio-parted	gardenMaio	1924	1992	main11	1934	0	santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-arch santa-cruz-pit santa-cruz-cloister manga-ranges santa-cruz-barn sao-joao-santa-cruz town-hall market-rows-1930 corpo-de-deus inquisition-north inquisition-south
+310	praca-8-de-maio-parted	gardenMaio	1924	1992	extra2	1960	1	santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-arch santa-cruz-pit santa-cruz-cloister santa-cruz-barn sao-joao-santa-cruz town-hall market-halls-1940 corpo-de-deus inquisition-north inquisition-south
+311	papa-joao-paulo-ii	joaoPauloII	1985		main12	2026	0	botanic-north-wall prison prison-street-wall arches-kerb-posts
+312	almeida-square	almeidaSquare	2000		main1	2026	0	
+313	cruz-de-celas-old	celasCross	1623	1956	main2	1934	0	
+314	cruz-de-celas-1956	celasCross	1956	1975	extra3	1960	0	celas-bed-1956 celas-fences-1956
+315	arcos-do-jardim-1959-ground	arcosSquare	1959	1985	extra1	1960	86	calcada-martim-kerb-1960 sao-bento sao-bento-wing botanic-garden botanic-pool botanic-rings botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 botanic-railing-south-2 botanic-gate botanic-glasshouse botanic-brotero botanic-henriques botanic-north-wall botanic-cold-house prison prison-office prison-shed-1 prison-shed-2 prison-shed-3 prison-shop-1 prison-shop-2 santa-ana-barracks santa-ana-barracks-corner santa-ana-barracks-forecourt aac-obra-1960 arch-of-honour casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall arches-terrace-wall
+316	calcada-martim-kerb-1960	freitasKerb	1950	1990	extra2	1960	4	arcos-do-jardim-1959-ground sao-bento sao-bento-wing botanic-garden botanic-pool botanic-rings botanic-parterres botanic-railing-north botanic-railing-south-1 botanic-gate botanic-glasshouse botanic-brotero botanic-henriques botanic-north-wall botanic-cold-house prison aac-obra-1960 arch-of-honour casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall arches-terrace-wall
+317	celas-bed-1956	celasBed	1956	1975	extra3	1960	3	cruz-de-celas-1956 celas-fences-1956
+318	celas-fences-1956	celasFences	1945	1975	extra1	1960	0	cruz-de-celas-1956 celas-bed-1956 fonte-de-celas
+319	anto-lane-1936	antoLane	1936	2012	extra2	1960	0	sub-ripas sub-ripas-upper anto colegio-novo colegio-novo-point colegio-novo-south anto-yard
+320	anto-yard	antoYard	1934		main9	2026	0	sub-ripas sub-ripas-upper anto colegio-novo colegio-novo-point colegio-novo-south
+321	cruz-de-celas	celasCross	1975		main10	2026	0	
+322	old-station-1864	oldStation	1864	1934	main11	1873	0	
+323	old-station	oldStation	1934		main12	2026	0	
+324	main-line-yard	mainLineYard	1864		main1	2026	0	old-station foundry-coselhas conchada
+325	main-line-bridges	mainLineBridges	1864		main2	2026	0	old-station
+326	main-line-south	mainLineSouth	1864		main3	2026	0	
+327	monument-april-25	april25	2001		main4	2026	0	
+328	station	station	1931		main5	2026	0	
+329	station-quay	stationQuay	1931	1955	main6	1934	30	forum-platform bishops-palace-north-1913 alcacova-towers sao-miguel university-ranges via-latina joanina minerva-stair university-tower se-velha se-velha-cloister porta-especiosa se-velha-sacristy-end se-velha-bell-tower-foot university-press casa-dos-melos casa-dos-melos-east pedreira santa-rita theatre-sousa-bastos sao-tiago sao-bartolomeu arnado-chapel terreiro-da-erva-house santa-cruz santa-cruz-works santa-cruz-relics santa-cruz-arch santa-cruz-pit santa-cruz-cloister santa-cruz-tower-foot santa-cruz-tower-west santa-cruz-tower manga manga-ranges enfermaria-de-santa-cruz santa-cruz-barn sao-joao-santa-cruz town-hall market-rows-1930 sub-ripas sub-ripas-upper anto colegio-novo colegio-novo-point colegio-novo-south corpo-de-deus corpo-de-deus-court estrela-church royal-hospital royal-hospital-rear banco-de-portugal astoria aguiar portagem-mosaic-1913 portagem-bed-1913 hotel-braganca-garden-1899 praca-do-comercio-islands praca-8-de-maio-parted anto-yard station carmo carmo-church graca graca-church sao-domingos-garage espirito-santo sao-boaventura-sofia inquisition-north inquisition-gable inquisition-court inquisition-south navarro-quay-garden bandstand casa-medieval casa-medieval-tip arco-pequeno-merlons ivo-arch estrela-palace estrela-porch estrela-terraces estrela-court-chapel portagem-wedge-1934 navarro-yellow-house navarro-corner-house fabrica-triunfo iron-bridge-quay
+330	tombs	romanTombs	60	400	extra1	100	0	
+331	castellum-aquae	castellum	60	500	extra2	100	0	
+332	warehouse	romanWarehouse	60	400	extra3	100	0	
+333	edificio-ponte	edificioPonte	2024		main10	2026	0	santa-cruz santa-cruz-cloister santa-cruz-barn town-hall edificio-ponte-west inquisition-north inquisition-court inquisition-south
+334	edificio-ponte-west	ponteWestEnd	2024		main11	2026	0	santa-cruz santa-cruz-cloister santa-cruz-barn town-hall edificio-ponte inquisition-north inquisition-south
+335	gasworks	gasworks	1856	1928	main12	1873	0	santa-justa graca terceiros-1710 terceiros-church sao-tomas
+336	gasworks-trams	tramShed	1928	1972	main1	1934	1	law-courts
+336	gasworks-trams	tramShed	1928	1972	extra1	1960	2	law-courts
+337	roman-arch	romanArch	90	500	extra2	100	0	
+338	roman-arch-ruin	romanArch	500	1778	main3	1777	0	estrela estrela-chapel
+339	portagem-door	archHouse	1468	1532	main4	1500	0	
+340	portagem-arch	archHouse	1532	1859	main5	1777	0	estrela estrela-bay estrela-church pillory portagem-gaol portagem-toll-shed
+341	alegria-arch	alegriaArch	1720	1842	main6	1777	0	estrela
+342	pillory	pillory	1611	1836	main7	1777	0	estrela estrela-bay portagem-arch portagem-chapel portagem-gaol bridge-gate portagem-toll-shed
+343	pillory-square	pillory	1419	1516	main8	1500	0	acougues-1398
+344	pillory-square-iron	pillory	1516	1611	main9	1570	0	casa-dos-vinte-e-quatro royal-hospital
+345	pillory-copy	pillory	1984		main10	2026	0	sao-bartolomeu royal-hospital
+346	portagem-chapel	portagemChapel	1661	1836	main11	1777	0	estrela pillory portagem-gaol bridge-gate portagem-toll-shed
+347	sao-bento	saoBento	1600		main12	2026	7	dom-dinis mathematics mathematics-low medicine physics post-boxes-arco-da-traicao sao-bento-wing botanic-parterres botanic-glasshouse botanic-henriques botanic-north-wall botanic-wooden-house arches-terrace-wall arches-kerb-posts
+348	sao-bento-wing	saoBentoWing	1950		main1	2026	0	mathematics-low sao-bento botanic-parterres botanic-glasshouse botanic-henriques botanic-north-wall botanic-square-tank botanic-round-box-west botanic-wooden-house arches-terrace-wall arches-kerb-posts
+349	sao-bento-church	saoBentoChurch	1634	1932	main2	1873	8	castle-keep-stump castle-south-block observatory-begun observatory-roof militares sao-bento
+350	botanic-old-chapel	gardenHouse	1650	1791	main3	1777	0	botanic-old-yard botanic-old-bounds botanic-garden-first
+351	botanic-old-yard	gardenWall	1650	1815	main4	1777	0	botanic-old-chapel botanic-old-bounds botanic-garden-first santa-ana
+352	botanic-old-bounds	gardenWall	1650	1815	main5	1777	0	botanic-old-chapel botanic-old-yard botanic-old-house botanic-garden-first santa-ana marianos arch-of-honour santo-cristo-chapel sao-martinho-chapel
+353	botanic-old-house	gardenHouse	1650	1850	main6	1777	0	botanic-old-bounds botanic-garden-first
+354	botanic-cool-house	bentoChapel	1650		main7	2026	0	botanic-parterres
+355	botanic-garden-first	gardenPlatform	1774	1791	main8	1777	0	botanic-old-chapel botanic-old-yard botanic-old-bounds botanic-old-house santa-ana marianos
+356	botanic-garden	gardenSquare	1791		main9	2026	10	botanic-pool botanic-rings botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 botanic-railing-south-2 botanic-gate botanic-glasshouse botanic-brotero botanic-north-wall botanic-square-tank botanic-south-glasshouse botanic-wooden-house botanic-cold-house botanic-bridge santa-ana-barracks marianos bissaya-wall prison-street-wall arches-kerb-posts
+357	botanic-pool	gardenPool	1790		main10	2026	0	botanic-garden botanic-rings botanic-parterres botanic-glasshouse botanic-north-wall botanic-cold-house botanic-bridge arches-kerb-posts
+358	botanic-strips	gardenStrips	1791	1891	main11	1873	0	botanic-garden botanic-pool botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 botanic-railing-south-2 botanic-gate botanic-glasshouse botanic-north-wall botanic-small-glasshouse botanic-fern-house botanic-west-tank santa-ana marianos
+359	botanic-rings	gardenRings	1891		main12	2026	0	botanic-garden botanic-pool botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 botanic-railing-south-2 botanic-gate botanic-glasshouse botanic-brotero botanic-north-wall botanic-square-tank botanic-south-glasshouse botanic-cold-house botanic-bridge santa-ana-barracks marianos bissaya-wall arches-kerb-posts
+360	botanic-parterres	gardenParterres	1801		main1	2026	15	sao-bento sao-bento-wing botanic-cool-house botanic-garden botanic-pool botanic-rings botanic-south botanic-railing-north botanic-railing-south-1 botanic-railing-south-2 botanic-railing-south-3 botanic-gate botanic-glasshouse botanic-brotero botanic-henriques botanic-north-wall botanic-south-wall botanic-square-tank botanic-south-glasshouse botanic-round-box-west botanic-round-box-east botanic-wooden-house botanic-cold-house botanic-bridge prison prison-shop-1 prison-shop-2 santa-ana-barracks santa-ana-barracks-forecourt marianos seminary-street-wall seminary-garden-walls arch-of-honour casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall arches-terrace-wall arches-kerb-posts
+361	botanic-terraces	gardenTerraces	1822		main2	2026	1	papa-joao-paulo-ii sao-bento-wing botanic-cool-house botanic-garden botanic-pool botanic-rings botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 botanic-railing-south-2 botanic-railing-south-3 botanic-gate botanic-glasshouse botanic-brotero botanic-henriques botanic-north-wall botanic-south-wall botanic-square-tank botanic-south-glasshouse botanic-round-box-west botanic-round-box-east botanic-wooden-house botanic-cold-house botanic-bridge prison prison-office prison-shop-1 prison-shop-2 santa-ana-barracks santa-ana-barracks-corner santa-ana-barracks-store santa-ana-barracks-forecourt marianos seminary seminary-church seminary-gate seminary-street-wall seminary-garden-walls seminary-round seminary-fountain seminary-terrace seminary-casa-nova seminary-casa-novissima porcos-house porcos-chapel porcos-garage arch-of-honour casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall arches-kerb-posts
+362	botanic-south	gardenSouth	1822		main3	2026	1	botanic-garden botanic-rings botanic-parterres botanic-railing-south-1 botanic-railing-south-2 botanic-railing-south-3 botanic-south-wall botanic-south-glasshouse prison santa-ana-barracks santa-ana-barracks-forecourt marianos seminary seminary-church seminary-gate seminary-street-wall seminary-garden-walls seminary-round seminary-fountain seminary-terrace seminary-casa-nova seminary-casa-novissima porcos-house porcos-chapel bissaya-wall prison-street-wall
+363	botanic-railing-north	gardenRailing	1816		main4	2026	0	botanic-garden botanic-rings botanic-parterres botanic-railing-south-1 botanic-gate botanic-brotero botanic-north-wall prison santa-ana-barracks arch-of-honour casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall arches-kerb-posts
+364	botanic-railing-south-1	gardenRailing	1816		main5	2026	1	botanic-garden botanic-rings botanic-parterres botanic-south botanic-railing-north botanic-railing-south-2 botanic-gate botanic-brotero botanic-north-wall prison santa-ana-barracks casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall
+365	botanic-railing-south-2	gardenRailing	1816		main6	2026	0	botanic-garden botanic-rings botanic-parterres botanic-south botanic-railing-south-1 botanic-railing-south-3 santa-ana-barracks bissaya-wall
+366	botanic-railing-south-3	gardenRailing	1816		main7	2026	0	botanic-parterres botanic-south botanic-railing-south-2 botanic-south-wall santa-ana-barracks seminary-street-wall seminary-garden-walls
+367	botanic-gate	gardenGate	1838		main8	2026	2	botanic-garden botanic-rings botanic-parterres botanic-railing-north botanic-railing-south-1 botanic-brotero botanic-north-wall santa-ana-barracks bissaya-garden bissaya-wall prison-street-wall
+368	botanic-glasshouse	gardenGlasshouse	1865		main9	2026	1	sao-bento sao-bento-wing botanic-garden botanic-pool botanic-rings botanic-parterres botanic-henriques botanic-north-wall botanic-square-tank botanic-round-box-west botanic-round-box-east botanic-wooden-house botanic-cold-house arches-terrace-wall arches-kerb-posts
+369	botanic-brotero	gardenStatue	1887		main10	2026	0	botanic-garden botanic-rings botanic-parterres botanic-railing-north botanic-railing-south-1 botanic-gate botanic-north-wall bissaya-wall prison-street-wall
+370	botanic-henriques	gardenStatue	1951		main11	2026	0	sao-bento sao-bento-wing botanic-parterres botanic-glasshouse botanic-north-wall botanic-round-box-west botanic-wooden-house arches-terrace-wall arches-kerb-posts
+371	botanic-north-wall	gardenWall	1822		main12	2026	17	papa-joao-paulo-ii sao-bento sao-bento-wing botanic-garden botanic-pool botanic-rings botanic-parterres botanic-railing-north botanic-railing-south-1 botanic-gate botanic-glasshouse botanic-brotero botanic-henriques botanic-square-tank botanic-round-box-west botanic-round-box-east botanic-wooden-house botanic-cold-house prison-street-wall arches-terrace-wall arches-kerb-posts
+372	botanic-south-wall	gardenWall	1822		main1	2026	0	botanic-parterres botanic-south botanic-railing-south-3 marianos seminary-gate seminary-street-wall seminary-garden-walls
+373	botanic-small-glasshouse	gardenHouse	1860	1886	main2	1873	0	botanic-garden botanic-strips botanic-parterres botanic-glasshouse botanic-north-wall botanic-hipped-house
+374	botanic-hipped-house	gardenHouse	1860	1905	main3	1873	0	sao-bento botanic-parterres botanic-glasshouse botanic-north-wall botanic-small-glasshouse
+375	botanic-fern-house	gardenHouse	1868	1944	main4	1934	0	botanic-garden botanic-pool botanic-rings botanic-parterres botanic-glasshouse botanic-north-wall botanic-west-tank
+376	botanic-west-tank	gardenHouse	1868	1944	main5	1934	0	botanic-garden botanic-rings botanic-parterres botanic-fern-house
+377	botanic-double-house	gardenHouse	1886	1944	main6	1934	0	botanic-garden botanic-rings botanic-parterres botanic-glasshouse botanic-north-wall botanic-north-west-house
+378	botanic-gallery	gardenHouse	1912	1939	main7	1934	0	sao-bento botanic-glasshouse botanic-north-wall
+379	botanic-north-west-house	gardenHouse	1905	1960	main8	1934	0	sao-bento botanic-parterres botanic-glasshouse botanic-north-wall botanic-double-house
+380	botanic-square-tank	gardenHouse	2016		main9	2026	0	sao-bento-wing botanic-garden botanic-rings botanic-parterres botanic-glasshouse botanic-north-wall botanic-round-box-west botanic-wooden-house botanic-cold-house arches-kerb-posts
+381	botanic-south-glasshouse	gardenHouse	1955		main10	2026	0	botanic-garden botanic-rings botanic-parterres botanic-south marianos
+382	botanic-round-box-west	gardenHouse	2016		main11	2026	0	sao-bento-wing botanic-parterres botanic-glasshouse botanic-henriques botanic-north-wall botanic-square-tank botanic-wooden-house arches-kerb-posts
+383	botanic-round-box-east	gardenHouse	2016		main12	2026	0	botanic-parterres botanic-glasshouse botanic-north-wall arches-kerb-posts
+384	botanic-wooden-house	gardenHouse	2016		main1	2026	0	sao-bento sao-bento-wing botanic-garden botanic-parterres botanic-glasshouse botanic-henriques botanic-north-wall botanic-square-tank botanic-round-box-west arches-terrace-wall arches-kerb-posts
+385	botanic-cold-house	gardenHouse	1949		main2	2026	0	botanic-garden botanic-pool botanic-rings botanic-parterres botanic-glasshouse botanic-north-wall botanic-square-tank botanic-bridge arches-kerb-posts
+386	botanic-bridge	gardenBridge	1946		main3	2026	0	botanic-garden botanic-pool botanic-rings botanic-parterres botanic-cold-house
+387	tomar-site	collegeSite	1566	1580	main4	1570	0	
+388	tomar	college	1580	1876	main5	1873	0	santa-ana
+389	prison	prison	1890		main6	2026	4	papa-joao-paulo-ii botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 prison-office prison-shed-1 prison-shed-2 prison-shed-3 prison-shop-1 prison-shop-2 prison-new-block santa-ana-barracks santa-ana-barracks-corner santa-ana-barracks-store santa-ana-barracks-forecourt arch-of-honour casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall arches-kerb-posts
+390	prison-office	prison	1890		main7	2026	0	prison prison-shop-1 santa-ana-barracks santa-ana-barracks-corner santa-ana-barracks-forecourt bissaya-wall prison-street-wall
+391	prison-shed-1	prison	1960		main8	2026	0	prison prison-shed-2 prison-shed-3 prison-street-wall
+392	prison-shed-2	prison	1960		main9	2026	0	prison prison-shed-1 prison-shed-3
+393	prison-shed-3	prison	1960		main10	2026	0	prison prison-shed-1 prison-shed-2
+394	prison-shop-1	prison	1960		main11	2026	0	botanic-parterres prison prison-office prison-shop-2 santa-ana-barracks santa-ana-barracks-forecourt casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall
+395	prison-shop-2	prison	1960		main12	2026	0	botanic-parterres prison prison-shop-1 santa-ana-barracks santa-ana-barracks-forecourt casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall
+396	prison-new-block	prison	1960		main1	2026	0	prison sereia-stair
+397	santa-ana	santaAna	1610	1906	main2	1873	1	botanic-garden botanic-strips botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 botanic-railing-south-2 botanic-gate tomar fonte-de-santa-ana arch-of-honour sao-martinho-chapel-ruin
+398	fonte-de-santa-ana	roadFountain	1810	1926	main3	1873	0	santa-ana
+399	grande-guerra	greatWarMemorial	1932		main4	2026	0	
+400	fonte-nova	maskFountain	1725	1915	main5	1873	0	
+401	fonte-dos-judeus	ribelaSpring	1139	1725	main6	1660	0	
+402	fonte-nova-avenue	maskFountain	1915	1945	main7	1934	0	market-fish
+403	fonte-nova-steps	maskFountain	1986		main8	2026	0	correios santa-cruz-works santa-cruz-cloister enfermaria-de-santa-cruz santa-cruz-barn montarroio-steps
+404	montarroio-steps	montarroioSteps	1986		main9	2026	0	correios santa-cruz-works santa-cruz-cloister manga enfermaria-de-santa-cruz santa-cruz-barn fonte-nova-steps
+405	fonte-da-madalena-horta	madalena	1729	1839	main10	1777	0	
+406	fonte-da-madalena-hospicio	madalena	1839	1886	main11	1873	0	hospicio-wall-first
+407	fonte-da-madalena	madalena	1886		main12	2026	0	market-fish market hospicio-wall
+408	fonte-do-castanheiro	castanheiro	1701		main1	2026	0	
+409	quinta-da-varzea-farm	varzeaFarm	1285	1735	main2	1660	0	
+410	quinta-da-varzea	varzea	1735		main3	2026	5	
+411	ermida-do-espirito-santo	espiritoErmida	1372	1912	main4	1873	0	
+412	ponte-de-agua-de-maias	maiasBridge	1300	1864	main5	1777	0	
+413	ponte-de-agua-de-maias-1864	maiasBridge	1864	1942	main6	1934	0	
+414	hospicio-wall-first	hospicioWall	1839	1886	main7	1873	0	enfermaria-de-santa-cruz market-old fonte-da-madalena-hospicio cerca-de-santo-agostinho-walk
+415	hospicio-wall	hospicioWall	1886		main8	2026	0	enfermaria-de-santa-cruz market-fish market fonte-da-madalena
+416	capela-da-esperanca-first	waysideChapel	1510	1695	main9	1660	0	santa-clara-nova-site-terrace
+417	capela-da-esperanca	hopeChapel	1702		main10	2026	1	cruzeiro-da-esperanca santa-clara-church santa-clara-lodging
+418	igreja-de-lurdes	lurdesChurch	2011		main11	2026	2	
+419	cruzeiro-da-esperanca	terraceCross	1900		main12	2026	0	capela-da-esperanca santa-clara-church santa-clara-lodging
+420	quinta-das-lagrimas-farm	dovecoteFarm	1374	1730	main1	1660	0	quinta-das-lagrimas-pombal
+421	quinta-das-lagrimas-pombal	tearsDovecote	1372		main2	2026	0	quinta-das-lagrimas
+422	quinta-das-lagrimas-old	tearsOldHouse	1730	1880	main3	1873	1	quinta-das-lagrimas-pombal
+423	quinta-das-lagrimas	tearsPalace	1880		main4	2026	3	quinta-das-lagrimas-pombal quinta-das-lagrimas-gate
+424	quinta-das-lagrimas-gate	tearsGate	1886		main5	2026	6	quinta-das-lagrimas
+425	fonte-das-lagrimas	springTears	1326		main6	2026	1	fonte-dos-amores lagrimas-round-pool
+426	fonte-dos-amores	springLoves	1326		main7	2026	2	fonte-das-lagrimas lagrimas-round-pool
+427	cano-dos-amores	queensChannel	1326		main8	2026	2	quinta-das-lagrimas-pombal quinta-das-lagrimas quinta-das-lagrimas-gate fonte-das-lagrimas fonte-dos-amores lagrimas-round-pool aqueduto-de-santa-clara-claraboia
+428	lagrimas-round-pool	roundPool	2008		main9	2026	0	fonte-das-lagrimas fonte-dos-amores
+429	teatro-avenida	circusTheatre	1892	1990	main10	1934	3	jardim-sa-da-bandeira-lawns
+429	teatro-avenida	circusTheatre	1892	1990	extra1	1960	6	jardim-sa-da-bandeira-lawns
+430	santa-ana-barracks	santaAna	1906		main11	2026	1	botanic-garden botanic-rings botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 botanic-railing-south-2 botanic-railing-south-3 botanic-gate prison prison-office prison-shop-1 prison-shop-2 santa-ana-barracks-corner santa-ana-barracks-store santa-ana-barracks-forecourt casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall
+431	santa-ana-barracks-corner	santaAna	1906		main12	2026	0	prison prison-office santa-ana-barracks santa-ana-barracks-store santa-ana-barracks-forecourt bissaya-wall prison-street-wall
+432	santa-ana-barracks-store	santaAna	1935		main1	2026	0	prison santa-ana-barracks santa-ana-barracks-corner
+433	santa-ana-barracks-forecourt	santaAna	1906		main2	2026	0	botanic-parterres botanic-south prison prison-office prison-shop-1 prison-shop-2 santa-ana-barracks santa-ana-barracks-corner casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall
+434	santa-ana-velha	monastery	1184	1561	main3	1500	0	santa-ana-velha-church
+435	santa-ana-velha-church	parishChurch	1184	1561	main4	1500	0	santa-ana-velha
+436	santa-ana-velha-ruin	waysideChapel	1561	1600	main5	1570	0	
+437	santa-teresa	college	1744		main6	2026	5	
+438	marianos	marianos	1620		main7	2026	4	botanic-garden botanic-rings botanic-parterres botanic-south botanic-south-wall botanic-south-glasshouse seminary seminary-gate seminary-street-wall seminary-garden-walls seminary-round seminary-fountain seminary-casa-novissima
+439	campo-de-santa-cruz	sereiaPitch	2008		main8	2026	0	sereia-lake municipal-library
+440	sereia-gate	sereiaGate	1736		main9	2026	0	praca-da-republica-benches praca-da-republica-2026
+441	sereia-cascade	sereiaCascade	1736		main10	2026	0	sereia-lake
+442	sereia-stair	sereiaStair	1736		main11	2026	0	prison-new-block
+443	sereia-lake	sereiaLake	1736		main12	2026	0	campo-de-santa-cruz sereia-cascade municipal-library
+444	seminary-1765	seminary	1765	1875	main1	1873	0	botanic-south marianos seminary-church-1765 seminary-street-wall seminary-forecourt-walls seminary-terrace seminary-casa-nova
+445	seminary	seminary	1875		main2	2026	0	botanic-south marianos seminary-church seminary-gate seminary-street-wall seminary-garden-walls seminary-round seminary-fountain seminary-terrace seminary-casa-nova seminary-casa-novissima
+446	seminary-church-1765	seminaryChurch	1765	1875	main3	1873	0	botanic-south seminary-1765 seminary-street-wall seminary-forecourt-walls seminary-terrace seminary-casa-nova
+447	seminary-church	seminaryChurch	1875		main4	2026	0	botanic-south seminary seminary-street-wall seminary-garden-walls seminary-round seminary-terrace seminary-casa-nova seminary-casa-novissima
+448	seminary-gate	gardenSeminaryGate	1883		main5	2026	2	botanic-south botanic-south-wall marianos seminary seminary-street-wall seminary-garden-walls seminary-round
+449	seminary-street-wall	gardenSeminaryWall	1860		main6	2026	0	botanic-parterres botanic-south botanic-railing-south-3 botanic-south-wall marianos seminary seminary-church seminary-gate seminary-garden-walls seminary-round seminary-fountain seminary-terrace seminary-casa-nova seminary-casa-novissima porcos-house
+450	seminary-garden-walls	gardenSeminaryWall	1883		main7	2026	2	botanic-parterres botanic-south botanic-railing-south-3 botanic-south-wall marianos seminary seminary-church seminary-gate seminary-street-wall seminary-round seminary-fountain seminary-terrace seminary-casa-nova seminary-casa-novissima porcos-house
+451	seminary-forecourt-walls	gardenSeminaryWall	1860	1883	main8	1873	0	botanic-parterres botanic-south botanic-south-wall marianos seminary-1765 seminary-church-1765 seminary-street-wall seminary-terrace seminary-casa-nova
+452	seminary-walks	gardenSeminaryWalks	1860		main9	2026	0	botanic-garden botanic-rings botanic-parterres botanic-south botanic-railing-south-1 botanic-railing-south-2 botanic-railing-south-3 botanic-south-wall botanic-south-glasshouse santa-ana-barracks marianos seminary seminary-church seminary-gate seminary-street-wall seminary-garden-walls seminary-round seminary-fountain seminary-terrace seminary-casa-nova seminary-casa-novissima porcos-house porcos-chapel porcos-garage colegio-rainha-santa-isabel colegio-rainha-santa-yard
+453	seminary-round	gardenSeminaryRound	1883		main10	2026	0	botanic-south marianos seminary seminary-church seminary-gate seminary-street-wall seminary-garden-walls seminary-terrace seminary-casa-nova seminary-casa-novissima
+454	seminary-fountain	gardenSeminaryFountain	1883		main11	2026	0	botanic-south marianos seminary seminary-street-wall seminary-garden-walls seminary-terrace seminary-casa-novissima
+455	seminary-terrace	gardenSeminaryTerrace	1860		main12	2026	1	botanic-south seminary seminary-church seminary-street-wall seminary-garden-walls seminary-round seminary-fountain seminary-casa-nova seminary-casa-novissima colegio-rainha-santa-isabel colegio-rainha-santa-yard
+456	seminary-casa-nova	seminaryHouse	1873		main1	2026	0	botanic-south seminary seminary-church seminary-street-wall seminary-garden-walls seminary-round seminary-terrace
+457	seminary-casa-novissima	seminaryHouse	1880		main2	2026	0	botanic-south marianos seminary seminary-church seminary-street-wall seminary-garden-walls seminary-round seminary-fountain seminary-terrace
+458	celas	celas	1529		main3	2026	0	capela-do-senhor-dos-remedios
+459	celas-first	monastery	1221	1529	main4	1500	0	celas-church-first
+460	celas-church-first	parishChurch	1221	1529	main5	1500	0	celas-first
+461	carmo-first	college	1560	1854	main6	1777	0	carmo-church graca graca-church sao-domingos-head sao-domingos-friary espirito-santo sao-boaventura-sofia inquisition-north
+462	carmo	college	1854		main7	2026	0	carmo-church graca graca-church sao-domingos cerca-theatre espirito-santo sao-boaventura-sofia inquisition-north cerca-pool
+463	carmo-church	sofiaChurch	1597		main8	2026	0	carmo graca graca-church sao-domingos cerca-theatre espirito-santo sao-boaventura-sofia inquisition-north cerca-pool
+464	graca	college	1560		main9	2026	0	carmo carmo-church graca-church terceiros terceiros-church law-courts sao-domingos
+465	graca-church	sofiaChurch	1555		main10	2026	0	carmo carmo-church graca sao-domingos espirito-santo
+466	passo-isabel-primeiro	isabelPasso	1550	1860	main11	1777	0	
+467	passo-isabel-primeiro-1860	isabelPasso	1860	2000	main12	1934	0	soap-works-martha
+467	passo-isabel-primeiro-1860	isabelPasso	1860	2000	extra3	1960	0	soap-works-martha
+468	passo-isabel-segundo	isabelPasso	1590	1900	main1	1873	0	santa-clara-nova santa-clara-church sao-francisco sao-francisco-church conceicao-e-santa-catarina
+469	passo-isabel-segundo-1900	isabelPasso	1900	2000	main2	1934	0	santa-clara-nova santa-clara-church sao-francisco sao-francisco-church conceicao-e-santa-catarina
+469	passo-isabel-segundo-1900	isabelPasso	1900	2000	extra2	1960	0	santa-clara-nova santa-clara-church sao-francisco sao-francisco-church conceicao-e-santa-catarina
+470	passo-isabel-terceiro	isabelPasso	1590	1900	main3	1873	0	santa-clara-nova santa-clara-church sao-francisco sao-francisco-church
+471	passo-isabel-terceiro-1900	isabelPasso	1900	2000	main4	1934	0	santa-clara-nova santa-clara-church sao-francisco sao-francisco-church planas-factory
+471	passo-isabel-terceiro-1900	isabelPasso	1900	2000	extra1	1960	0	santa-clara-nova santa-clara-church santa-clara-stores sao-francisco sao-francisco-church planas-factory
+472	porta-de-santa-margarida-1538	sofiaGate	1538	1700	main5	1660	0	terceiros-first sao-tomas
+473	porta-de-santa-margarida	sofiaGate	1700	1826	main6	1777	0	terceiros-1710 sao-tomas
+474	terceiros-first	terceirosCollege	1560	1710	main7	1660	0	graca porta-de-santa-margarida-1538 terceiros-church sao-tomas garden-1660-benches
+475	terceiros-1710	terceirosCollege	1710	1936	main8	1934	0	graca terceiros-church law-courts
+476	terceiros	terceirosCollege	1936		main9	2026	1	graca terceiros-church law-courts
+477	terceiros-church	sofiaChurch	1650		main10	2026	0	graca terceiros law-courts
+478	sao-tomas	saoTomas	1560	1928	main11	1873	0	gasworks graca terceiros-1710 terceiros-church
+479	law-courts	lawCourts	1932		main12	2026	0	graca terceiros terceiros-church
+480	marechal	condePalace	1390	1510	main1	1500	0	marechal-west marechal-east
+481	marechal-west	condePalace	1390	1510	main2	1500	0	marechal marechal-east
+482	marechal-east	condePalace	1390	1510	main3	1500	0	sao-tiago alpendre-da-praca marechal marechal-west
+483	paco-do-conde	condePalace	1510	1868	main4	1777	0	royal-hospital-rear paco-do-conde-west paco-do-conde-east olarias-1700
+484	paco-do-conde-west	condePalace	1510	1868	main5	1777	0	paco-do-conde paco-do-conde-east olarias-1700
+485	paco-do-conde-east	condePalace	1510	1868	main6	1777	0	sao-tiago misericordia royal-hospital royal-hospital-rear paco-do-conde paco-do-conde-west olarias-1700
+486	old-sao-domingos	oldDominicanHouse	1240	1547	main7	1500	0	old-sao-domingos-church old-sao-domingos-tower
+487	old-sao-domingos-church	oldDominicanChurch	1240	1547	main8	1500	0	old-sao-domingos old-sao-domingos-tower
+488	old-sao-domingos-tower	oldDominicanTower	1240	1547	main9	1500	0	old-sao-domingos old-sao-domingos-church
+489	old-sao-domingos-ruin	oldDominicanTower	1547	1700	main10	1660	0	garden-1660-bank-low garden-1660-bank-town garden-1660-benches
+490	old-sao-domingos-ruin-1700	oldDominicanTower	1700	1860	main11	1777	0	
+491	sao-domingos-head	dominicanHead	1580	1900	main12	1873	0	carmo carmo-church graca graca-church espirito-santo
+492	sao-domingos-begun	dominicanHead	1560	1580	main1	1570	0	carmo-first graca graca-church sao-domingos-friary espirito-santo garden-1570-plots
+493	sao-domingos-garage	dominicanHead	1900	1981	main2	1934	0	carmo carmo-church graca graca-church espirito-santo
+493	sao-domingos-garage	dominicanHead	1900	1981	extra2	1960	0	carmo carmo-church graca graca-church espirito-santo
+494	sao-domingos	dominicanHead	1981		main3	2026	0	carmo carmo-church graca graca-church espirito-santo
+495	sao-domingos-friary	plainRange	1546	1860	main4	1777	0	carmo-first carmo-church graca graca-church terceiros-church sao-domingos-head
+496	bus-works	busWorks	1988		main5	2026	0	
+497	foundry-coselhas	foundry	1955		main6	2026	1	
+498	forum-coimbra	forumCoimbra	2006		main7	2026	0	planalto-store
+499	cerca-theatre	cercaTheatre	2008		main8	2026	0	santa-cruz-barn carmo carmo-church espirito-santo sao-boaventura-sofia inquisition-north inquisition-gable inquisition-court inquisition-south cerca-pool
+500	espirito-santo	college	1550		main9	2026	5	santa-cruz-barn carmo carmo-church graca-church sao-domingos cerca-theatre sao-boaventura-sofia inquisition-north inquisition-gable inquisition-court inquisition-south cerca-pool
+501	sao-boaventura-sofia	boaventuraSofia	1555		main10	2026	0	carmo carmo-church cerca-theatre espirito-santo inquisition-north inquisition-court inquisition-south cerca-pool
+502	inquisition-north	inquisition	1548		main11	2026	1	santa-cruz santa-cruz-cloister santa-cruz-barn town-hall edificio-ponte edificio-ponte-west carmo carmo-church cerca-theatre espirito-santo sao-boaventura-sofia inquisition-gable inquisition-court inquisition-south cerca-pool
+503	inquisition-gable	inquisition	1566		main12	2026	0	santa-cruz-barn cerca-theatre espirito-santo inquisition-north inquisition-court cerca-pool
+504	inquisition-court	inquisition	1548		main1	2026	0	santa-cruz-cloister santa-cruz-barn town-hall edificio-ponte cerca-theatre espirito-santo sao-boaventura-sofia inquisition-north inquisition-gable inquisition-south cerca-pool
+505	inquisition-street	inquisition	1548	1826	main2	1777	0	santa-cruz-barn espirito-santo sao-boaventura-sofia inquisition-north inquisition-court inquisition-yard inquisition-south
+506	inquisition-yard	inquisition	1548	1826	main3	1777	0	santa-cruz santa-cruz-cloister santa-cruz-ranges santa-cruz-guest-house santa-cruz-barn espirito-santo sao-boaventura-sofia inquisition-north inquisition-court inquisition-street inquisition-south olarias-1700
+507	inquisition-south	inquisition	1548		main4	2026	0	santa-cruz santa-cruz-cloister santa-cruz-barn town-hall edificio-ponte edificio-ponte-west cerca-theatre espirito-santo sao-boaventura-sofia inquisition-north inquisition-court cerca-pool
+508	santa-clara-velha	santaClaraVelha	1330		main5	2026	0	santa-clara-velha-dig pequenitos-estremadura pequenitos-douro pequenitos-halls pequenitos-coimbra-house pequenitos-coimbra-patio pequenitos-east pequenitos-pond-west pequenitos-pond-east
+509	santa-clara-velha-cloister	santaClaraVelhaCloister	1330	1677	main6	1660	29	santa-clara-velha santa-clara-velha-small-cloister garden-1660-rossio garden-1660-clara-row garden-1660-clara-gate
+510	santa-clara-velha-small-cloister	santaClaraVelhaSmall	1330	1677	main7	1660	0	santa-clara-velha santa-clara-velha-cloister garden-1660-clara-row garden-1660-clara-gate
+511	paco-da-rainha	queensPalace	1325	1559	main8	1500	1	paco-da-rainha-tower hospicio-da-rainha
+512	paco-da-rainha-tower	queensTower	1325	1559	main9	1500	0	paco-da-rainha hospicio-da-rainha
+513	hospicio-da-rainha	queensHospice	1328	1559	main10	1500	2	paco-da-rainha paco-da-rainha-tower
+514	santa-clara-velha-dig	santaClaraVelhaCloister	2000		main11	2026	0	santa-clara-velha santa-clara-museum pequenitos-estremadura pequenitos-douro pequenitos-halls pequenitos-coimbra-house pequenitos-coimbra-patio pequenitos-east pequenitos-pond-west pequenitos-pond-east
+515	santa-clara-museum	office	2009		main12	2026	0	santa-clara-velha-dig
+516	santa-clara-nova-site	collegeSite	1649	1677	main1	1660	0	santa-clara-nova-site-terrace
+517	santa-clara-nova-site-terrace	collegeSite	1649	1677	main2	1660	0	capela-da-esperanca-first santa-clara-nova-site sao-francisco
+518	santa-clara-nova	santaClaraNova	1677		main3	2026	4	santa-clara-church santa-clara-gate santa-clara-stores santa-clara-lodging santa-clara-cloister sao-francisco sao-francisco-church conceicao-e-santa-catarina congress-hall university-stadium
+519	santa-clara-church	claraChurch	1677		main4	2026	1	capela-da-esperanca cruzeiro-da-esperanca santa-clara-nova santa-clara-gate santa-clara-stores santa-clara-lodging santa-clara-cloister sao-francisco sao-francisco-church conceicao-e-santa-catarina congress-hall
+520	santa-clara-gate	claraGate	1677		main5	2026	0	santa-clara-nova santa-clara-church santa-clara-stores santa-clara-cloister sao-francisco sao-francisco-church
+521	aqueduto-de-santa-clara-claraboia	waterHouse	1650		main6	2026	0	
+522	santa-clara-stores	claraStores	1940		main7	2026	0	santa-clara-nova santa-clara-church santa-clara-gate santa-clara-lodging santa-clara-cloister sao-francisco sao-francisco-church congress-hall university-stadium
+523	santa-clara-lodging	claraLodging	1696		main8	2026	0	capela-da-esperanca cruzeiro-da-esperanca santa-clara-nova santa-clara-church santa-clara-stores santa-clara-cloister
+524	santa-clara-cloister	claraCloister	1760		main9	2026	0	santa-clara-nova santa-clara-church santa-clara-gate santa-clara-stores santa-clara-lodging
+525	sao-francisco	saoFrancisco	1609		main10	2026	0	santa-clara-nova santa-clara-church santa-clara-gate santa-clara-stores sao-francisco-church conceicao-e-santa-catarina congress-hall university-stadium
+526	sao-francisco-church	franciscoChurch	1609		main11	2026	0	santa-clara-nova santa-clara-church santa-clara-gate santa-clara-stores sao-francisco conceicao-e-santa-catarina congress-hall
+527	planas-factory	factory	1888	2005	main12	1934	0	passo-isabel-terceiro-1900 santa-clara-nova santa-clara-church santa-clara-gate sao-francisco sao-francisco-church conceicao-e-santa-catarina soap-works-martha
+527	planas-factory	factory	1888	2005	extra3	1960	1	passo-isabel-terceiro-1900 santa-clara-nova santa-clara-church santa-clara-gate santa-clara-stores sao-francisco sao-francisco-church conceicao-e-santa-catarina soap-works-martha university-stadium-1960
+528	conceicao-e-santa-catarina	franciscoChapel	1743		main1	2026	0	santa-clara-nova santa-clara-church sao-francisco sao-francisco-church
+529	congress-hall	office	2016		main2	2026	8	santa-clara-nova santa-clara-church santa-clara-stores sao-francisco sao-francisco-church university-stadium
+530	sao-francisco-ponte	monastery	1247	1609	main3	1570	0	sao-francisco-ponte-church
+531	sao-francisco-ponte-church	friarsChurch	1247	1609	main4	1570	2	sao-francisco-ponte
+532	navarro-quay-garden	gardenQuay	1904	1935	main5	1934	0	sao-bartolomeu estrela-church royal-hospital royal-hospital-rear banco-de-portugal astoria aguiar portagem-mosaic-1913 portagem-bed-1913 hotel-braganca-garden-1899 praca-do-comercio-islands station bandstand casa-medieval casa-medieval-tip estrela-palace estrela-terraces estrela-court-chapel portagem-wedge-1934 navarro-yellow-house iron-bridge-quay
+533	bandstand	bandstand	1904	1935	main6	1934	0	astoria navarro-quay-garden
+534	city-park-lawns-1926	gardenCityPark	1926	1965	main7	1934	2	forum-platform alcacova-towers sao-miguel porta-ferrea university-ranges via-latina joanina minerva-stair university-tower court-observatory militares se-velha se-velha-cloister se-velha-sacristy-end se-velha-bell-tower-foot university-press sao-boaventura camoes old-letters sao-pedro-1780 casa-dos-melos casa-dos-melos-east trindade trindade-church pedreira santa-rita theatre-sousa-bastos sao-bartolomeu estrela-church banco-de-portugal astoria aguiar portagem-mosaic-1913 portagem-bed-1913 sao-bento botanic-cool-house botanic-parterres marianos navarro-quay-garden bandstand casa-medieval casa-medieval-tip botanic-reservoir river-yard estrela-palace estrela-porch estrela-terraces estrela-court-chapel portagem-wedge-1934 navarro-yellow-house navarro-corner-house tram-depot tram-depot-store brewery-navarro iron-bridge-quay pumping-house-1922
+534	city-park-lawns-1926	gardenCityPark	1926	1965	extra1	1960	4	forum-platform alcacova-towers sao-miguel porta-ferrea university-ranges via-latina joanina minerva-stair university-tower joao-iii militares se-velha se-velha-cloister se-velha-sacristy-end se-velha-bell-tower-foot university-press medicine letters general-library casa-dos-melos casa-dos-melos-east casa-dos-melos-labs trindade trindade-church pedreira santa-rita theatre-sousa-bastos sao-bartolomeu estrela-church banco-de-portugal astoria aguiar portagem-garden-1954 portagem-islands-1954 navarro-quay-1954 portagem-posts-1954 quay-cabin-1955 quay-round-1955 sao-bento botanic-cool-house botanic-parterres marianos bandstand-park casa-medieval casa-medieval-tip botanic-reservoir river-yard estrela-palace estrela-porch estrela-terraces estrela-court-chapel portagem-tourism navarro-yellow-house navarro-corner-house tram-depot tram-depot-store brewery-navarro pumping-house-1922 santa-clara-bridge-town santa-clara-bridge-west
+535	city-park-1926	gardenCityPark	1926	1965	main8	1934	2	forum-platform alcacova-towers sao-miguel porta-ferrea university-ranges via-latina joanina minerva-stair university-tower court-observatory militares se-velha se-velha-cloister se-velha-sacristy-end se-velha-bell-tower-foot university-press sao-boaventura camoes old-letters sao-pedro-1780 casa-dos-melos casa-dos-melos-east trindade trindade-church pedreira santa-rita theatre-sousa-bastos sao-bartolomeu estrela-church banco-de-portugal astoria aguiar portagem-mosaic-1913 portagem-bed-1913 sao-bento botanic-cool-house botanic-parterres marianos navarro-quay-garden bandstand casa-medieval casa-medieval-tip botanic-reservoir river-yard estrela-palace estrela-porch estrela-terraces estrela-court-chapel portagem-wedge-1934 navarro-yellow-house navarro-corner-house tram-depot tram-depot-store brewery-navarro iron-bridge-quay pumping-house-1922
+535	city-park-1926	gardenCityPark	1926	1965	extra2	1960	3	forum-platform alcacova-towers sao-miguel porta-ferrea university-ranges via-latina joanina minerva-stair university-tower joao-iii militares se-velha se-velha-cloister se-velha-sacristy-end se-velha-bell-tower-foot university-press medicine letters general-library casa-dos-melos casa-dos-melos-east casa-dos-melos-labs trindade trindade-church pedreira santa-rita theatre-sousa-bastos sao-bartolomeu estrela-church banco-de-portugal astoria aguiar portagem-garden-1954 portagem-islands-1954 navarro-quay-1954 portagem-posts-1954 quay-cabin-1955 quay-round-1955 sao-bento botanic-cool-house botanic-parterres marianos bandstand-park casa-medieval casa-medieval-tip botanic-reservoir river-yard estrela-palace estrela-porch estrela-terraces estrela-court-chapel portagem-tourism navarro-yellow-house navarro-corner-house tram-depot tram-depot-store brewery-navarro pumping-house-1922 santa-clara-bridge-town santa-clara-bridge-west
+536	bandstand-park	bandstand	1935		main9	2026	0	water-museum water-museum-plant
+537	casa-de-campo-do-prior	ribelaHouse	1550	1930	main10	1873	0	
+538	ninho-dos-pequenitos	ribelaHouse	1930	1958	main11	1934	0	jardim-sa-da-bandeira-lawns
+539	tagv	gilVicente	1960		main12	2026	0	praca-da-republica-booth praca-da-republica-benches praca-da-republica-2026 republica-stop-north republica-stop-theatre tagv-ensaios aac aac-south aac-bar aac-oliveira aac-jardim
+540	tagv-ensaios	rehearsalRooms	1960		main1	2026	0	praca-da-republica-benches praca-da-republica-2026 republica-stop-theatre tagv aac aac-south aac-bar aac-jardim caldeiras
+541	aac	academicUnion	1960		main2	2026	9	tagv tagv-ensaios aac-south aac-bar aac-jardim caldeiras
+542	aac-south	academicHall	1960		main3	2026	0	tagv tagv-ensaios aac aac-bar aac-cantinas aac-oliveira aac-jardim caldeiras
+543	aac-bar	academicPavilion	2020		main4	2026	0	praca-da-republica-2026 republica-stop-theatre tagv tagv-ensaios aac aac-south aac-oliveira aac-jardim caldeiras
+544	aac-cantinas	academicDining	1960		main5	2026	0	aac-south aac-oliveira aac-jardim arches-kerb-posts
+545	aac-oliveira	academicOliveira	1960		main6	2026	0	praca-da-republica-2026 tagv aac-south aac-bar aac-cantinas aac-jardim arches-kerb-posts
+546	aac-obra-1960	academicWorks	1960	1962	extra1	1960	0	artes-1911 sao-jeronimo-1720 sao-jeronimo-dormitory-1920 medicine praca-da-republica-island arcos-do-jardim-1959-ground calcada-martim-kerb-1960 tagv tagv-ensaios aac aac-south aac-cantinas aac-oliveira caldeiras jardim-sa-da-bandeira-lawns quiosque-academico-1950
+547	aac-jardim	academicGarden	1962		main8	2026	0	artes-1911 sao-jeronimo-1720 sao-jeronimo-dormitory-1920 medicine praca-da-republica-benches praca-da-republica-2026 republica-stop-theatre tagv tagv-ensaios aac aac-south aac-bar aac-cantinas aac-oliveira caldeiras arches-kerb-posts quiosque-academico
+548	caldeiras	factory	1944		main9	2026	0	artes-1911 tagv-ensaios aac aac-south aac-bar aac-jardim
+549	municipal-library	office	1993		main10	2026	0	campo-de-santa-cruz sereia-lake
+550	lyceum	school	1936		main11	2026	0	
+551	university-hospital	hospital	1987		main12	2026	0	
+552	university-stadium	stadium	1963		main1	2026	0	santa-clara-nova santa-clara-stores sao-francisco congress-hall
+553	city-stadium	cityStadium	2003		main2	2026	64	sao-jose sao-jose-terrace alma-shopping alma-footbridge pavilhao-mario-mexia piscinas-municipais city-stadium-field liceu-infanta-dona-maria escola-avelar-brotero magisterio-primario herois-do-ultramar
+554	porcos-building	porcosOld	1845	1910	main3	1873	0	botanic-south seminary-street-wall porcos-building-low beira-road-long-house porcos-fair
+555	porcos-building-low	porcosOld	1845	1920	main4	1873	0	botanic-south seminary-street-wall porcos-building beira-road-long-house
+556	beira-road-long-house	porcosOld	1845	1945	main5	1934	0	botanic-south seminary-street-wall seminary-garden-walls porcos-house
+557	porcos-fair	porcosFair	1845	1910	main6	1873	0	botanic-south porcos-building
+558	porcos-house	porcosHouse	1925		main7	2026	2	botanic-south seminary-street-wall seminary-garden-walls porcos-chapel porcos-garage
+559	porcos-chapel	porcosChapel	1925		main8	2026	0	botanic-south porcos-house porcos-garage
+560	porcos-garage	porcosGarage	2018		main9	2026	0	porcos-house porcos-chapel
+561	casa-medieval-early	casaMedieval	1600	1772	main10	1660	0	sao-bartolomeu-old
+562	casa-medieval	casaMedieval	1772		main11	2026	0	sao-bartolomeu banco-de-portugal portagem-garden-2018 casa-medieval-tip
+563	casa-medieval-tip-early	casaMedievalTip	1772	1870	main12	1777	0	sao-bartolomeu casa-medieval
+564	casa-medieval-tip	casaMedievalTip	1870		main1	2026	0	sao-bartolomeu portagem-garden-2018 casa-medieval
+565	alma-terraces-west	terraced	2000		main2	2026	58	alma-terraces-east escola-avelar-brotero
+566	alma-terraces-east	terraced	2000		main3	2026	60	alma-terraces-west escola-avelar-brotero
+567	sao-jose-first	saoJoseFirst	1932	1962	main4	1934	0	
+567	sao-jose-first	saoJoseFirst	1932	1962	extra1	1960	0	sao-jose
+568	sao-jose	saoJose	1960		main5	2026	0	sao-jose-terrace city-stadium-field
+569	sao-jose-terrace	joseTerrace	1990		main6	2026	0	sao-jose city-stadium-field escola-avelar-brotero
+570	rua-da-ilha-garden	ilhaGarden	1971		main7	2026	0	alcacova-towers university-ranges se-velha se-velha-cloister se-velha-bell-tower-foot university-press casa-dos-melos-labs santa-rita theatre-sousa-bastos
+571	carmo-chapel	carmoChapel	1784	1903	main8	1873	4	santa-cruz-relics santa-cruz-cloister manga manga-ranges manga-north market-old colegio-novo-point
+572	slaughterhouse	planOf1934	1897	1970	main9	1934	0	bishops-quarter
+572	slaughterhouse	planOf1934	1897	1970	extra3	1960	0	
+573	bishops-quarter	planOf1934	1898	1955	main10	1934	0	slaughterhouse
+574	hall-cumeada	planOf1934	1920	1960	main11	1934	1	observatorio-meteorologico
+575	botanic-reservoir	botanicReservoir	1889		main12	2026	0	university-ranges trindade trindade-church
+576	river-yard	planOf1934	1920	1965	main1	1934	0	tram-depot tram-depot-store
+576	river-yard	planOf1934	1920	1965	extra1	1960	0	tram-depot tram-depot-store
+577	alma-shopping	almaShopping	2005		main2	2026	5	alma-footbridge pavilhao-mario-mexia piscinas-municipais city-stadium-field liceu-infanta-dona-maria escola-avelar-brotero magisterio-primario herois-do-ultramar
+578	alma-footbridge	footbridge	2005		main3	2026	3	alma-shopping pavilhao-mario-mexia piscinas-municipais city-stadium-field liceu-infanta-dona-maria
+579	pavilhao-mario-mexia	sportsHall	2003		main4	2026	44	alma-shopping alma-footbridge piscinas-municipais city-stadium-field liceu-infanta-dona-maria escola-avelar-brotero herois-do-ultramar
+580	piscinas-municipais	sportsHall	2003		main5	2026	0	alma-shopping alma-footbridge pavilhao-mario-mexia city-stadium-field liceu-infanta-dona-maria magisterio-primario herois-do-ultramar
+581	city-stadium-field	cityField	2003		main6	2026	0	sao-jose sao-jose-terrace alma-shopping alma-footbridge pavilhao-mario-mexia piscinas-municipais liceu-infanta-dona-maria escola-avelar-brotero magisterio-primario herois-do-ultramar
+582	observatorio-meteorologico	weatherHouse	1864	1952	main7	1934	0	hall-cumeada
+583	instituto-geofisico	weatherHouse	1952		main8	2026	0	
+584	fonte-de-celas	wallFountain	1761		main9	2026	0	
+585	fonte-da-cheira	wallFountain	1860		main10	2026	0	
+586	capela-remedios-first	roadChapel	1550	1770	main11	1660	0	celas
+587	quinta-da-portela-first	quintaPalace	1617	1800	main12	1777	0	
+588	palacio-da-portela	quintaPalace	1800		main1	2026	0	
+589	quinta-das-sete-fontes-first	estateHouse	1640	1900	main2	1873	0	
+590	quinta-das-sete-fontes	estateHouse	1900		main3	2026	0	
+591	liceu-infanta-dona-maria	townSchool	1948		main4	2026	2	alma-shopping alma-footbridge pavilhao-mario-mexia piscinas-municipais city-stadium-field herois-do-ultramar
+592	escola-avelar-brotero	townSchool	1958		main5	2026	0	alma-terraces-west alma-terraces-east sao-jose-terrace alma-shopping pavilhao-mario-mexia city-stadium-field
+593	magisterio-primario	townSchool	1958		main6	2026	0	alma-shopping piscinas-municipais city-stadium-field
+594	herois-do-ultramar	walkingSoldier	1971		main7	2026	0	alma-shopping pavilhao-mario-mexia piscinas-municipais city-stadium-field liceu-infanta-dona-maria
+595	capela-do-senhor-dos-remedios	roadChapel	1770		main8	2026	0	celas
+596	olivais-chapel-first	olivaisChapel	1150	1480	main9	1395	0	
+597	olivais-chapel	olivaisChapel	1480	1725	main10	1660	0	olivais-convent olivais-crib-chapel olivais-porch-chapel-first olivais-yard-first
+598	olivais-church-old	olivaisChurch	1725	1880	main11	1873	6	olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-guest-house olivais-cell-chapel olivais-crib-chapel olivais-porch-chapel olivais-yard-burnt
+599	olivais-church-spire	olivaisChurch	1880	1895	нет среза			
+600	santo-antonio-dos-olivais	olivaisChurch	1895		main1	2026	5	olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-guest-house olivais-gothic-chapel olivais-crib-chapel olivais-porch-chapel olivais-yard olivais-cemetery-stair
+601	olivais-stair	olivaisStair	1725		main2	2026	0	santo-antonio-dos-olivais olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-gothic-chapel olivais-yard olivais-cemetery-stair olivais-cross
+602	olivais-passo-calvario	olivaisPasso	1725		main3	2026	0	santo-antonio-dos-olivais olivais-stair olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-gothic-chapel olivais-yard olivais-cemetery-stair
+603	olivais-passo-descida	olivaisPasso	1725		main4	2026	0	santo-antonio-dos-olivais olivais-stair olivais-passo-calvario olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-gothic-chapel olivais-yard olivais-cemetery-stair
+604	olivais-passo-veronica	olivaisPasso	1725		main5	2026	0	santo-antonio-dos-olivais olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-yard olivais-cemetery-stair
+605	olivais-passo-flagelacao	olivaisPasso	1725		main6	2026	0	santo-antonio-dos-olivais olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-horto olivais-passo-prisao olivais-yard olivais-cemetery-stair
+606	olivais-passo-horto	olivaisPasso	1725		main7	2026	0	santo-antonio-dos-olivais olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-prisao olivais-yard olivais-cemetery-stair
+607	olivais-passo-prisao	olivaisPasso	1725		main8	2026	0	santo-antonio-dos-olivais olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-yard olivais-cemetery-stair
+608	olivais-convent	olivaisConvent	1540	1851	main9	1777	0	olivais-church-old olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-guest-house olivais-crib-chapel olivais-porch-chapel olivais-yard-old
+609	olivais-guest-house	olivaisGuests	1700		main10	2026	0	santo-antonio-dos-olivais olivais-gothic-chapel olivais-crib-chapel olivais-porch-chapel olivais-yard
+610	olivais-cell-chapel	olivaisSaint	1852	1895	main11	1873	0	olivais-church-old olivais-stair olivais-passo-calvario olivais-passo-descida olivais-guest-house olivais-crib-chapel olivais-porch-chapel olivais-yard-burnt
+611	olivais-gothic-chapel	olivaisSaint	1895		main12	2026	0	santo-antonio-dos-olivais olivais-stair olivais-passo-calvario olivais-passo-descida olivais-guest-house olivais-porch-chapel olivais-yard olivais-cemetery-stair
+612	olivais-crib-chapel	olivaisCrib	1650		main1	2026	0	santo-antonio-dos-olivais olivais-guest-house olivais-porch-chapel olivais-yard
+613	olivais-porch-chapel-first	olivaisPorch	1540	1700	main2	1660	0	olivais-chapel olivais-convent olivais-crib-chapel olivais-yard-first
+614	olivais-porch-chapel	olivaisPorch	1700		main3	2026	0	santo-antonio-dos-olivais olivais-guest-house olivais-gothic-chapel olivais-crib-chapel olivais-yard
+615	olivais-yard-first	olivaisTerrace	1540	1725	main4	1660	0	olivais-chapel olivais-convent olivais-crib-chapel olivais-porch-chapel-first olivais-cross-first
+616	olivais-yard-old	olivaisTerrace	1725	1851	main5	1777	0	olivais-church-old olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-convent olivais-guest-house olivais-crib-chapel olivais-porch-chapel olivais-cross
+617	olivais-yard-burnt	olivaisTerrace	1851	1915	main6	1873	0	olivais-church-old olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-guest-house olivais-cell-chapel olivais-crib-chapel olivais-porch-chapel olivais-cross
+618	olivais-yard	olivaisTerrace	1915		main7	2026	0	santo-antonio-dos-olivais olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-guest-house olivais-gothic-chapel olivais-crib-chapel olivais-porch-chapel olivais-cemetery-stair olivais-cross
+619	olivais-cemetery-stair	olivaisWay	1925		main8	2026	0	santo-antonio-dos-olivais olivais-stair olivais-passo-calvario olivais-passo-descida olivais-passo-veronica olivais-passo-flagelacao olivais-passo-horto olivais-passo-prisao olivais-gothic-chapel olivais-yard olivais-cross
+620	olivais-cross-first	olivaisCross	1536	1725	main9	1660	0	olivais-yard-first
+621	olivais-cross	olivaisCross	1725		main10	2026	0	olivais-stair olivais-yard olivais-cemetery-stair
+622	arch-of-honour	honourArch	1570		main11	2026	0	botanic-parterres botanic-railing-north prison casa-museu-bissaya-barreto bissaya-garden bissaya-wall prison-street-wall arches-kerb-posts
+623	casa-museu-bissaya-barreto	bissayaHouse	1925		main12	2026	0	botanic-parterres botanic-railing-north botanic-railing-south-1 prison prison-shop-1 prison-shop-2 santa-ana-barracks santa-ana-barracks-forecourt arch-of-honour bissaya-garden bissaya-wall prison-street-wall
+624	bissaya-garden	bissayaGarden	1925		main1	2026	0	botanic-parterres botanic-railing-north botanic-railing-south-1 botanic-gate prison prison-shop-1 prison-shop-2 santa-ana-barracks santa-ana-barracks-forecourt arch-of-honour casa-museu-bissaya-barreto bissaya-wall prison-street-wall
+625	bissaya-wall-first	bissayaWall	1925	1945	main2	1934	2	botanic-garden botanic-rings botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 botanic-railing-south-2 botanic-gate botanic-brotero prison prison-office santa-ana-barracks santa-ana-barracks-corner santa-ana-barracks-forecourt arch-of-honour casa-museu-bissaya-barreto bissaya-garden prison-street-wall
+626	bissaya-wall	bissayaWall	1945		main3	2026	0	botanic-garden botanic-rings botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 botanic-railing-south-2 botanic-gate botanic-brotero prison prison-office prison-shop-1 prison-shop-2 santa-ana-barracks santa-ana-barracks-corner santa-ana-barracks-forecourt arch-of-honour casa-museu-bissaya-barreto bissaya-garden prison-street-wall arches-kerb-posts
+627	prison-street-wall	prisonStreetWall	1890		main4	2026	0	papa-joao-paulo-ii botanic-garden botanic-parterres botanic-south botanic-railing-north botanic-railing-south-1 botanic-gate botanic-brotero botanic-north-wall prison prison-office prison-shed-1 prison-shop-1 prison-shop-2 santa-ana-barracks santa-ana-barracks-corner santa-ana-barracks-forecourt arch-of-honour casa-museu-bissaya-barreto bissaya-garden bissaya-wall arches-kerb-posts
+628	arches-terrace-wall	terraceWall	1958		main5	2026	0	mathematics mathematics-low medicine physics post-boxes-arco-da-traicao sao-bento sao-bento-wing botanic-parterres botanic-glasshouse botanic-henriques botanic-north-wall botanic-wooden-house arches-kerb-posts
+629	beira-poster-column	posterColumn	2009		main6	2026	0	
+630	arches-kerb-posts	kerbPosts	1990		main7	2026	0	mathematics mathematics-low medicine physics post-boxes-arco-da-traicao papa-joao-paulo-ii sao-bento sao-bento-wing botanic-garden botanic-pool botanic-rings botanic-parterres botanic-railing-north botanic-glasshouse botanic-henriques botanic-north-wall botanic-square-tank botanic-round-box-west botanic-round-box-east botanic-wooden-house botanic-cold-house prison aac-cantinas aac-oliveira aac-jardim arch-of-honour bissaya-wall prison-street-wall arches-terrace-wall quiosque-academico
+631	arco-pequeno-1227	houseArch	1227	1530	main8	1500	0	
+632	arco-pequeno-houses	arcoPequeno	1530	1923	main9	1873	0	royal-hospital
+633	arco-pequeno-merlons	arcoPequeno	1923	1971	main10	1934	0	royal-hospital praca-do-comercio-islands
+633	arco-pequeno-merlons	arcoPequeno	1923	1971	extra1	1960	0	royal-hospital praca-do-comercio-islands
+634	arco-pequeno	arcoPequeno	1971		main11	2026	0	royal-hospital post-box-almedina
+635	dona-filipa-arch	houseArch	1584	1893	main12	1873	0	sub-ripas sub-ripas-upper colegio-novo deao-velho-arch
+636	deao-velho-arch	bareArch	1700	1893	main1	1873	0	sub-ripas sub-ripas-upper colegio-novo dona-filipa-arch
+637	ivo-arch	houseArch	1600	1955	main2	1934	0	inquisition-north
+638	cruzes-arch	bareArch	1724	1830	main3	1777	0	sao-cristovao-1740
+639	portagem-gaol	portagemGaol	1592	1859	main4	1777	0	estrela estrela-bay estrela-church portagem-arch pillory portagem-chapel portagem-toll-shed
+640	portagem-gaol-plot	gonePlot	1859	1875	main5	1873	0	estrela estrela-bay estrela-church mirante-abreus
+641	bridge-gate	bridgeGate	1700	1837	main6	1777	0	pillory portagem-chapel portagem-toll-shed
+642	mirante-abreus	abreuMirante	1837	1875	main7	1873	0	portagem-gaol-plot
+643	santo-cristo-chapel	waysideChapel	1650	1845	main8	1777	0	botanic-old-bounds arch-of-honour sao-martinho-chapel
+644	sao-martinho-chapel	waysideChapel	1520	1850	main9	1777	0	botanic-old-bounds santa-ana arch-of-honour santo-cristo-chapel
+645	sao-martinho-chapel-ruin	waysideChapel	1850	1880	main10	1873	0	botanic-railing-north santa-ana arch-of-honour
+646	antoninho-estrela-chapel	antoninhoChapel	1778	1928	main11	1873	0	estrela
+647	portagem-toll-shed	tollShed	1611	1836	main12	1777	0	estrela estrela-bay portagem-arch pillory portagem-chapel portagem-gaol bridge-gate
+648	rossio-inn	carriersInn	1670	1835	main1	1777	0	santa-clara-velha
+649	estrela-palace	estrelaPalace	1928		main2	2026	1	estrela-church portagem-garden-2018 estrela-porch estrela-terraces estrela-court-chapel portagem-tourism portagem-tourism-bed navarro-yellow-house navarro-corner-house santa-clara-bridge-town quay-pavilion
+650	estrela-porch	estrelaPorch	1928		main3	2026	0	estrela-church portagem-garden-2018 estrela-palace estrela-terraces estrela-court-chapel portagem-tourism navarro-yellow-house navarro-corner-house
+651	estrela-terraces	estrelaTerraces	1928		main4	2026	5	estrela-church portagem-garden-2018 estrela-palace estrela-porch estrela-court-chapel portagem-tourism portagem-tourism-bed navarro-yellow-house navarro-corner-house santa-clara-bridge-town quay-pavilion
+652	estrela-court-chapel	estrelaCourtChapel	1928		main5	2026	0	theatre-sousa-bastos estrela-church portagem-garden-2018 estrela-palace estrela-porch estrela-terraces
+653	portagem-tourism	tourismHouse	1955		main6	2026	2	portagem-garden-2018 estrela-palace estrela-porch estrela-terraces portagem-tourism-bed navarro-yellow-house navarro-corner-house santa-clara-bridge-town quay-pavilion
+654	portagem-tourism-bed	tourismBed	2026		main7	2026	0	portagem-garden-2018 estrela-palace estrela-terraces portagem-tourism navarro-yellow-house santa-clara-bridge-town
+655	portagem-wedge-1934	wedge1934	1902	1955	main8	1934	1	estrela-church aguiar portagem-mosaic-1913 portagem-bed-1913 navarro-quay-garden estrela-palace estrela-porch estrela-terraces estrela-court-chapel navarro-yellow-house navarro-corner-house iron-bridge-quay
+656	navarro-yellow-house	navarroHouse	1902		main9	2026	0	portagem-garden-2018 estrela-palace estrela-porch estrela-terraces portagem-tourism portagem-tourism-bed navarro-corner-house santa-clara-bridge-town quay-pavilion
+657	navarro-corner-house	roundWindowsHouse	1910		main10	2026	5	parque-braga-red-benches estrela-palace estrela-porch estrela-terraces portagem-tourism navarro-yellow-house santa-clara-bridge-town quay-pavilion
+658	capela-de-santo-agostinho-cerca-first	gardenChapel	1750	1965	main11	1934	0	market-fish cerca-de-santo-agostinho-walk
+658	capela-de-santo-agostinho-cerca-first	gardenChapel	1750	1965	extra2	1960	0	market-fish cerca-de-santo-agostinho-walk
+659	capela-de-santo-agostinho-cerca	gardenChapel	1965		main12	2026	0	market-fish
+660	cerca-de-santo-agostinho-walk	gardenWalk	1750	2026	main1	1934	0	market-rows-1930 market-fish hospicio-wall capela-de-santo-agostinho-cerca-first
+660	cerca-de-santo-agostinho-walk	gardenWalk	1750	2026	extra1	1960	0	market-halls-1940 market-fish hospicio-wall capela-de-santo-agostinho-cerca-first
+661	soap-works-martha	factory	1910	1996	main2	1934	1	passo-isabel-primeiro-1860 santa-clara-velha santa-clara-nova sao-francisco sao-francisco-church planas-factory conceicao-e-santa-catarina coliseu
+661	soap-works-martha	factory	1910	1996	extra2	1960	1	passo-isabel-primeiro-1860 santa-clara-velha santa-clara-nova sao-francisco sao-francisco-church planas-factory conceicao-e-santa-catarina pequenitos-estremadura pequenitos-halls pequenitos-coimbra-house pequenitos-coimbra-patio pequenitos-east pequenitos-pond-west pequenitos-pond-east
+662	coliseu	bullring	1925	1935	main3	1934	0	santa-clara-velha soap-works-martha
+663	tram-depot	tramDepot	1910	1990	main4	1934	0	university-ranges river-yard tram-depot-store brewery-navarro
+663	tram-depot	tramDepot	1910	1990	extra1	1960	1	university-ranges river-yard tram-depot-store brewery-navarro
+664	tram-depot-store	tramDepot	1910	1990	main5	1934	0	river-yard tram-depot
+664	tram-depot-store	tramDepot	1910	1990	extra2	1960	0	river-yard tram-depot
+665	fabrica-triunfo	triunfo	1922	1938	main6	1934	1	hotel-braganca-garden-1899 station
+666	brewery-navarro	brewery	1924	1982	main7	1934	0	university-ranges tram-depot
+666	brewery-navarro	brewery	1924	1982	extra1	1960	1	university-ranges bandstand-park tram-depot
+667	conchada	conchada	1860		main8	2026	0	
+668	iron-bridge-quay	riverRamp	1888	1955	main9	1934	5	banco-de-portugal portagem-mosaic-1913 portagem-bed-1913 navarro-quay-garden estrela-palace estrela-porch estrela-terraces portagem-wedge-1934 navarro-yellow-house navarro-corner-house
+669	planalto-store	forumStore	2020		main10	2026	2	
+670	cerca-pool	cercaPool	2008		main11	2026	0	santa-cruz-barn carmo carmo-church cerca-theatre espirito-santo sao-boaventura-sofia inquisition-north inquisition-gable inquisition-court inquisition-south
+671	pequenitos-estremadura	pequenitosEstremadura	1960		main12	2026	0	santa-clara-velha santa-clara-velha-dig pequenitos-douro pequenitos-halls pequenitos-coimbra-house pequenitos-coimbra-patio pequenitos-east pequenitos-pond-west pequenitos-pond-east
+672	pequenitos-douro	pequenitosDouro	1962		main1	2026	0	santa-clara-velha santa-clara-velha-dig pequenitos-estremadura pequenitos-coimbra-house pequenitos-coimbra-patio pequenitos-east pequenitos-pond-west pequenitos-pond-east
+673	pequenitos-halls	pequenitosHalls	1960		main2	2026	0	santa-clara-velha santa-clara-velha-dig pequenitos-estremadura pequenitos-pond-west pequenitos-pond-east
+674	colegio-rainha-santa-isabel	colegioRainhaSanta	1941		main3	2026	0	seminary-terrace colegio-rainha-santa-yard
+675	colegio-rainha-santa-yard	colegioRainhaYard	1941		main4	2026	0	seminary-terrace colegio-rainha-santa-isabel colegio-sao-teotonio
+676	casa-episcopal	casaEpiscopal	1960		main5	2026	0	colegio-sao-teotonio
+677	colegio-sao-teotonio	colegioTeotonio	1963		main6	2026	1	colegio-rainha-santa-yard casa-episcopal
+678	pequenitos-coimbra-house	pequenitosCoimbra	1941		main7	2026	0	santa-clara-velha santa-clara-velha-dig pequenitos-estremadura pequenitos-douro pequenitos-coimbra-patio pequenitos-east pequenitos-pond-east
+679	pequenitos-coimbra-patio	pequenitosPatio	1941		main8	2026	0	santa-clara-velha santa-clara-velha-dig pequenitos-estremadura pequenitos-douro pequenitos-coimbra-house pequenitos-east
+680	pequenitos-east	pequenitosEast	1941		main9	2026	0	santa-clara-velha santa-clara-velha-dig pequenitos-estremadura pequenitos-douro pequenitos-coimbra-house pequenitos-coimbra-patio pequenitos-pond-west pequenitos-pond-east
+681	pequenitos-pond-west	pequenitosPond	1950		main10	2026	0	santa-clara-velha santa-clara-velha-dig pequenitos-estremadura pequenitos-douro pequenitos-halls pequenitos-east pequenitos-pond-east
+682	pequenitos-pond-east	pequenitosPond	1950		main11	2026	0	santa-clara-velha santa-clara-velha-dig pequenitos-estremadura pequenitos-douro pequenitos-halls pequenitos-coimbra-house pequenitos-east pequenitos-pond-west
+683	jardim-sa-da-bandeira-lawns	gardenBandeira	1890	1965	main12	1934	0	jesus-college se-nova-cloister natural-history laboratorio-chimico artes-1911 sao-jeronimo-dormitory-1920 praca-da-republica-island grande-guerra teatro-avenida ninho-dos-pequenitos
+683	jardim-sa-da-bandeira-lawns	gardenBandeira	1890	1965	extra3	1960	0	jesus-college se-nova-cloister natural-history laboratorio-chimico artes-1911 sao-jeronimo-dormitory-1920 praca-da-republica-island grande-guerra teatro-avenida tagv tagv-ensaios aac aac-south aac-cantinas aac-oliveira aac-obra-1960 caldeiras
+684	pumping-house-1922	pumpingHouse	1922	2007	main1	1934	0	
+684	pumping-house-1922	pumpingHouse	1922	2007	extra1	1960	0	bandstand-park
+685	water-museum	waterMuseum	2007		main2	2026	6	parque-braga-red-benches bandstand-park water-museum-plant
+686	water-museum-plant	plantScreen	2007		main3	2026	0	bandstand-park water-museum
+687	parque-verde-restaurants	riverRestaurants	2004		main4	2026	0	
+688	santa-clara-bridge-town	santaClaraHeads	1954		main5	2026	8	banco-de-portugal aguiar portagem-garden-2018 estrela-palace estrela-terraces portagem-tourism portagem-tourism-bed navarro-yellow-house navarro-corner-house quay-pavilion
+689	santa-clara-bridge-west	santaClaraHeads	1954		main6	2026	0	
+690	river-quay-1955	quay1955	1955	2021	extra1	1960	176	theatre-sousa-bastos sao-tiago sao-bartolomeu estrela-church royal-hospital royal-hospital-rear banco-de-portugal astoria aguiar portagem-garden-1954 portagem-islands-1954 navarro-quay-1954 portagem-posts-1954 ameias-island-1954 quay-cabin-1955 quay-round-1955 praca-do-comercio-islands station casa-medieval casa-medieval-tip arco-pequeno-merlons estrela-palace estrela-porch estrela-terraces estrela-court-chapel portagem-tourism navarro-yellow-house navarro-corner-house santa-clara-bridge-town santa-clara-bridge-west university-stadium-1960
+691	river-quay-2021	riverQuay	2021		main8	2026	6	forum-platform bishops-gate-freed bishops-palace-1945 bishops-loggia museum-wing sao-joao alcacova-towers sao-miguel porta-ferrea university-ranges via-latina joanina minerva-stair university-tower joao-iii mathematics-low se-velha se-velha-cloister porta-especiosa se-velha-sacristy-end se-velha-bell-tower-foot university-press jesus-college se-nova se-nova-terrace se-nova-sacristy se-nova-cloister medicine letters general-library physics casa-dos-melos casa-dos-melos-east casa-dos-melos-labs trindade trindade-church pedreira santa-rita sao-salvador theatre-sousa-bastos sao-tiago sao-bartolomeu santa-cruz sao-joao-santa-cruz sub-ripas sub-ripas-upper anto colegio-novo colegio-novo-point colegio-novo-south corpo-de-deus corpo-de-deus-court estrela-church royal-hospital royal-hospital-rear banco-de-portugal astoria aguiar parque-braga-red-benches ferreira-borges-benches post-box-almedina portagem-garden-2018 anto-yard station pillory-copy sao-bento botanic-cool-house botanic-parterres santa-clara-velha santa-clara-velha-dig santa-clara-museum santa-clara-nova sao-francisco congress-hall bandstand-park university-stadium casa-medieval casa-medieval-tip rua-da-ilha-garden botanic-reservoir arco-pequeno estrela-palace estrela-porch estrela-terraces estrela-court-chapel portagem-tourism portagem-tourism-bed navarro-yellow-house navarro-corner-house pequenitos-estremadura pequenitos-coimbra-house pequenitos-east pequenitos-pond-west pequenitos-pond-east water-museum water-museum-plant parque-verde-restaurants santa-clara-bridge-town santa-clara-bridge-west quay-pavilion
+692	quay-pavilion	quayPavilion	2004		main9	2026	0	portagem-garden-2018 estrela-palace estrela-terraces portagem-tourism navarro-yellow-house navarro-corner-house santa-clara-bridge-town
+693	quiosque-academico-1950	academicKiosk	1950	1985	extra1	1960	0	sao-jeronimo-dormitory-1920 medicine aac-obra-1960
+694	quiosque-academico	academicKiosk	1986		main11	2026	0	sao-jeronimo-dormitory-1920 medicine aac-jardim arches-kerb-posts
+695	city-stadium-1949	oldStadium	1949	2002	extra3	1960	28	sao-jose-first sao-jose liceu-infanta-dona-maria escola-avelar-brotero magisterio-primario city-stadium-gate-1949
+696	city-stadium-gate-1949	oldStadiumGate	1949	2002	extra1	1960	0	liceu-infanta-dona-maria escola-avelar-brotero magisterio-primario
+697	university-stadium-1960	stadium	1960	1962	extra2	1960	0	santa-clara-nova santa-clara-stores sao-francisco planas-factory
+698	regras-avenue-1954	avenueRegras1954	1954	1963	extra3	1960	2	navarro-quay-1954 santa-clara-velha santa-clara-nova santa-clara-stores sao-francisco sao-francisco-church planas-factory soap-works-martha pequenitos-estremadura pequenitos-halls pequenitos-coimbra-house pequenitos-coimbra-patio pequenitos-east pequenitos-pond-west pequenitos-pond-east santa-clara-bridge-west university-stadium-1960
+699	garden-1570-parterre	garden1570	1560	1600	main4	1570	0	carmo-first espirito-santo inquisition-north inquisition-gable inquisition-court garden-1570-nursery
+700	garden-1570-nursery	garden1570	1560	1600	main5	1570	0	espirito-santo inquisition-north inquisition-gable inquisition-court inquisition-street inquisition-yard inquisition-south garden-1570-parterre
+701	garden-1570-plots	garden1570	1560	1600	main6	1570	0	carmo-first graca graca-church sao-domingos-begun sao-domingos-friary garden-1570-pond garden-1570-field
+702	garden-1570-pond	garden1570	1560	1600	main7	1570	0	carmo-first graca garden-1570-plots garden-1570-field
+703	garden-1570-field	garden1570	1560	1600	main8	1570	0	arnado-cross graca terceiros-first sao-tomas garden-1570-plots garden-1570-pond
+704	garden-1660-posts	garden1660	1640	1700	main9	1660	1	
+705	garden-1660-rossio	garden1660	1640	1700	main10	1660	0	santa-clara-velha santa-clara-velha-cloister garden-1660-clara-row garden-1660-clara-gate
+706	garden-1660-bank-low	garden1660	1640	1700	main11	1660	0	arnado-cross-shut old-sao-domingos-ruin garden-1660-bank-town garden-1660-benches
+707	garden-1660-bank-town	garden1660	1640	1700	main12	1660	0	old-sao-domingos-ruin garden-1660-bank-low garden-1660-benches
+708	garden-1660-furrows	garden1660	1640	1700	main1	1660	0	carmo-first carmo-church graca graca-church terceiros-church sao-domingos-head sao-domingos-friary espirito-santo inquisition-north garden-1660-benches
+709	garden-1660-benches	garden1660	1640	1700	main2	1660	0	old-santa-justa old-santa-justa-court santa-cruz-barn loggia-rua-nova carmo-first carmo-church graca graca-church terceiros-first terceiros-church sao-tomas old-sao-domingos-ruin sao-domingos-head sao-domingos-friary espirito-santo sao-boaventura-sofia inquisition-north inquisition-gable inquisition-court inquisition-street inquisition-yard inquisition-south ivo-arch garden-1660-bank-low garden-1660-bank-town garden-1660-furrows
+710	garden-1185-almuinha-water	garden1185	1137	1300	main3	1185	0	santa-cruz-first sao-joao-donas santa-cruz-walls santa-cruz-cloister-first santa-cruz-tower-first synagogue garden-1185-almuinha-beds garden-1185-almuinha-houses garden-1185-banhos-row
+711	garden-1185-almuinha-beds	garden1185	1137	1300	main4	1185	0	santa-cruz-first sao-joao-donas santa-cruz-walls santa-cruz-cloister-first santa-cruz-tower-first synagogue garden-1185-almuinha-water garden-1185-almuinha-houses garden-1185-banhos-row
+712	garden-1185-almuinha-houses	garden1185	1137	1300	main5	1185	0	santa-cruz-first santa-cruz-walls santa-cruz-cloister-first santa-cruz-tower-first synagogue garden-1185-almuinha-water garden-1185-almuinha-beds garden-1185-banhos-row
+713	garden-1185-ribas-steps	garden1185	1137	1300	main6	1185	0	se-velha garden-1185-trough-almedina
+714	garden-1185-vines	garden1185	1137	1300	main7	1185	0	castle-keep castle-yard castle-lodging garden-1185-trough-sol
+715	garden-1185-trough-almedina	garden1185	1137	1300	main8	1185	0	garden-1185-ribas-steps
+716	garden-1185-trough-belcouce	garden1185	1137	1300	main9	1185	0	roman-arch-ruin
+717	garden-1185-trough-sol	garden1185	1137	1300	main10	1185	0	castle-yard garden-1185-vines
+718	quinta-sao-jeronimo-springs-1650	hieronymiteSprings	1650	1750	main11	1660	6	quinta-sao-jeronimo-lodge-1650
+719	quinta-sao-jeronimo-springs-1750	hieronymiteSprings	1750	1988	main12	1934	3	quinta-sao-jeronimo-chapel-1750 quinta-sao-jeronimo-lodge
+719	quinta-sao-jeronimo-springs-1750	hieronymiteSprings	1750	1988	extra3	1960	10	quinta-sao-jeronimo-chapel-1750 quinta-sao-jeronimo-lodge
+720	quinta-sao-jeronimo-springs	hieronymiteSprings	1988		main1	2026	3	quinta-sao-jeronimo-chapel quinta-sao-jeronimo-lodge
+721	quinta-sao-jeronimo-chapel-1750	hieronymiteChapel	1750	1988	main2	1934	0	quinta-sao-jeronimo-springs-1750 quinta-sao-jeronimo-lodge
+721	quinta-sao-jeronimo-chapel-1750	hieronymiteChapel	1750	1988	extra2	1960	0	quinta-sao-jeronimo-springs-1750 quinta-sao-jeronimo-lodge
+722	quinta-sao-jeronimo-chapel	hieronymiteChapel	1988		main3	2026	0	quinta-sao-jeronimo-springs quinta-sao-jeronimo-lodge
+723	quinta-sao-jeronimo-lodge-1650	hieronymiteLodge	1650	1750	main4	1660	0	quinta-sao-jeronimo-springs-1650
+724	quinta-sao-jeronimo-lodge	hieronymiteLodge	1750		main5	2026	0	quinta-sao-jeronimo-springs quinta-sao-jeronimo-chapel
+725	quinta-sao-jeronimo-house-1650	hieronymiteHouse	1650	1750	main6	1660	0	
+726	quinta-sao-jeronimo-house-1750	hieronymiteHouse	1750	1850	main7	1777	0	
+727	quinta-sao-jeronimo-house	hieronymiteHouse	1850		main8	2026	0	
+728	ribela-mills	ribelaMills	1557	1723	main9	1660	0	
+729	forno-da-cal-1286	limeKiln	1286	1648	main10	1570	0	
+730	forno-da-cal	limeKiln	1648	1930	main11	1873	0	
+731	coelho-da-rocha-fence	coutadaFence	2000		main12	2026	0	
+732	quinta-das-canas-house	canasHouse	1650		main1	2026	1	quinta-das-canas-terraces-1860 lapa-dos-esteios-1844 quinta-das-canas-gate-1890 quinta-das-canas-turret
+733	quinta-das-canas-terraces	canasTerraces	1650	1860	main2	1777	2	quinta-das-canas-house lapa-dos-esteios
+734	quinta-das-canas-terraces-1860	canasTerraces	1860		main3	2026	3	quinta-das-canas-house lapa-dos-esteios-1844
+735	lapa-dos-esteios	canasRock	1650	1822	main4	1777	1	quinta-das-canas-house quinta-das-canas-terraces
+736	lapa-dos-esteios-1822	canasRock	1822	1844	нет среза			
+737	lapa-dos-esteios-1844	canasRock	1844		main6	2026	1	quinta-das-canas-house quinta-das-canas-terraces-1860
+738	quinta-das-canas-gate	canasGate	1720	1890	main7	1873	4	quinta-das-canas-house
+739	quinta-das-canas-gate-1890	canasGate	1890		main8	2026	2	quinta-das-canas-house quinta-das-canas-turret
+740	quinta-das-canas-turret	canasTurret	1895		main9	2026	0	quinta-das-canas-house quinta-das-canas-gate-1890
+741	olarias-1700	olarias	1700	1821	main10	1777	1	sao-tiago misericordia santa-cruz santa-cruz-flags santa-cruz-cloister santa-cruz-ranges sao-joao-santa-cruz-baroque paco-do-conde paco-do-conde-west paco-do-conde-east inquisition-north inquisition-yard inquisition-south ivo-arch
+742	olarias-1821	olarias	1821	1890	main11	1873	0	sao-tiago misericordia terreiro-da-erva-house santa-cruz santa-cruz-pit santa-cruz-cloister santa-cruz-ranges sao-joao-santa-cruz-shops santa-cruz-stalls-1873 inquisition-north inquisition-south ivo-arch
+743	garden-1660-clara-row	garden1660	1640	1700	main12	1660	0	santa-clara-velha santa-clara-velha-cloister santa-clara-velha-small-cloister garden-1660-rossio garden-1660-clara-gate
+744	garden-1660-clara-gate	garden1660	1640	1700	main1	1660	0	santa-clara-velha santa-clara-velha-cloister santa-clara-velha-small-cloister garden-1660-rossio garden-1660-clara-row
+745	garden-1185-banhos-row	garden1185	1140	1300	main2	1185	0	santa-cruz-first sao-joao-donas santa-cruz-walls santa-cruz-cloister-first santa-cruz-tower-first synagogue garden-1185-almuinha-water garden-1185-almuinha-beds garden-1185-almuinha-houses

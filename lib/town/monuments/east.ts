@@ -291,7 +291,11 @@ const townSchool: Builder = (kit, it, ground, detail) => {
     ], skin, ground, detail);
     // the middle: a gable on two broad piers, three openings above three doors between round columns
     kit.material = 'limeOld'; f.block(-6.3, 6.3, Math.min(-1, ground(0, 1) - 1), 8.4, 0, 0.5); shaped(f, 0, [[6.9, 8.4], [6.9, 8.75], [0.05, 11.7]], -4, 0.9, false);
-    kit.material = 'tile'; for (const s of [-1, 1]) kit.quad(v3(s * 7.1, 8.72, 1.05), v3(0, 11.82, 1.05), v3(0, 11.82, -6), v3(s * 7.1, 8.72, -6), v3(s * 3, 7, 0));
+    // The entrance ridge rises above the main roof at the back of the gable.
+    const peak = v3(0, 11.82, -6), ends = [v3(-7.1, 8.72, -6), v3(7.1, 8.72, -6)];
+    kit.tri(ends[0], peak, ends[1], v3(0, 0, -1));
+    kit.material = 'tile';
+    for (const end of ends) kit.quad(end.clone().setZ(1.05), peak.clone().setZ(1.05), peak, end, v3(Math.sign(end.x) * 3, 7, 0));
     kit.material = 'glass'; for (const [a, b] of [[0.1, 3.2], [4.4, 7.3]]) f.panel(-3.9, 3.9, a, b, 0.53);
     if (detail < 2) {
       kit.material = 'stone'; for (const u of [-4.05, -1.35, 1.35, 4.05]) for (const [a, b] of [[0, 3.3], [4.3, 7.4]]) { const p = f.at(u, 0, 0.75); turned(kit, p.x, p.z, [[0.3, a], [0.22, a + 0.25], [0.2, b - 0.2], [0.3, b]], detail ? 5 : 9); }

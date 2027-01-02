@@ -5,6 +5,12 @@ import { EYE } from '../lib/FreeEye.ts';
 import { SNAPSHOTS } from '../lib/snapshots.ts';
 import { startCamera, startPoint } from '../lib/viewer/start.ts';
 
+test('Coimbra opens in 2026 when no year is specified', () => {
+  for (const query of ['', 'level=low', 'year=']) {
+    assert.equal(SNAPSHOTS[startPoint(new URLSearchParams(query))].year, 2026);
+  }
+});
+
 test('URL aliases and numeric dates preload the same snapshot', () => {
   for (const [i, snapshot] of SNAPSHOTS.entries()) {
     assert.equal(startPoint(new URLSearchParams({ year: snapshot.id })), i);

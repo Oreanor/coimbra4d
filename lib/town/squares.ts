@@ -213,29 +213,43 @@ function pack(list: readonly number[], from: number, to: number, paint: number, 
   }
 }
 /** The box round the corners, and the ball about its middle, as three.js has them. */
-function room(at: Float32Array) {
+function* room(at: Float32Array, sliced: boolean) {
   if (!at.length) return { box: [0, 0, 0, 0, 0, 0], ball: [0, 0, 0, 0] };
   const box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]; let r = 0;
-  for (let k = 0; k < at.length; k += 3) for (let c = 0; c < 3; c++) { const v = at[k + c]; if (v < box[c]) box[c] = v; if (v > box[c + 3]) box[c + 3] = v; }
+  for (let k = 0; k < at.length; k += 3) {
+    if (sliced && !(k & 32767)) yield;
+    for (let c = 0; c < 3; c++) { const v = at[k + c]; if (v < box[c]) box[c] = v; if (v > box[c + 3]) box[c + 3] = v; }
+  }
   const x = (box[0] + box[3]) / 2, y = (box[1] + box[4]) / 2, z = (box[2] + box[5]) / 2;
-  for (let k = 0; k < at.length; k += 3) r = Math.max(r, (at[k] - x) ** 2 + (at[k + 1] - y) ** 2 + (at[k + 2] - z) ** 2);
+  for (let k = 0; k < at.length; k += 3) {
+    if (sliced && !(k & 32767)) yield;
+    r = Math.max(r, (at[k] - x) ** 2 + (at[k + 1] - y) ** 2 + (at[k + 2] - z) ** 2);
+  }
   return { box, ball: [x, y, z, Math.sqrt(r)] };
 }
 
 /** which corner of those kept so far is found under a number made of its own: one more than its own, 0 for none (used again and again) */
-let known = new Int32Array(0);
+let spareIndex = new Int32Array(0);
 /** The triangles of a square, three corners each and paint by paint, laid part by part and each corner kept once. */
-function weave(at: Float32Array, out: Int8Array, tags: Uint8Array, { i, j, detail }: { i: number; j: number; detail: Detail }): Built {
+function* weave(at: Float32Array, out: Int8Array, tags: Uint8Array, { i, j, detail }: { i: number; j: number; detail: Detail }, sliced: boolean): Generator<void, Built> {
   const corners = at.length / 3, triangles = corners / 3, side = SIDE[detail], count = PARTS * PARTS, turn = new Uint8Array(triangles), begin = new Uint32Array(count + 1);
   // (what stands on the edge of a square reaches out of it)
   const cell = (sum: number, o: number) => Math.min(PARTS - 1, Math.max(0, Math.floor((sum / 3 / side - o) * PARTS)));
-  for (let t = 0, k = 0; t < triangles; t++, k += 9) begin[(turn[t] = TURNS[cell(at[k + 2] + at[k + 5] + at[k + 8], j) * PARTS + cell(at[k] + at[k + 3] + at[k + 6], i)]) + 1]++;
+  for (let t = 0, k = 0; t < triangles; t++, k += 9) {
+    if (sliced && !(t & 16383)) yield;
+    begin[(turn[t] = TURNS[cell(at[k + 2] + at[k + 5] + at[k + 8], j) * PARTS + cell(at[k] + at[k + 3] + at[k + 6], i)]) + 1]++;
+  }
   for (let p = 0; p < count; p++) begin[p + 1] += begin[p];
   const order = new Uint32Array(triangles), next = begin.slice();
-  for (let t = 0; t < triangles; t++) order[next[turn[t]]++] = t;
+  for (let t = 0; t < triangles; t++) {
+    if (sliced && !(t & 32767)) yield;
+    order[next[turn[t]]++] = t;
+  }
   // two corners are one if the card could not tell them apart: every bit the same, so what is drawn is the same
   const bits = new Uint32Array(at.buffer, at.byteOffset, corners * 3), faces = new Uint32Array(out.buffer, out.byteOffset, corners), size = 2 ** Math.ceil(Math.log2(corners * 1.5 + 2));
-  if (known.length < size) known = new Int32Array(size); else known.fill(0, 0, size);
+  // A suspended generator must own its index until the last face is deduplicated.
+  const known = spareIndex.length < size ? new Int32Array(size) : spareIndex.fill(0, 0, size);
+  spareIndex = new Int32Array(0);
   const all = corners < 65535 ? new Uint16Array(corners) : new Uint32Array(corners);
   const kept = new Uint32Array(corners), runs: Built['runs'] = [], parts = new Float32Array(count * PART); let n = 0;
   for (let p = 0, place = 0; p < count; p++) {
@@ -243,6 +257,7 @@ function weave(at: Float32Array, out: Int8Array, tags: Uint8Array, { i, j, detai
     let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
     let run: Built['runs'][number] | null = null;
     for (let o = begin[p]; o < begin[p + 1]; o++) {
+      if (sliced && !(o & 2047)) yield;
       // A triangle always comes from one material list.
       const first = order[o] * 3, paint = out[first * 4 + 3] & 255;
       if (run?.[0] === paint) run[2] += 3; else runs.push(run = [paint, place, 3]);
@@ -261,12 +276,16 @@ function weave(at: Float32Array, out: Int8Array, tags: Uint8Array, { i, j, detai
     }
     parts.set([from, place, x0, y0, z0, x1, y1, z1], p * PART);
   }
+  if (known.length > spareIndex.length) spareIndex = known;
   const own = new Float32Array(n * 3), looks = new Int8Array(n * 4), to = new Uint32Array(own.buffer), as = new Uint32Array(looks.buffer);
   const trust = new Uint8Array(n);
-  for (let k = 0; k < n; k++) { const c = kept[k]; to[k * 3] = bits[c * 3]; to[k * 3 + 1] = bits[c * 3 + 1]; to[k * 3 + 2] = bits[c * 3 + 2]; as[k] = faces[c]; trust[k] = tags[c]; }
+  for (let k = 0; k < n; k++) {
+    if (sliced && !(k & 16383)) yield;
+    const c = kept[k]; to[k * 3] = bits[c * 3]; to[k * 3 + 1] = bits[c * 3 + 1]; to[k * 3 + 2] = bits[c * 3 + 2]; as[k] = faces[c]; trust[k] = tags[c];
+  }
   // (the last number of the short ones means something else to the card)
   const index = n < 65535 && all instanceof Uint32Array ? new Uint16Array(all) : all;
-  return { at: own, out: looks, trust, index, runs, parts, ...room(own) };
+  return { at: own, out: looks, trust, index, runs, parts, ...yield* room(own, sliced) };
 }
 
 /** Even an earth road needs its own grade. The yard map still supplies the worn margins and unpaved squares. */
@@ -309,7 +328,7 @@ export class Builder {
   }
 
   /** The triangles of a square; it can be left off after each house and each street. */
-  *build(key: string, roads?: readonly Piece[]): Generator<void, Built> {
+  *build(key: string, roads?: readonly Piece[], sliced = false): Generator<void, Built> {
     const plot = this.plots.get(key), detail = plot?.detail ?? 0, { done, pieces } = this.cut[detail];
     if (!roads) for (const line of plot?.lines ?? []) if (!done.has(line)) { done.add(line); this.cutLine(line, detail); yield; }
     // Keep each building's evidence on its actual triangles, including
@@ -321,7 +340,7 @@ export class Builder {
     const { houses, houseEvidence, monuments } = this.town;
     for (const item of plot?.items ?? []) {
       const code = item < houses.length ? houseEvidence?.[item] : monuments[item - houses.length].trust;
-      this.item(kits[code ? LEVELS.indexOf(grade[code]) + 1 : 0], item, detail, flows);
+      yield* this.item(kits[code ? LEVELS.indexOf(grade[code]) + 1 : 0], item, detail, flows, sliced);
       yield;
     }
     const lists = kits.map(kit => kit.byPaint);
@@ -339,24 +358,30 @@ export class Builder {
         const list = group.get(paint);
         if (!list) continue;
         const { count } = list;
-        at.set(list.at.subarray(0, count * 3), n * 3);
-        out.set(list.out.subarray(0, count * 4), n * 4);
-        tags.fill(tag, n, n + count);
-        n += count;
+        for (let offset = 0; offset < count;) {
+          const end = sliced ? Math.min(offset + 65536, count) : count;
+          at.set(list.at.subarray(offset * 3, end * 3), n * 3);
+          out.set(list.out.subarray(offset * 4, end * 4), n * 4);
+          tags.fill(tag, n, n + end - offset);
+          n += end - offset;
+          offset = end;
+          if (sliced && offset < count) yield;
+        }
       }
       for (const p of mine) if (p.paint === paint) { at.set(p.at, n * 3); out.set(p.out, n * 4); n += p.at.length / 3; }
+      if (sliced) yield;
     }
     for (const kit of kits) kit.reset();
     this.spareKits = kits;
     // (the larger ones are kept for good by whoever asked; near ones are let go and asked for again)
     if (detail || this.lineGround) pieces.delete(key);
     yield;
-    const built = weave(at, out, tags, plot ?? { i: 0, j: 0, detail });
+    const built = yield* weave(at, out, tags, plot ?? { i: 0, j: 0, detail }, sliced);
     if (flows.length) built.flows = flows;
     return built;
   }
 
-  private item(kit: BuildingKit, n: number, detail: Detail, flows: Flow[]) {
+  private *item(kit: BuildingKit, n: number, detail: Detail, flows: Flow[], sliced: boolean) {
     const { town, ground } = this;
     // (as if each had a kit of its own)
     kit.material = 'default'; kit.lift = null;
@@ -374,11 +399,13 @@ export class Builder {
     const v = new THREE.Vector3(), normal = new THREE.Vector3();
     if (!detail) collectFlows(own, flows, to);
     this.attempt(() => draw(own, it, groundFrom(it.at, it.turn, it.floor, ground), detail, town.year, { streets: town.streets, quarters: town.quarters, ground }));
+    if (sliced) yield;
     const held: Held[] = [], plain: Held[] = [], corner = (k: number, list: readonly number[]) => new THREE.Vector3().fromArray(list, k).applyMatrix4(to);
     for (const [name, list] of listsOf(own)) {
       const all = kit.vertices(name), tiles = !detail && name.startsWith('tile');
       all.reserve(list.length / 6);
       for (let k = 0; k < list.length; k += 6) {
+        if (sliced && k && k % (6 * 8190) === 0) yield;
         if (tiles && k % 18 === 0 && flatFace(list, k)) {
           const into = isHeld(name, normal.fromArray(list, k + 3)) ? held : isBar(name, normal) ? plain : null;
           if (into) { into.push({ material: name, face: [corner(k, list), corner(k + 6, list), corner(k + 12, list)] }); k += 12; continue; }
@@ -386,6 +413,7 @@ export class Builder {
         all.add(v.fromArray(list, k).applyMatrix4(to), normal.fromArray(list, k + 3).applyMatrix3(turn));
       }
     }
+    if (sliced) yield;
     layRoofs(kit, held, true, plain);
   }
 

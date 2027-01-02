@@ -40,9 +40,18 @@ const tearsOldHouse: Builder = (kit, _, ground, detail) => {
   const W = -13.6, F0 = -2.1, g = facade(kit, (W + C) / 2, F0, 0, 1), hg = (C - W) / 2, five = [-2, -1, 0, 1, 2].map((k) => k * 2.4);
   kit.material = look.wall; pierced(g, -hg, hg, foot, 7.6, [five.map((u) => hole(u, 1.7, 0.1, 2.9, 0.75)), five.map((u) => hole(u, 1.8, 4.2, 6.6, 0))], detail, { depth: 0.5, back: 'dark', reveal: 'white', trim: 'white', w: 0.14 }); string(g, -hg, hg, 7.25, detail, { h: 0.35, d: 0.14, m: 'white' });
   if (detail < 2) { kit.material = 'white'; g.block(-hg, hg, 4.05, 4.2, 0, 0.08); }
-  kit.material = look.wall; facade(kit, W, (F1 + F0) / 2, -1, 0).panel(-1.05, 1.05, foot, 7.7, 0); facade(kit, (W + E) / 2, F1, 0, -1).panel(-1.3, 1.3, foot, 8.3, 0); if (detail < 2) { kit.material = 'white'; facade(kit, W, (F1 + F0) / 2, -1, 0).block(-1.05, 1.05, foot, 7.6, 0, 0.05); }
+  kit.material = look.wall; facade(kit, W, (F1 + F0) / 2, -1, 0).panel(-1.05, 1.05, foot, 7.6, 0); facade(kit, (W + E) / 2, F1, 0, -1).panel(-1.3, 1.3, foot, 8.3, 0); if (detail < 2) { kit.material = 'white'; facade(kit, W, (F1 + F0) / 2, -1, 0).block(-1.05, 1.05, foot, 7.6, 0, 0.05); }
   kit.material = look.wall; facade(kit, (E + C) / 2, F1, 0, 1).panel(-hh, hh, 8.1, 8.75, 0); facade(kit, C, (F0 + F2) / 2, -1, 0).panel(-0.31, 0.31, foot, 7.6, 0);
   kit.material = look.tile; const q = (x: number, y: number, z: number) => v3(x, y, z); kit.quad(q(W - 0.35, 7.62, F0 + 0.4), q(C, 7.62, F0 + 0.4), q(C, 8.42, F1 - 0.15), q(W - 0.35, 8.42, F1 - 0.15), UP); if (detail < 2) for (const e of [-1, 1]) kit.quad(q(C, 7.62, F0 + 0.4), q(C, 8.42, F1 - 0.15), q(C, 7.9, F1 - 0.15), q(C, 7.1, F0 + 0.4), v3(e, 0, 0)); kit.quad(q(W - 0.35, 7.5, F0 + 0.4), q(C, 7.5, F0 + 0.4), q(C, 7.62, F0 + 0.4), q(W - 0.35, 7.62, F0 + 0.4), v3(0, 0, 1)); kit.quad(q(W - 0.35, 8.3, F1 - 0.15), q(E, 8.3, F1 - 0.15), q(E, 8.42, F1 - 0.15), q(W - 0.35, 8.42, F1 - 0.15), v3(0, 0, -1));
+  // The projecting end of the gallery follows the underside of its lean-to.
+  const outer = W - 0.35, front = F0 + 0.4, back = F1 - 0.15;
+  const soffit = (z: number) => 7.5 + 0.8 * (front - z) / (front - back);
+  kit.quad(q(outer, 7.5, front), q(outer, 8.3, back), q(outer, 8.42, back), q(outer, 7.62, front), v3(-1, 0, 0));
+  kit.material = 'timber';
+  kit.quad(q(outer, 7.5, front), q(C, 7.5, front), q(C, 8.3, back), q(outer, 8.3, back), v3(0, -1, 0));
+  kit.material = look.wall;
+  g.panel(-hg, hg, 7.6, soffit(F0), 0);
+  kit.quad(q(W, 7.6, F0), q(W, 7.6, F1), q(W, soffit(F1), F1), q(W, soffit(F0), F0), v3(-1, 0, 0));
   // the west side, and the front range with the door and its stair: the front is a guess
   const west = facade(kit, R, (BACK - 23) / 2, 1, 0), hw = (-23 - BACK) / 2, rest = facade(kit, R + 0.8, (F2 - 13) / 2, 1, 0), hr = (F2 + 13) / 2, X = R + 0.8;
   face(west, -hw, hw, foot, 7.15, [row([-5.4, -1.8, 1.8, 5.4], 0.95, 4.1, 5.36)], look, detail); face(rest, -hr, hr, foot, 7.3, [row([-3.6, 0, 3.6], 1, 0.9, 2.2), row([-3.6, 0, 3.6], 1.05, 4, 5.8)], look, detail);

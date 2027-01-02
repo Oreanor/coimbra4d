@@ -179,7 +179,7 @@ try {
           result.maxQueue=Math.max(result.maxQueue??0,m.town.arrived.length);
           result.maxQueuedBytes=Math.max(result.maxQueuedBytes??0,(m.town.reserved??0)+(m.town.waiting??0));
           result.maxNearBytes=Math.max(result.maxNearBytes??0,m.town.nearBytes??0);
-          if (m.town.ready && Number.isFinite(m.town.eye.x) && !m.town.wanted.some(n=>n.detail===0 && n.state!=='up')) result.detailed ??= ms;
+          if (m.town.detailed) result.detailed ??= ms;
         }
         if (p.wishes.failed!=null || ms>130000) return reject(new Error(JSON.stringify({ms,result,error:p.wishes.failed})));
         if (p.running) result.wave ??= ms;
@@ -206,6 +206,7 @@ try {
             packMB:+(packs.reduce((s,r)=>s+r.transferSize,0)/1e6).toFixed(2),
             scriptMB:+(files.filter(r=>r.name.includes('/_next/static/chunks/')).reduce((s,r)=>s+r.transferSize,0)/1e6).toFixed(2),
             worldWorkers:p.front.world.workers.length,compiled:!!p.front.town.reader,
+            townSources:p.front.town.sources, localSquares:p.front.town.local.size, mapSources:p.front.reader?.sources,
             uploaded:nodes.filter(n=>n.state==='up').length,squares:nodes.length,
             problems:[...p.front.town.troubles].slice(0,3)});
         }
@@ -226,7 +227,9 @@ try {
     if (argv.includes('--trace-programs')) result.programs = await evaluate('window.programTimings');
     if (argv.includes('--trace-gl')) result.gl = await evaluate('window.glTimings');
     console.log(JSON.stringify({year:years[i],...result}));
-    if (argv.includes('--expect-packs') && (!result.compiled || result.worldWorkers)) throw new Error('Map fell back to generators');
+    if (argv.includes('--expect-packs') && (!result.compiled || result.worldWorkers ||
+        !result.mapSources?.tiles || result.mapSources.local ||
+        !result.townSources?.blocks || result.townSources.local || result.localSquares)) throw new Error('Map fell back to generators');
     if ((argv.includes('--live') || argv.includes('--no-packs')) && result.compiled) throw new Error('Expected live mode');
     if (option('shots')) {
       const r=await send('Page.captureScreenshot',{format:'png'});

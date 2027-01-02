@@ -31,11 +31,12 @@ const passageLevels=[
   level('jesus-college',1570,9999,96.8,-88.9,167.5,98.1,79.8,53,0,false,[bounds(jesusWest),bounds(jesusEast)]),
   ...([1640,1777,2026] as const).map((from,i)=>level('se-nova-cloister',from,[1777,2026,9999][i],
     126.3,-41,167.5,98.6,27.4,53.5,0,false,[bounds(reception,i===1?2.8:0)])),
-  // Later transept entrance crosses rising ground under the nave.
+  // The cut edges are open. Overlap both flights by 1 cm inside the
+  // nave so the hill cannot rise through their shared edge at x=8.
   level('se-velha',1218,9999,-132.9,35.4,271.8,63.9,25.5,46,0,false,[
-    {l:-8,t:-34.5,r:8,b:-4.5},{l:8,t:-32.1,r:12.75,b:-29.5},
+    {l:-8,t:-34.5,r:8,b:-4.5},{l:7.99,t:-32.1,r:12.75,b:-29.5},
     // The historic flight starts at the edge of the nave too.
-    {l:8,t:-18.9,r:14.55,b:-16.3}
+    {l:7.99,t:-18.9,r:14.55,b:-16.3}
   ]),
 ];
 export const collegeLevels=[
